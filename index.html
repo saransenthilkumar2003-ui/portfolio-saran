@@ -109,6 +109,38 @@
 #idcard .idphoto { overflow: hidden; background: #000; }
 #idcard .idphoto img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center center; transform: none; }
 </style>
+<style id="about-layout-refinement">
+/* Scope changes to About; retain existing animation hooks. */
+#about { scroll-margin-top: 90px; }
+.about-hold { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+.about-hold .about { position: relative; height: auto !important; min-height: 0 !important; overflow: hidden; padding: 88px 0 64px !important; }
+.about-hold .marquee { position: relative !important; inset: auto !important; width: 100%; margin: 0 0 44px !important; padding: 15px 0 !important; border-block: 1px solid #ededed; overflow: hidden; }
+.about-hold .mrow { overflow: hidden; }
+.about-hold .mitem { font-size: clamp(24px, 3.2vw, 46px) !important; line-height: 1.25 !important; }
+.about-hold .mstar { font-size: clamp(13px, 1.4vw, 20px) !important; }
+.about-hold .about-layout { position: relative; display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .8fr); align-items: center; gap: clamp(36px, 6vw, 96px); width: min(1188px, calc(100% - 64px)); max-width: 1188px; margin: 0 auto !important; padding: 0 !important; }
+.about-hold .about-copy { min-width: 0; }
+.about-hold .about-copy .h2 { font-size: clamp(40px, 4.5vw, 66px); line-height: 1.06; margin: 20px 0 0; }
+.about-hold .about-copy .lede { line-height: 1.65; }
+.about-hold .beats { display: grid; gap: 0; margin-top: 24px !important; }
+.about-hold .beat { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 12px; padding: 18px 0 !important; margin: 0 !important; border-bottom: 1px solid #ededed; }
+.about-hold .beat h3 { margin: 0 0 7px; }
+.about-hold .beat p { margin: 0; font-size: clamp(15px,1.25vw,18px); line-height: 1.6; }
+.about-hold .next { margin-top: 26px !important; }
+.about-hold .sideCol { position: relative !important; inset: auto !important; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-width: 0; margin: 0 !important; padding: 66px 16px 24px !important; box-sizing: border-box; }
+.about-hold #idcard { position: relative; max-width: 290px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+.about-hold #idcard .idphoto { width: 100%; aspect-ratio: 1 / 1; height: auto !important; overflow: hidden; background: #000; }
+.about-hold #idcard .idphoto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.about-hold .dragnote { margin-top: 24px; }
+@media(max-width: 760px) {
+  .about-hold .about { padding: 76px 0 40px !important; }
+  .about-hold .marquee { margin-bottom: 30px !important; }
+  .about-hold .about-layout { grid-template-columns: minmax(0,1fr); width: calc(100% - 40px); gap: 20px; }
+  .about-hold .sideCol { padding: 64px 12px 18px !important; }
+  .about-hold #idcard { max-width: 270px; }
+  .about-hold .beat { grid-template-columns: 28px minmax(0,1fr); gap: 10px; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -230,25 +262,26 @@
 
 <!-- ============================== 03 ABOUT ============================== -->
 <div class="anchor" id="about"></div>
-<div class="hold" style="z-index:3">
+<div class="hold about-hold" style="z-index:3">
   <section class="about" aria-labelledby="aboutTitle">
     <div class="marquee" aria-hidden="true">
       <div class="mrow" data-dir="1"><div class="mtrack"><div class="mcopy"><span class="mitem">SEO Strategy</span><span class="mstar">✦</span><span class="mitem s">Technical SEO</span><span class="mstar">✦</span><span class="mitem">AI Search</span><span class="mstar">✦</span><span class="mitem s">AEO</span><span class="mstar">✦</span><span class="mitem">GEO</span><span class="mstar">✦</span></div></div></div>
       <div class="mrow" data-dir="-1"><div class="mtrack"><div class="mcopy"><span class="mitem s">UI/UX</span><span class="mstar">✦</span><span class="mitem">WordPress</span><span class="mstar">✦</span><span class="mitem s">Core Web Vitals</span><span class="mstar">✦</span><span class="mitem">Local SEO</span><span class="mstar">✦</span><span class="mitem s">SEO Automation</span><span class="mstar">✦</span></div></div></div>
     </div>
 
-    <div class="wrap">
+    <div class="wrap about-layout">
+      <div class="about-copy">
       <p class="eyebrow"><span>01</span> About me</p>
       <h2 class="h2" id="aboutTitle">Hi, I'm <em class="serif">Saran.</em></h2>
       <p class="lede" style="margin-top:16px;max-width:560px;font-size:17px">SEO specialist, UI/UX designer and WordPress developer at Eflot, Bengaluru.</p>
 
-      <div class="agrid">
-        <div class="beats">
+      <div class="beats">
           <div class="beat"><span class="n">01</span><div><h3>How I work</h3><p>I build websites for <b>both search engines and people</b>, using search data, user behaviour and design thinking.</p></div></div>
           <div class="beat"><span class="n">02</span><div><h3>What I focus on</h3><p>Getting brands found on Google and named in AI search, and building SEO tools that automate repetitive work.</p></div></div>
           <div class="beat"><span class="n">03</span><div><h3>Certified</h3><p>Google: <b>GA4 data and reports</b> (2026). HubSpot Academy: <b>SEO and SEO II</b> (2025).</p></div></div>
         </div>
-
+        <div class="next"><a class="btn dark sm" data-arrow href="#work">Explore my work</a></div>
+      </div>
         <div class="sideCol">
           <div class="idcard" id="idcard" aria-label="Saran's ID card">
             <span class="strap" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
@@ -261,9 +294,6 @@
           </div>
           <p class="dragnote" aria-hidden="true">drag the card ↑</p>
         </div>
-      </div>
-
-      <div class="next"><a class="btn dark sm" data-arrow href="#work">Explore my work</a></div>
     </div>
   </section>
 </div>
