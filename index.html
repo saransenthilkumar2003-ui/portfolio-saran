@@ -104,6 +104,11 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="assets/site.css">
 <noscript><style>.hold{position:static!important;height:auto!important;min-height:0!important;overflow:visible!important}.runway,.intro{display:none!important}.wstage,.pstage{height:auto!important;overflow:visible!important}.track,.deck{position:static!important;display:grid!important;gap:1rem!important;transform:none!important;height:auto!important}.track .card,.deck .board{position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;width:100%!important;height:auto!important}.track .card .inner{transform:none!important}.jList{display:block!important}</style></noscript>
+<style id="portrait-alignment-fix">
+/* Keep the complete portrait visible inside the existing ID card. */
+#idcard .idphoto { overflow: hidden; background: #000; }
+#idcard .idphoto img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center center; transform: none; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
