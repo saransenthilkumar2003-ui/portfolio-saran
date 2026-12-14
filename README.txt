@@ -1,5 +1,3 @@
-Deploy all files and the assets folder together at the site root.
-Canonical host assumed from original source comment: https://seobysaran.netlify.app/
-If your live primary domain differs, replace this URL in index.html, robots.txt and sitemap.xml before publishing.
-No analytics ID was supplied; no tracking added. Existing external AI checker link preserved.
-After deploying, test animations, mobile navigation, Lighthouse, Search Console URL inspection and sitemap submission.
+SEObySaran native blog integration
+Merge these files into your existing Vercel static site root. Keep your existing assets folder and Vercel configuration. The updated homepage depends on your original assets/site.css and assets/site.js. Blog pages use blog/blog.css and the existing portrait/favicon.
+Six articles are newly written website-edition drafts based on existing newsletter titles and available public summaries, not exact copies. Review and approve content, replace draft notice, and add accurate publication dates before deploying. Sitemap lists all eight intended public URLs; deploy only after approval. No Rubixe backend, keys, comments or likes are included. Share and search are client-side; comments need a separate backend. Verify clean directory URLs with your Vercel configuration and avoid SPA catch-all rewrites.

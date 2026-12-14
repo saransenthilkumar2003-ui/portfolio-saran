@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://seobysaran.vercel.app/</loc>
-  </url>
+  <url><loc>https://seobysaran.vercel.app/</loc></url>
+  <url><loc>https://seobysaran.vercel.app/blog/</loc></url>
+  <url><loc>https://seobysaran.vercel.app/blog/blogs-faqs-comparisons/</loc></url>
+  <url><loc>https://seobysaran.vercel.app/blog/google-search-console-content-opportunities/</loc></url>
+  <url><loc>https://seobysaran.vercel.app/blog/topic-clusters-content-funnel/</loc></url>
+  <url><loc>https://seobysaran.vercel.app/blog/internal-linking-strategy/</loc></url>
+  <url><loc>https://seobysaran.vercel.app/blog/tofu-mofu-bofu-content/</loc></url>
+  <url><loc>https://seobysaran.vercel.app/blog/why-businesses-need-seo/</loc></url>
 </urlset>

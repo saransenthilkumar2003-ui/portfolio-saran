@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seobysaran.netlify.app/sitemap.xml
+Sitemap: https://seobysaran.vercel.app/sitemap.xml
