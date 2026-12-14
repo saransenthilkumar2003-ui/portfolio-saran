@@ -111,7 +111,7 @@
 <!-- ============================== NAV ============================== -->
 <header class="nav" id="nav">
   <div class="cap">
-    <a href="#top" class="logo" aria-label="Saran Senthilkumar, back to top"><img src="assets/favicon.png" alt="" width="30" height="30"><span>SARAN<i>.</i></span></a>
+    <a href="#home" class="logo" aria-label="Saran Senthilkumar, back to top"><img src="assets/favicon.png" alt="" width="30" height="30"><span>SARAN<i>.</i></span></a>
     <nav class="links" aria-label="Primary">
       <a href="#home" data-spy="home"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a>
       <a href="#about" data-spy="about"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
@@ -152,9 +152,9 @@
     <div class="frame" id="introFrame">
       <canvas id="tunnel" aria-hidden="true"></canvas>
       <div class="fallback" aria-hidden="true">SARAN<i>.</i></div>
-      <p class="hint" id="introHint">Scroll to enter</p>
+      <p class="hint" id="introHint">Entering…</p>
       <div class="progress" id="introProg"><span class="now" id="introNow">01</span><span class="line"><i id="introFill"></i></span><span>06</span></div>
-      <h1 class="sr">Saran Senthilkumar — SEO, AEO &amp; GEO Specialist in Bengaluru, India</h1>
+      <p class="sr">Saran Senthilkumar — SEO, AEO &amp; GEO Specialist in Bengaluru, India</p>
     </div>
   </section>
 </div>
@@ -180,10 +180,10 @@
 
     <div class="head" data-depth=".01">
       <p class="kicker"><i class="live"></i>Saran Senthilkumar · SEO Executive at Eflot</p>
-      <h2 class="h1" id="heroTitle">
+      <h1 class="h1" id="heroTitle">
         <span class="row">SEO, AEO &amp; GEO <em class="serif">Specialist</em></span>
         <span class="row">in Bengaluru, <em class="serif">India.</em></span>
-      </h2>
+      </h1>
       <p class="sub">SEO strategy, UX and WordPress builds that help businesses get found on Google and in AI search, and turn visits into enquiries.</p>
       <div class="ctas">
         <a class="btn" data-arrow href="#work">Explore my work</a>
@@ -580,7 +580,7 @@
 
     <footer class="footer">
       <span>Designed &amp; built for <b>SEObySaran</b></span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#home">Back to top ↑</a>
       <span>© 2026 Saran Senthilkumar.</span>
     </footer>
   </section>
@@ -594,5 +594,66 @@
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script defer src="assets/site.js"></script>
+<script>
+/* Auto-play the ORIGINAL scroll-driven tunnel. No changes to its renderer,
+   canvas, progress stages, CSS, or the other pinned sections. */
+(function () {
+  'use strict';
+  var key = 'saran-intro-played-v1', duration = 1000;
+  function start() {
+    var home = document.getElementById('home');
+    var hint = document.getElementById('introHint');
+    if (!home || !document.getElementById('introFrame')) return;
+    // Respect deep links and browser history scroll restoration.
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (location.hash || (nav && nav.type === 'back_forward') || window.scrollY > 5) {
+      if (hint) hint.textContent = 'Scroll to explore';
+      return;
+    }
+    var seen = false;
+    try { seen = sessionStorage.getItem(key) === '1'; } catch (_) {}
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var root = document.documentElement;
+    var oldBehavior = root.style.scrollBehavior;
+    var frame = 0, done = false, started = null;
+    var events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    function target() { return Math.max(0, home.getBoundingClientRect().top + window.scrollY); }
+    function jump(y) {
+      window.scrollTo({top:y, left:0, behavior:'instant'});
+      if (window.ScrollTrigger) window.ScrollTrigger.update();
+    }
+    function finish(goToHero) {
+      if (done) return;
+      done = true;
+      cancelAnimationFrame(frame);
+      events.forEach(function(e) { window.removeEventListener(e, interrupt, true); });
+      if (goToHero) jump(target());
+      root.style.scrollBehavior = oldBehavior;
+      if (hint) hint.textContent = 'Scroll to explore';
+      try { sessionStorage.setItem(key, '1'); } catch (_) {}
+    }
+    function interrupt(e) {
+      // Do not fight intentional scrolling, clicks or keyboard navigation.
+      finish(e.type === 'keydown' && e.key === 'Escape');
+    }
+    root.style.scrollBehavior = 'auto';
+    if (seen || reduced) { finish(true); return; }
+    events.forEach(function(e) { window.addEventListener(e, interrupt, {capture:true, passive:true}); });
+    var origin = window.scrollY;
+    function tick(now) {
+      if (done) return;
+      if (started === null) started = now;
+      var p = Math.min(1, (now - started) / duration);
+      // Linear scroll progression preserves the original six animation stages.
+      jump(origin + (target() - origin) * p);
+      if (p < 1) frame = requestAnimationFrame(tick); else finish(true);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function ready() { requestAnimationFrame(function(){requestAnimationFrame(start);}); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, {once:true});
+  else ready();
+})();
+</script>
 </body>
 </html>
