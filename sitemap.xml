@@ -1,15 +1,77 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://seobysaran.vercel.app/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/about/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/projects/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/case-studies/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/case-studies/seo-studio-automation/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/blog/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/blog/blogs-faqs-comparisons/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/blog/google-search-console-content-opportunities/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/blog/topic-clusters-content-funnel/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/blog/internal-linking-strategy/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/blog/tofu-mofu-bofu-content/</loc></url>
-  <url><loc>https://seobysaran.vercel.app/blog/why-businesses-need-seo/</loc></url>
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://seobysaran.vercel.app/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <!-- About -->
+  <url>
+    <loc>https://seobysaran.vercel.app/about/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <!-- Projects -->
+  <url>
+    <loc>https://seobysaran.vercel.app/projects/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <!-- Case Studies -->
+  <url>
+    <loc>https://seobysaran.vercel.app/case-studies/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <url>
+    <loc>https://seobysaran.vercel.app/case-studies/seo-studio-automation/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <!-- Free SEO Audit Tool -->
+  <url>
+    <loc>https://seobysaran.vercel.app/audit/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <!-- AI Visibility Checker -->
+  <url>
+    <loc>https://seobysaran.vercel.app/ai-visibility-checker/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <!-- Blog Index -->
+  <url>
+    <loc>https://seobysaran.vercel.app/blog/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+
+  <!-- Blog Articles -->
+  <url>
+    <loc>https://seobysaran.vercel.app/blog/blogs-faqs-comparisons/</loc>
+  </url>
+
+  <url>
+    <loc>https://seobysaran.vercel.app/blog/google-search-console-content-opportunities/</loc>
+  </url>
+
+  <url>
+    <loc>https://seobysaran.vercel.app/blog/topic-clusters-content-funnel/</loc>
+  </url>
+
+  <url>
+    <loc>https://seobysaran.vercel.app/blog/internal-linking-strategy/</loc>
+  </url>
+
+  <url>
+    <loc>https://seobysaran.vercel.app/blog/tofu-mofu-bofu-content/</loc>
+  </url>
+
+  <url>
+    <loc>https://seobysaran.vercel.app/blog/why-businesses-need-seo/</loc>
+  </url>
+
 </urlset>
