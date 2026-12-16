@@ -52,7 +52,7 @@ async function loadRecent(){
  try{const r=await fetch('/api/recent-audits',{cache:'no-store'});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.sites))throw Error();list.replaceChildren();const seen=new Set();
  for(const site of data.sites){const domain=String(site.domain||'').toLowerCase();if(!/^[a-z0-9.-]+\.[a-z0-9-]+$/.test(domain)||seen.has(domain))continue;seen.add(domain);if(seen.size>12)break;
  const item=document.createElement('div');item.className='recent-site';const name=document.createElement('span');name.textContent=domain;const img=document.createElement('img');img.alt=domain+' logo';img.decoding='async';img.referrerPolicy='no-referrer';img.hidden=true;const sources=[];
- if(knownAuditLogos[domain])sources.push(knownAuditLogos[domain]);try{const u=new URL(site.logoUrl);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.hostname.replace(/^www\./,'')===domain)sources.push(u.href)}catch{}
+ if(typeof site.logoUrl==='string' && site.logoUrl.length<=160100 && /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(site.logoUrl))sources.push(site.logoUrl);if(knownAuditLogos[domain])sources.push(knownAuditLogos[domain]);try{const u=new URL(site.logoUrl);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&u.hostname.replace(/^www\./,'')===domain)sources.push(u.href)}catch{}
  let n=0;function next(){if(n<sources.length){img.src=sources[n++]}else{img.hidden=true;item.classList.add('text-only')}}img.onload=()=>{img.hidden=false;item.classList.remove('text-only')};img.onerror=next;item.append(img,name);list.append(item);next();}
  status.textContent=list.children.length?'':'No publicly listed audits yet.';
  }catch{status.textContent='Recent audits are temporarily unavailable.';}
