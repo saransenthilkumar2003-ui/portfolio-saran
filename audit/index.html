@@ -2,15 +2,15 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <title>Free Website SEO Audit Tool | PDF &amp; CSV Report | SEObySaran</title>
-  <meta name="description" content="Run a free website SEO audit with SEObySaran. Crawl technical and on-page issues, filter URLs inside each section, and download a PDF or CSV report."/>
-  <link rel="canonical" href="https://seobysaran.vercel.app/audit/"/>
-  <link rel="icon" href="/assets/favicon.png"/>
+  <meta content="Run a free website SEO audit with SEObySaran. Check public pages for technical and on-page issues, filter URLs in every section, see prioritised fixes and download a PDF or CSV report." name="description"/>
+  <link href="https://seobysaran.vercel.app/audit/" rel="canonical"/>
+  <link href="/assets/favicon.png" rel="icon"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;background:#fff;color:#181818;font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+    body{margin:0;background:#fff;color:#181818;font:15px/1.65 Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
     a{color:inherit}
     button,input,select{font:inherit}
     button{cursor:pointer}
@@ -18,124 +18,193 @@
     header{border-bottom:1px solid #eee}
     nav{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 32px;flex-wrap:wrap}
     nav a{text-decoration:none;font-weight:600;font-size:13px}
-    .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.04em}
+    .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-1px}
     .brand img{width:28px;height:28px;object-fit:contain}
     .links{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
-    .links a[aria-current]{background:#171717;color:#fff;padding:9px 15px;border-radius:999px}
+    .links a[aria-current]{background:#171717;color:white;padding:9px 15px;border-radius:999px}
     .mobile-menu-toggle{display:none}
-    main.wrap{max-width:1160px;width:calc(100% - 48px);margin:auto}
-    .section{padding:44px 0}
+    main.wrap{max-width:1120px;width:calc(100% - 64px);margin:auto}
     .eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:750;color:#555}
-    .hero-pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.13em;color:#555}
-    .modern-hero{padding:72px 0 38px;text-align:center}
-    h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.06em;line-height:1.03;margin:20px auto;max-width:820px;white-space:pre-line}
+    h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.06em;line-height:1.03;margin:20px auto;max-width:780px;white-space:pre-line}
     h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;line-height:1.15;margin:0 0 14px}
     h3{font-size:19px;margin:0 0 8px}
     p{color:#555;margin:8px 0 18px}
-    .modern-hero>p{max-width:640px;margin:0 auto 28px;font-size:17px}
-    .form-float{max-width:960px;margin:auto}
-    .scan{background:#fff;border:1px solid #e4deed;box-shadow:0 14px 42px #3320520d;border-radius:16px;padding:24px;text-align:left}
-    .audit-mode{border:0;padding:0;margin:0 0 18px;min-width:0}
+    .modern-hero{padding:88px 0 56px;text-align:center}
+    .hero-pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.13em;color:#555}
+    .modern-hero>p{font-size:17px;max-width:620px;margin:0 auto 32px}
+    .form-float{max-width:950px;margin:auto}
+    .scan{background:#fff;border:1px solid #dedede;border-radius:14px;box-shadow:0 8px 30px #00000008;padding:22px;text-align:left}
+    .audit-mode{border:0;padding:0;margin:0 0 22px;min-width:0}
     .audit-mode legend{font-size:13px;font-weight:650;margin-bottom:9px}
     .mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .mode-options label{display:flex;align-items:center;gap:12px;margin:0;padding:13px 15px;border:1px solid #dedede;border-radius:10px;cursor:pointer;background:#fff}
+    .mode-options label{display:flex;align-items:center;gap:12px;margin:0;padding:13px 15px;border:1px solid #dedede;border-radius:10px;cursor:pointer;background:white}
     .mode-options label:has(input:checked){border-color:#171717;background:#f7f6fa;box-shadow:inset 0 0 0 1px #171717}
     .mode-options input[type=radio]{width:16px;height:16px;flex:none;accent-color:#171717;margin:0}
     .mode-options strong,.mode-options small{display:block}
     .mode-options small{font-size:11px;font-weight:400;color:#555;margin-top:2px}
-    .fields{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 105px auto;gap:10px;align-items:end}
+    .fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 90px auto;gap:12px;align-items:end}
     .scan[data-mode=page] .fields{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto}
     .scan #limitField[hidden]{display:none!important}
     label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}
-    input,select{width:100%;min-width:0;height:46px;padding:10px 12px;border:1px solid #d7d4df;border-radius:9px;background:#fff;color:#151515}
+    input,select{width:100%;min-width:0;padding:13px 12px;border:1px solid #d7d4df;border-radius:9px;background:white;color:#151515}
     input[type=checkbox]{width:15px;height:15px;vertical-align:middle;margin-right:7px}
-    button,.btn{border:1px solid #171717;border-radius:9px;background:#171717;color:#fff;padding:12px 18px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;white-space:nowrap}
-    .outline{background:#fff;color:#171717;border-color:#d7d7d7}
-    .fine{font-size:12px;color:#626262;line-height:1.55}
+    button,.btn{border:1px solid #171717;border-radius:9px;background:#171717;color:#fff;padding:13px 18px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+    .outline{background:white;color:#171717;border-color:#d7d7d7}
+    .fine{font-size:12px;color:#626262;line-height:1.65}
     .error{color:#9b2424;font-weight:600}
-    .hero-benefits{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:12px;color:#555;margin-top:20px}
-    #recent-audits{padding:36px 0 42px;border-top:1px solid #eee;border-bottom:1px solid #eee;text-align:center}
-    .recent-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;margin:24px 0 14px}
+    .hero-benefits{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:12px;color:#555;margin-top:22px}
+    .section{padding:76px 0}
+    #recent-audits{padding:30px 0 44px;border-top:1px solid #eee;border-bottom:1px solid #eee;text-align:center}
+    #recent-audits h2{font-size:23px}
+    .recent-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:34px;margin:28px auto 18px;max-width:1000px}
     .recent-site{width:145px;display:flex;flex-direction:column;align-items:center;gap:8px}
-    .recent-site img{width:136px;height:54px;object-fit:contain}
-    .recent-site span{font-size:12px;color:#555}
+    .recent-site img{width:136px;height:58px;object-fit:contain}
+    .recent-site span{font-size:12px;color:#555;overflow-wrap:anywhere}
+    .recent-site.text-only span{font-size:16px;color:#171717;font-weight:650}
+    .logo-note{font-size:11px;color:#666;margin:0}
+    #recent-status:empty{display:none}
+    #report{scroll-margin-top:16px}
     .panel{border:1px solid #e6e6e6;border-radius:16px;padding:24px;margin:18px 0;background:#fff}
     .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
     .metric{border:1px solid #e5e5e5;background:#fafafa;border-radius:12px;padding:18px;min-width:0}
-    .metric strong{display:block;font-size:32px;line-height:1.15;letter-spacing:-.05em;margin:8px 0}
+    .metric strong{display:block;font-size:34px;line-height:1.15;letter-spacing:-.05em;margin:8px 0}
     .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-    .filters button{padding:7px 13px;font-size:12px;min-height:auto}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .filters button{padding:7px 13px;font-size:12px}
     .filters button[aria-pressed=true]{background:#171717;color:#fff}
-    .tablewrap{overflow:auto;max-height:460px;border:1px solid #e8e8e8;border-radius:10px}
+    .tablewrap{overflow:auto;max-height:540px;border:1px solid #e8e8e8;border-radius:10px}
     table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
-    th,td{padding:10px 12px;border-bottom:1px solid #e9e9e9;vertical-align:top;overflow-wrap:anywhere}
+    th,td{padding:11px 12px;border-bottom:1px solid #e9e9e9;vertical-align:top;overflow-wrap:anywhere}
     th{background:#f6f6f6;position:sticky;top:0;z-index:1}
-    td.url{max-width:260px;min-width:170px}
+    td.url{max-width:260px;min-width:180px}
     .tag{display:inline-block;border-radius:5px;padding:3px 8px;background:#eee;font-weight:650;font-size:11px}
     .High{background:#fce8e8;color:#9b2424}
     .Medium{background:#fff0d5;color:#854b00}
     .Low{background:#e9edf9;color:#344779}
     .Review{background:#eee;color:#444}
     .visual-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
-    .result-donut{width:150px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:16px auto}
-    .donut-centre{width:108px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;align-content:center;text-align:center}
-    .donut-centre strong{font-size:30px}
+    .result-donut{width:160px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:20px auto}
+    .donut-centre{width:115px;aspect-ratio:1;border-radius:50%;background:white;display:grid;align-content:center;text-align:center}
+    .donut-centre strong{font-size:34px}
     .donut-centre span{font-size:12px;color:#555}
-    .legend-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .legend-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .legend-list>div{display:flex;gap:8px;align-items:center;font-size:12px}
     .legend-list i{width:9px;height:9px;border-radius:50%}
     .legend-list strong{margin-left:auto}
-    .chart-row{display:grid;grid-template-columns:minmax(105px,1fr) 1.4fr 40px;align-items:center;gap:12px;margin:12px 0;font-size:12px}
+    .chart-row{display:grid;grid-template-columns:minmax(95px,1fr) 1.4fr 35px;align-items:center;gap:12px;margin:15px 0;font-size:12px}
     .chart-track{height:12px;background:#f0eef4;border-radius:4px;overflow:hidden}
-    .chart-fill{height:100%;background:#7654bc;border-radius:4px}
-    .download-band{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px;background:#f0edf6;border-radius:16px;margin:24px 0}
-    .expert{background:#171717;color:#fff;display:flex;gap:24px;align-items:flex-start;padding:30px;border-radius:16px;margin-top:24px}
+    .chart-fill{height:100%;background:#8875b4;border-radius:4px}
+    .download-band{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px;background:#f0edf6;border-radius:16px;margin:24px 0}
+    .download-band h2{margin:8px 0}
+    .download-band p{max-width:650px}
+    .expert{background:#171717;color:white;display:flex;gap:24px;align-items:flex-start;padding:30px;border-radius:16px;margin-top:24px}
     .expert img{border-radius:50%;object-fit:cover;flex:none}
     .expert p,.expert .eyebrow{color:#ddd}
-    .expert .btn{background:#fff;color:#171717}
-    .expert .outline{background:transparent;color:#fff;border-color:#777}
+    .expert .btn{background:white;color:#171717}
+    .expert .outline{background:transparent;color:white;border-color:#777}
+    .section-heading{text-align:center;max-width:700px;margin:0 auto 36px}
+    .section-heading h2{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-.05em;margin:12px 0}
+    .section-heading h2 span{color:#777;font-weight:500}
+    .section-heading p{max-width:600px;margin:14px auto}
     .cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .cap-grid article{border:1px solid #e5e5e5;border-radius:12px;padding:24px}
+    .cap-grid article{border:1px solid #e5e5e5;border-radius:12px;min-height:230px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
     .cap-grid article.accent{background:#e3edf8;border-color:#e3edf8}
+    .cap-icon{font-size:32px;line-height:1}
+    .cap-grid p{margin-bottom:0}
+    .scope-note{margin-top:24px;padding:20px 0;border-bottom:1px solid #eee}
+    .scope-note h2{font-size:21px}
+    .scope-note p{font-size:13px;max-width:900px}
+    .reviews{padding:64px 0 80px}
     .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .review-card{border:1px solid #e7e7e7;border-radius:14px;padding:28px;display:flex;flex-direction:column}
-    .review-card blockquote{font-size:16px;margin:12px 0 20px;flex:1}
-    .ai-band{background:#171717;color:#fff;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:44px;align-items:center}
-    .ai-band h2,.final-cta h2{color:#fff}
-    .ai-band p,.final-cta p{color:#ddd}
-    .guide-section{padding:56px 0 24px;max-width:760px;margin:auto}
-    .faq-section{max-width:850px;margin:0 auto 56px}
-    .faq-section details{border-bottom:1px solid #dedede}
-    .faq-section summary{cursor:pointer;padding:18px 0;font-weight:600}
-    .final-cta{text-align:center;background:#171717;color:#fff;padding:52px 24px;border-radius:16px}
-    .privacy-section{padding:36px 0;font-size:13px}
+    .review-card{border:1px solid #e7e7e7;border-radius:14px;padding:28px;display:flex;flex-direction:column;box-shadow:0 5px 20px #00000005}
+    .quote-mark{font-size:50px;line-height:.8;color:#8e80a8}
+    .review-card blockquote{font-size:17px;line-height:1.6;margin:16px 0 24px;flex:1;letter-spacing:-.015em}
+    .review-person{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .review-person img{border-radius:50%;object-fit:cover;flex:none}
+    .review-person strong,.review-person small{display:block}
+    .review-person small{font-size:12px;color:#666}
+    .linkedin-mark{margin-left:auto;font-size:13px;font-weight:750;white-space:nowrap}
+    .review-note{text-align:center;font-size:12px;margin:20px auto 0}
+    .ai-band{background:#171717;color:white;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:52px;align-items:center}
+    .ai-band h2,.final-cta h2{color:#fff;font-size:clamp(30px,4vw,44px)}
+    .ai-band p,.final-cta p{color:#dedede}
+    .ai-band .eyebrow,.final-cta .eyebrow{color:#c9c9c9}
+    .ai-copy small{display:block;color:#ccc;font-size:12px;margin-top:12px}
+    .btn.light{background:#fff;color:#171717;border-color:#fff;border-radius:30px}
+    .ai-visual{background:#222;border:1px solid #3c3c3c;padding:22px;border-radius:12px}
+    .ai-window{margin-top:14px;padding:16px;background:#303030;border:1px solid #444;border-radius:9px}
+    .ai-window b,.ai-window span{display:block}
+    .ai-window span{font-size:12px;color:#ccc}
+    .ai-lines{display:grid;gap:7px;margin-top:16px}
+    .ai-lines i{display:block;height:6px;background:#8e9db4;border-radius:4px;width:80%}
+    .ai-lines i:nth-child(2){width:60%}
+    .ai-lines i:nth-child(3){width:42%}
+    .guide-section{padding:80px 0 48px;max-width:760px;margin:auto}
+    .guide-section h2{font-size:34px}
+    .guide-section h3{margin-top:28px}
+    .guide-section li{padding:5px 0}
+    .faq-section{max-width:850px;margin:0 auto 80px;padding:24px 0;border:0}
+    .faq-section h2{text-align:center;margin-bottom:26px}
+    .faq-section details{border-bottom:1px solid #dedede;padding:0}
+    .faq-section summary{list-style:none;cursor:pointer;position:relative;padding:20px 40px 20px 0;font-weight:600;font-size:16px}
+    .faq-section summary::-webkit-details-marker{display:none}
+    .faq-section summary:after{content:'+';position:absolute;right:8px;font-size:23px;top:14px;font-weight:400}
+    .faq-section details[open] summary:after{content:'−'}
+    .faq-section details p{margin:0 32px 20px 0}
+    .final-cta{text-align:center;background:#171717;color:#fff;padding:60px 24px;border-radius:16px}
+    .final-cta .btn{margin:5px}
+    .dark-outline{background:transparent;color:#fff;border-color:#777;border-radius:30px}
+    .privacy-section{padding:38px 0;font-size:13px}
+    .privacy-section h2{font-size:21px}
     footer{border-top:1px solid #eee;padding:28px 0;color:#555;font-size:13px}
     .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding:24px 0}
     .footer-grid a{display:block;text-decoration:none;margin:8px 0}
+    .footer-grid b{color:#171717}
     .footer-bottom{border-top:1px solid #eee;padding-top:16px}
     [hidden]{display:none!important}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #7055a0;outline-offset:3px}
     @media(max-width:900px){
       .fields,.scan[data-mode=page] .fields{grid-template-columns:1fr 1fr}
       .grid,.visual-grid,.cap-grid,.review-grid,.ai-band{grid-template-columns:1fr}
     }
     @media(max-width:800px){
+      main.wrap{width:calc(100% - 32px)}
       header nav{position:relative;padding:14px 16px}
-      .mobile-menu-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;background:#fff;color:#171717;border:1px solid #ddd;border-radius:8px;padding:8px 12px;font-size:13px}
+      .mobile-menu-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;background:white;color:#171717;border:1px solid #ddd;border-radius:8px;padding:8px 12px;font-size:13px}
       header nav .links{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0 4px;border-top:1px solid #eee}
       header nav .links.is-open{display:flex}
+      header nav .links a{display:flex;align-items:center;min-height:44px;padding:10px 12px;font-size:15px;border-radius:6px}
       .fields,.scan[data-mode=page] .fields,.mode-options{grid-template-columns:1fr}
+      .scan,.panel{padding:16px}
       .download-band,.expert{flex-direction:column;align-items:flex-start}
+      .footer-grid{grid-template-columns:1fr 1fr}
     }
-    @media print{header,footer,.modern-hero,#recent-audits,.actions,.filters,.noprint{display:none!important}}
+    @media(max-width:540px){
+      .review-grid{grid-template-columns:1fr}
+      .review-card{padding:22px}
+      .ai-band{padding:30px}
+      .final-cta{padding:40px 18px}
+    }
+    @media print{
+      header,footer,.modern-hero,#recent-audits,.actions,.filters,.noprint,#intro,#team-reviews,#ai-tools,#audit-guide,#faq,.final-cta,.privacy-section{display:none!important}
+      main.wrap{width:100%}
+      .panel{break-inside:avoid;border:0;padding:0}
+      .tablewrap{max-height:none;overflow:visible}
+      th{position:static}
+      body{font-size:11px}
+    }
   </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SEObySaran Website SEO Audit","url":"https://seobysaran.vercel.app/audit/","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 </head>
 <body>
   <header>
     <nav aria-label="Main navigation">
       <a class="brand" href="/"><img alt="" src="/assets/favicon.png"/>SEObySaran.</a>
-      <button class="mobile-menu-toggle" type="button" aria-controls="audit-primary-links" aria-expanded="false" aria-label="Open navigation"><span>Menu</span></button>
+      <button class="mobile-menu-toggle" type="button" aria-controls="audit-primary-links" aria-expanded="false" aria-label="Open navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>Menu</span>
+      </button>
       <div class="links" id="audit-primary-links">
         <a href="/">Home</a>
         <a href="/about/">About</a>
@@ -154,58 +223,60 @@
       <div class="hero-pill">FREE WEBSITE SEO AUDIT</div>
       <h1>Find what holds your website back.</h1>
       <p>Discover technical SEO issues, on-page improvements and conversion opportunities. Get a free, prioritised report built for action.</p>
+      <div class="showcase">
+        <div class="form-float">
+          <form class="scan" id="form" data-mode="site">
+            <fieldset class="audit-mode">
+              <legend>Choose audit type</legend>
+              <div class="mode-options">
+                <label>
+                  <input type="radio" name="auditMode" value="site" checked/>
+                  <span><strong>Website audit</strong><small>Crawl multiple internal URLs</small></span>
+                </label>
+                <label>
+                  <input type="radio" name="auditMode" value="page"/>
+                  <span><strong>Single page audit</strong><small>Check one specific URL</small></span>
+                </label>
+              </div>
+            </fieldset>
 
-      <div class="form-float">
-        <form class="scan" id="form" data-mode="site">
-          <fieldset class="audit-mode">
-            <legend>Choose audit type</legend>
-            <div class="mode-options">
-              <label>
-                <input type="radio" name="auditMode" value="site" checked/>
-                <span><strong>Website audit</strong><small>Crawl multiple internal URLs</small></span>
-              </label>
-              <label>
-                <input type="radio" name="auditMode" value="page"/>
-                <span><strong>Single page audit</strong><small>Check one specific URL</small></span>
-              </label>
+            <div class="fields">
+              <div>
+                <label for="url" id="urlLabel">Website URL</label>
+                <input autocomplete="url" id="url" maxlength="1000" placeholder="https://yourwebsite.com" required/>
+              </div>
+              <div class="email-field">
+                <label for="email">Email address *</label>
+                <input autocomplete="email" id="email" maxlength="254" placeholder="you@gmail.com" required type="email"/>
+              </div>
+              <div id="limitField">
+                <label for="limit">Pages</label>
+                <select id="limit">
+                  <option value="10">10</option>
+                  <option value="15" selected>15</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                  <option value="250">250</option>
+                  <option value="500">500</option>
+                </select>
+              </div>
+              <button id="run" type="submit">Analyse my website →</button>
             </div>
-          </fieldset>
 
-          <div class="fields">
-            <div>
-              <label for="url" id="urlLabel">Website URL</label>
-              <input autocomplete="url" id="url" maxlength="1000" placeholder="https://yourwebsite.com" required/>
+            <p class="fine" style="margin-top:12px">
+              <label><input id="permission" required type="checkbox"/>I own this website or have permission to audit it.</label>
+            </p>
+            <div class="privacy-fields" style="margin:14px 0">
+              <p class="fine">
+                <label><input id="contactConsent" type="checkbox"/> I'd like Saran to contact me with SEO recommendations (optional).</label>
+              </p>
+              <p class="fine">By running an audit, you agree that the audited domain and public website icon may appear in Recently audited websites. Your email and audit summary are stored privately for up to 90 days; your findings and email are never displayed publicly. Only audit sites you have permission to check and list publicly. <a href="#audit-privacy">Privacy and removal requests</a>.</p>
             </div>
-            <div class="email-field">
-              <label for="email">Email address *</label>
-              <input autocomplete="email" id="email" maxlength="254" placeholder="you@gmail.com" required type="email"/>
-            </div>
-            <div id="limitField">
-              <label for="limit">Pages</label>
-              <select id="limit">
-                <option value="10">10</option>
-                <option value="15" selected>15</option>
-                <option value="50">50</option>
-                <option value="100">100</option>
-                <option value="250">250</option>
-                <option value="500">500</option>
-              </select>
-            </div>
-            <button id="run" type="submit">Analyse my website →</button>
-          </div>
-
-          <p class="fine" style="margin-top:12px">
-            <label><input id="permission" required type="checkbox"/>I own this website or have permission to audit it.</label>
-          </p>
-          <p class="fine">
-            <label><input id="contactConsent" type="checkbox"/> I'd like Saran to contact me with SEO recommendations (optional).</label>
-          </p>
-          <p class="fine">By running an audit, you agree that the audited domain and public website icon may appear in Recently audited websites. Your email and audit summary are stored privately for up to 90 days; your findings and email are never displayed publicly. <a href="#audit-privacy">Privacy and removal requests</a>.</p>
-          <div aria-live="polite" id="status" role="status"></div>
-          <div class="fine"><span id="modeHelp">Crawls internal URLs and lets you filter URLs in each report section below.</span></div>
-        </form>
+            <div aria-live="polite" id="status" role="status"></div>
+            <div class="fine"><span id="modeHelp">Crawls internal URLs and lets you filter URLs in each report section below.</span></div>
+          </form>
+        </div>
       </div>
-
       <div class="hero-benefits">
         <span>✓ Free report</span>
         <span>✓ No account required</span>
@@ -214,13 +285,14 @@
     </section>
 
     <section class="section noprint" id="recent-audits">
-      <p class="eyebrow">RECENT AUDIT ACTIVITY</p>
+      <p class="logo-kicker">RECENT AUDIT ACTIVITY</p>
       <h2>Recently audited websites.</h2>
       <div aria-live="polite" class="recent-grid" id="recent-list"></div>
       <p class="fine" id="recent-status" role="status">Loading recent audits…</p>
+      <p class="logo-note">Websites analysed using this tool. Not a client or endorsement list. <a href="/#contact">Request removal</a></p>
     </section>
 
-    <!-- UPDATED STUDIO-STYLE REPORT SECTION WITH PER-SECTION URL FILTERS -->
+    <!-- STUDIO-STYLE AUDIT REPORT SECTION WITH PER-SECTION URL FILTERS -->
     <section aria-live="polite" class="section" hidden="" id="report">
       <div class="row">
         <div>
@@ -388,63 +460,109 @@
     </section>
 
     <section class="section" id="intro">
+      <div class="section-heading">
+        <span class="eyebrow">THE AUDIT TOOLKIT</span>
+        <h2>A clearer view of your website.<br/><span>Better decisions start here.</span></h2>
+      </div>
       <div class="cap-grid">
-        <article><h3>Technical SEO</h3><p>Review response codes, redirects, canonical tags and indexing directives.</p></article>
-        <article class="accent"><h3>On-page insights</h3><p>Identify metadata, heading, image and structured data opportunities.</p></article>
-        <article><h3>Visual reporting</h3><p>Filter URLs inside every report section and export CSV or PDF files.</p></article>
+        <article><div class="cap-icon">↗</div><div><h3>Technical SEO</h3><p>Review response codes, redirects, canonical tags and indexing directives.</p></div></article>
+        <article class="accent"><div class="cap-icon">▤</div><div><h3>On-page insights</h3><p>Identify metadata, heading, image and structured data opportunities.</p></div></article>
+        <article><div class="cap-icon">◉</div><div><h3>Visual reporting</h3><p>Explore charts and crawled URLs, then download detailed recommendations.</p></div></article>
+      </div>
+      <div class="scope-note">
+        <h2>What does this audit check?</h2>
+        <p>HTTP errors and redirects, title tags, meta descriptions, H1 headings, canonical tags, noindex, image alt attributes, viewport, language, JSON-LD syntax, mixed content and duplicate metadata in the sampled pages.</p>
+        <p><strong>What it does not check:</strong> live Google indexing, rankings, backlink quality, rendered JavaScript, Core Web Vitals, accessibility compliance, external link or image response codes, or sitemap coverage. The enhanced checks include sampled broken internal links, heading hierarchy, canonical conflicts, structured data types, HTML size, image dimension hints, social metadata, HSTS and contact-path signals. These are static HTML observations, not measured Core Web Vitals or verified AI visibility. The score is a custom on-page checklist estimate, not a Google ranking score.</p>
       </div>
     </section>
 
-    <section class="section noprint" id="team-reviews">
-      <div class="review-grid">
-        <article class="review-card"><blockquote>Streamlines technical checks, on-page reviews, and SEO workflows in one place.</blockquote><strong>Team Feedback</strong></article>
-        <article class="review-card"><blockquote>Helps spot missing metadata, redirects, and link issues quickly before publishing.</blockquote><strong>Workflow Notes</strong></article>
+    <section class="reviews noprint" id="team-reviews">
+      <div class="section-heading">
+        <span class="eyebrow">FROM THE TEAM</span>
+        <h2>Built around real SEO workflows.<br/><span>What the team says.</span></h2>
+        <p>Feedback on the internal Eflot SEO Studio and its AI SEO tools, not reviews of this public website audit.</p>
       </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <span aria-hidden="true" class="quote-mark">“</span>
+          <blockquote>Blog Checker saves 15 to 20 minutes per blog. Photo Geotagger cuts geotagging to 2 to 3 minutes. Copy Rules Checker quickly flags copy that breaks our guidelines.</blockquote>
+          <a class="review-person" href="https://www.linkedin.com/in/yuvaprasanth-s/" rel="noopener noreferrer" target="_blank">
+            <div><strong>Yuvaprasanth</strong><small>Digital Marketing Executive</small></div>
+            <span aria-label="LinkedIn profile" class="linkedin-mark">in ↗</span>
+          </a>
+        </article>
+        <article class="review-card">
+          <span aria-hidden="true" class="quote-mark">“</span>
+          <blockquote>Very useful for creating content for Instagram, YouTube, Facebook and Twitter. It writes captions, hashtags and video scripts, so content planning is easier and faster.</blockquote>
+          <a class="review-person" href="https://www.linkedin.com/in/arshitha-s-belludi/" rel="noopener noreferrer" target="_blank">
+            <div><strong>Arshitha Belludi</strong><small>Social Media Intern</small></div>
+            <span aria-label="LinkedIn profile" class="linkedin-mark">in ↗</span>
+          </a>
+        </article>
+      </div>
+      <p class="review-note">Individual team feedback; reported time savings are not independently measured. <a href="/case-studies/seo-studio-automation/">Read the case study ↗</a></p>
     </section>
 
     <section class="ai-band noprint" id="ai-tools">
-      <div>
+      <div class="ai-copy">
         <span class="eyebrow">THE NEXT STEP</span>
         <h2>Go beyond the website audit.</h2>
-        <p>Explore AI brand mentions, content planning and everyday search workflows.</p>
-        <a class="btn outline" href="/ai-visibility-checker/">Explore AI SEO tools ↗</a>
+        <p>Explore AI brand mentions, content planning and everyday search workflows in one workspace.</p>
+        <a class="btn light" href="/ai-visibility-checker/">Request access to AI SEO tools ↗</a>
+        <small>Sign-in and approval from Saran required.</small>
       </div>
-      <div class="metric" style="background:#242424;color:#fff;border-color:#3a3a3a">
-        <b>Studio Crawl &amp; Filters</b>
-        <p style="color:#ccc;margin:6px 0 0;font-size:13px">Filter URLs by status, indexability, metadata, or keyword in every section.</p>
+      <div aria-label="Illustrative AI tools interface" class="ai-visual">
+        <span class="eyebrow">AI SEO WORKSPACE · PREVIEW</span>
+        <div class="ai-window"><b>AI visibility</b><span>Brand mentions · Content opportunities</span><div class="ai-lines"><i></i><i></i><i></i></div></div>
+        <div class="ai-window"><b>Technical SEO</b><span>Checks · Reports · Recommendations</span></div>
       </div>
     </section>
 
     <section class="guide-section noprint" id="audit-guide">
       <h2>Check your website for technical and on-page SEO issues</h2>
-      <p>Enter a public URL you own or have permission to audit, select the page limit, and review the findings and filtered URL lists below.</p>
+      <p>A website SEO audit helps you find problems that may make pages difficult to crawl, understand or use. This checker follows internal links from the URL you submit and checks public HTML pages.</p>
+      <h3>How to use your free SEO audit report</h3>
+      <ol>
+        <li>Enter a website you own or have permission to audit.</li>
+        <li>Choose how many URLs to check and run the audit.</li>
+        <li>Review the high-priority findings and filter URLs in each section.</li>
+        <li>Download the PDF or CSV, make changes and audit again.</li>
+      </ol>
+      <h3>What should you fix first?</h3>
+      <p>Start with broken pages and missing titles. Review indexing directives and canonical tags before changing them, because some exclusions are intentional. Then improve metadata, headings and image descriptions where needed.</p>
+      <p>Built by <a href="/about/">Saran Senthilkumar</a>, an SEO practitioner working on technical SEO and AI search. Explore my <a href="/projects/">SEO projects</a> and <a href="/blog/">SEO insights</a>.</p>
     </section>
 
     <div class="faq-section noprint" id="faq">
       <h2>Frequently asked questions.</h2>
-      <details><summary>Can I filter URLs in each section?</summary><p>Yes. Each section includes dropdown and search filters so you can narrow down URLs independently.</p></details>
-      <details><summary>Can I download the report?</summary><p>Yes. Export findings CSV, crawled URLs CSV, or a printable PDF report.</p></details>
+      <details><summary>Is this a full Screaming Frog replacement?</summary><p>No. It is a browser-accessible audit for public pages. Use a dedicated desktop crawler for very large websites and deeper technical audits.</p></details>
+      <details><summary>Does a high score guarantee Google rankings?</summary><p>No. The score only reflects checks on the successfully retrieved HTML pages. Content quality, competition and other ranking factors are not measured.</p></details>
+      <details><summary>Can I download my results?</summary><p>Yes. After an audit completes, download a branded PDF or CSV files for issues and pages.</p></details>
+      <details><summary>Is an email address required?</summary><p>Yes. Enter a valid email address to run the audit. Your email is not displayed in the public gallery.</p></details>
+      <details><summary>How many pages can I check?</summary><p>Choose a single page audit for one specific URL, or a website audit for 10, 15, 50, 100, 250 or 500 URLs, subject to crawl restrictions and time limits.</p></details>
+      <details><summary>Can Saran help me fix the findings?</summary><p>Yes. Use the contact link in your report to discuss technical SEO and other improvements.</p></details>
     </div>
 
     <section class="final-cta noprint">
       <span class="eyebrow">FROM INSIGHTS TO ACTION</span>
-      <h2>Ready to improve your website’s search visibility?</h2>
+      <h2>Ready to improve your<br/>website’s search visibility?</h2>
       <p>Discuss your audit with Saran and identify the fixes that matter most.</p>
-      <a class="btn outline" href="/#contact">Discuss your website ↗</a>
+      <a class="btn light" href="/#contact">Discuss your website ↗</a>
+      <a class="btn dark-outline" href="/projects/">Explore my work</a>
     </section>
 
     <section class="privacy-section noprint" id="audit-privacy">
       <h2>Audit data and privacy</h2>
-      <p>Email is required to run the audit. Audit summaries and contact requests are handled according to your configured retention notice.</p>
+      <p>Email is required to run the free audit. We store your email, audited domain, audit date, score and aggregate finding counts privately for up to 90 days, subject to configured retention. Raw page content and individual findings are not stored. Successfully audited domains and their public icons may appear in the recent audits gallery for up to 90 days. This does not indicate a client relationship or endorsement. Marketing follow-up is optional. <a href="/#contact">Contact Saran</a> to request deletion or removal from the public gallery.</p>
     </section>
   </main>
 
   <footer>
     <div class="wrap footer-grid">
-      <div><a class="brand" href="/">SEOBySaran.</a><p>Practical SEO, AEO and GEO.</p></div>
+      <div><a class="brand" href="/">SEOBySaran.</a><p>Practical SEO, AEO and GEO.<br/>Built for better search visibility.</p></div>
       <div><b>Portfolio</b><a href="/about/">About</a><a href="/projects/">Projects</a><a href="/case-studies/">Case studies</a></div>
-      <div><b>Resources</b><a href="/blog/">Blogs</a><a href="/audit/">SEO audit</a></div>
-      <div><b>Connect</b><a href="/#contact">Contact</a><a href="https://www.linkedin.com/in/saran-senthilkumar1302/">LinkedIn</a></div>
+      <div><b>Resources</b><a href="/blog/">Blogs</a><a href="/audit/">SEO audit</a><a href="/ai-visibility-checker/">AI SEO tools</a></div>
+      <div><b>Connect</b><a href="/#contact">Contact</a><a href="https://www.linkedin.com/in/saran-senthilkumar1302/">LinkedIn</a><a href="#audit-privacy">Privacy</a></div>
     </div>
     <div class="wrap footer-bottom">© 2026 SEObySaran.</div>
   </footer>
