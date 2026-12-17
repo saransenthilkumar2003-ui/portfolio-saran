@@ -1,87 +1,86 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- Homepage -->
   <url>
-    <loc>https://seobysaran.vercel.app/</loc>
+    <loc>https://seobysaran.in/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 
   <!-- About -->
   <url>
-    <loc>https://seobysaran.vercel.app/about/</loc>
+    <loc>https://seobysaran.in/about/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 
   <!-- Projects -->
   <url>
-    <loc>https://seobysaran.vercel.app/projects/</loc>
+    <loc>https://seobysaran.in/projects/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 
   <!-- Case Studies -->
   <url>
-    <loc>https://seobysaran.vercel.app/case-studies/</loc>
+    <loc>https://seobysaran.in/case-studies/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 
   <url>
-    <loc>https://seobysaran.vercel.app/case-studies/seo-studio-automation/</loc>
+    <loc>https://seobysaran.in/case-studies/seo-studio-automation/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 
   <!-- Free SEO Audit Tool -->
   <url>
-    <loc>https://seobysaran.vercel.app/audit/</loc>
+    <loc>https://seobysaran.in/audit/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 
   <!-- AI Visibility Checker -->
   <url>
-    <loc>https://seobysaran.vercel.app/ai-visibility-checker/</loc>
+    <loc>https://seobysaran.in/ai-visibility-checker/</loc>
     <lastmod>2026-12-15</lastmod>
   </url>
 
   <!-- Blog Index -->
   <url>
-    <loc>https://seobysaran.vercel.app/blog/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://seobysaran.in/blog/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 
   <!-- Blog Articles -->
   <url>
-    <loc>https://seobysaran.vercel.app/blog/blogs-faqs-comparisons/</loc>
+    <loc>https://seobysaran.in/blog/blogs-faqs-comparisons/</loc>
   </url>
 
   <url>
-    <loc>https://seobysaran.vercel.app/blog/google-search-console-content-opportunities/</loc>
+    <loc>https://seobysaran.in/blog/google-search-console-content-opportunities/</loc>
   </url>
 
   <url>
-    <loc>https://seobysaran.vercel.app/blog/topic-clusters-content-funnel/</loc>
+    <loc>https://seobysaran.in/blog/topic-clusters-content-funnel/</loc>
   </url>
 
   <url>
-    <loc>https://seobysaran.vercel.app/blog/internal-linking-strategy/</loc>
+    <loc>https://seobysaran.in/blog/internal-linking-strategy/</loc>
   </url>
 
   <url>
-    <loc>https://seobysaran.vercel.app/blog/tofu-mofu-bofu-content/</loc>
+    <loc>https://seobysaran.in/blog/tofu-mofu-bofu-content/</loc>
   </url>
 
   <url>
-    <loc>https://seobysaran.vercel.app/blog/why-businesses-need-seo/</loc>
+    <loc>https://seobysaran.in/blog/why-businesses-need-seo/</loc>
   </url>
 
   <url>
-  <loc>https://seobysaran.vercel.app/blog/eeat-signals-ai-search/</loc>
-  <lastmod>2026-12-15</lastmod>
+    <loc>https://seobysaran.in/blog/eeat-signals-ai-search/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 
   <url>
-  <loc>https://seobysaran.vercel.app/blog/google-search-year-review-2026/</loc>
-  <lastmod>2026-12-17</lastmod>
+    <loc>https://seobysaran.in/blog/google-search-year-review-2026/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 
 </urlset>
