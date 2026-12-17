@@ -331,7 +331,7 @@ async function paGet(url,ms){
 /* ---- Single page audit, same checks as SEO Studio's Page audit ---- */
 async function paAudit(url,srv){
  const R={url,mode:'fetch',ts:Date.now(),chain:[],headers:{}};
- const got=await paGet(url,25000);
+ pgStep(0);const got=await paGet(url,25000);
  if(!got||(!got.body&&got.failed)){
   if(got&&got.code){R.code=got.code;R.final=url;R.chain=[{url,code:got.code}];R.checks=paChecks(R);R.score=paScore(R.checks);return R}
   return null}
@@ -343,10 +343,10 @@ async function paAudit(url,srv){
  if(sCode>=300&&sCode<400)R.chain=[{url,code:sCode,location:moved?R.final:''},{url:R.final,code:R.code||'OK'}];
  else if(moved)R.chain=[{url,code:'Redirect',location:R.final},{url:R.final,code:R.code||'OK'}];
  else R.chain=[{url:R.final,code:R.code||'OK'}];
- try{const o=new URL(R.final);const rb=await paGet(o.origin+'/robots.txt',12000);
+ pgStep(1);try{const o=new URL(R.final);const rb=await paGet(o.origin+'/robots.txt',12000);
   if(rb&&rb.body&&!/<html/i.test(rb.body.slice(0,600)))R.robots=robotsCheck(parseRobots(rb.body),'googlebot',o.pathname+o.search);
   else R.robots={none:true}}catch(e){R.robots={none:true}}
- R.p=crParse(html,R.final);R.x=paExtra(html,R.final);
+ pgStep(2);R.p=crParse(html,R.final);R.x=paExtra(html,R.final);
  R.checks=paChecks(R).filter(c=>c.n!=='HSTS header');R.score=paScore(R.checks);
  try{paDetails(R,R.checks)}catch(e){}
  return R;
@@ -405,15 +405,73 @@ function paShow(R){
 
 /* ---- Hook into the form: website audits run exactly as before; single page audits use the checks above ---- */
 const form=document.getElementById('form'),runBtn=document.getElementById('run'),status=document.getElementById('status');
+
+/* ---- Progress display while an audit runs, so the wait never looks stuck ---- */
+const PG={box:null,iv:null,t0:0,steps:[],tau:15,label:''};
+const PG_TIPS=['A clear title tag is still one of the strongest on-page signals.','Pages with one H1 and logical H2s are easier for Google and AI tools to read.','Alt text helps Google Images, AI answers and screen readers understand your photos.','A self-referencing canonical tells Google which URL is the main one.','Meta descriptions do not change rankings, but a good one earns more clicks.','Schema markup can win rich results like FAQs, stars and breadcrumbs.','Internal links help Google find and value your important pages.','Mixed HTTP content on an HTTPS page can show a "Not secure" warning.'];
+function pgStart(mode){
+ pgStop(true);
+ const page=mode==='page';
+ PG.steps=page?[['🌐','Reading the page','#7955bf'],['🤖','Checking robots.txt','#2f7de1'],['🔍','Running SEO checks','#0f9d8a'],['📊','Building your report','#ee7a2f']]
+  :[['🌐','Connecting','#7955bf'],['🧭','Finding pages','#2f7de1'],['🔍','Checking SEO issues','#0f9d8a'],['📊','Building your report','#ee7a2f']];
+ PG.tau=page?6:18;PG.t0=Date.now();PG.cur=0;PG.auto=!page;PG.tip=Math.floor(Math.random()*PG_TIPS.length);
+ if(!document.getElementById('pg-css')){const st=document.createElement('style');st.id='pg-css';st.textContent=`
+#pg-box{position:relative;margin:16px 0 6px;padding:2px;border-radius:18px;background:linear-gradient(120deg,#7955bf,#e0559b,#f59e0b,#14b8a6,#2f7de1,#7955bf);background-size:300% 300%;animation:pgflow 6s linear infinite}
+#pg-box .pg-in{border-radius:16px;padding:20px 22px;background:linear-gradient(135deg,#fbf9ff 0%,#fff6fb 45%,#f2fbff 100%);display:grid;grid-template-columns:118px minmax(0,1fr);gap:22px;align-items:center}
+#pg-box .pg-ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from -90deg,#7955bf,#e0559b,#f59e0b,#14b8a6 var(--p,3%),#ece8f4 var(--p,3%));transition:--p .6s;box-shadow:0 8px 26px #7955bf30}
+#pg-box .pg-core{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
+#pg-box .pg-core b{font-size:26px;letter-spacing:-.04em;line-height:1;background:linear-gradient(90deg,#7955bf,#e0559b);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pg-box .pg-core small{font-size:11px;color:#777;font-variant-numeric:tabular-nums;margin-top:4px}
+#pg-box h4{margin:0 0 4px;font-size:17px;letter-spacing:-.02em;color:#171717}
+#pg-box .pg-sub{font-size:12px;color:#666;margin:0 0 12px}
+#pg-box .pg-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#pg-box .pg-st{--c:#999;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:11.5px;font-weight:600;color:#9a96a6;padding:10px 6px;border-radius:12px;background:#ffffffb3;border:1px solid #eee9f5;transition:all .35s}
+#pg-box .pg-st .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#f3f1f7;filter:grayscale(1);opacity:.55;transition:all .35s}
+#pg-box .pg-st.on{color:var(--c);border-color:var(--c);background:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 25%,transparent);transform:translateY(-2px)}
+#pg-box .pg-st.on .ic{filter:none;opacity:1;background:color-mix(in srgb,var(--c) 15%,#fff);animation:pgbob 1.1s ease-in-out infinite}
+#pg-box .pg-st.ok{color:#1d6b38}
+#pg-box .pg-st.ok .ic{filter:none;opacity:1;background:linear-gradient(135deg,#22c55e,#14b8a6);color:#fff;font-size:17px;font-weight:800}
+#pg-box .pg-bar{grid-column:1/-1;height:8px;border-radius:8px;background:#ece8f4;overflow:hidden}
+#pg-box .pg-bar i{display:block;height:100%;width:3%;border-radius:8px;background:linear-gradient(90deg,#7955bf,#e0559b,#f59e0b,#14b8a6,#2f7de1);background-size:200% 100%;animation:pgshine 1.6s linear infinite;transition:width .6s ease}
+#pg-box .pg-tip{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#4a4656;background:#fff;border:1px dashed #e3dcef;border-radius:10px;padding:10px 12px;margin:0;transition:opacity .35s}
+#pg-box .pg-tip b{color:#e0559b;white-space:nowrap}
+.pg-spin{display:inline-block;width:14px;height:14px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:pgspin .8s linear infinite;vertical-align:-2px;margin-right:8px}
+#run.pg-busy{opacity:1!important;background:linear-gradient(90deg,#7955bf,#e0559b,#f59e0b,#7955bf);background-size:300% 100%;animation:pgflow 3s linear infinite;border-color:transparent}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:3%}
+@keyframes pgspin{to{transform:rotate(360deg)}}@keyframes pgflow{to{background-position:300% 0}}@keyframes pgshine{to{background-position:-200% 0}}@keyframes pgbob{50%{transform:translateY(-3px) scale(1.06)}}
+@media(max-width:640px){#pg-box .pg-in{grid-template-columns:1fr;justify-items:center;text-align:center;padding:16px}#pg-box .pg-steps{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}
+@media (prefers-reduced-motion:reduce){#pg-box,#pg-box .pg-bar i,#pg-box .pg-st.on .ic,.pg-spin,#run.pg-busy{animation:none}}`;document.head.appendChild(st)}
+ const b=document.createElement('div');b.id='pg-box';b.setAttribute('role','status');b.setAttribute('aria-live','polite');
+ b.innerHTML=`<div class="pg-in"><div class="pg-ring" id="pg-ring"><div class="pg-core"><b id="pg-pct">3%</b><small id="pg-time">0s</small></div></div>
+ <div><h4 id="pg-msg">${page?'Auditing your page ✨':'Auditing your website ✨'}</h4><p class="pg-sub">${page?'Usually 10 to 30 seconds.':'Usually 20 to 60 seconds, depending on the site.'} Please keep this tab open.</p>
+ <div class="pg-steps">${PG.steps.map((s,i)=>`<div class="pg-st" data-i="${i}" style="--c:${s[2]}"><span class="ic">${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div></div>
+ <div class="pg-bar"><i id="pg-fill"></i></div>
+ <p class="pg-tip" id="pg-tip"><b>💡 SEO tip</b><span id="pg-tiptx">${PG_TIPS[PG.tip]}</span></p></div>`;
+ status.after(b);PG.box=b;status.textContent='';
+ PG.label=runBtn.textContent;runBtn.classList.add('pg-busy');runBtn.innerHTML='<span class="pg-spin" aria-hidden="true"></span>'+(page?'Analysing page…':'Analysing website…');
+ pgStep(0);let lastTip=Date.now();
+ PG.iv=setInterval(()=>{const s=(Date.now()-PG.t0)/1000;const pc=Math.max(3,Math.min(94,94*(1-Math.exp(-s/PG.tau))));pgSet(pc,s);
+  if(PG.auto){const at=[0,4,12,40];let k=0;at.forEach((x,i)=>{if(s>=x)k=i});if(k>PG.cur)pgStep(k)}
+  if(Date.now()-lastTip>5500){lastTip=Date.now();const tp=document.getElementById('pg-tip'),tx=document.getElementById('pg-tiptx');if(tp&&tx){tp.style.opacity=0;setTimeout(()=>{PG.tip=(PG.tip+1)%PG_TIPS.length;tx.textContent=PG_TIPS[PG.tip];tp.style.opacity=1},350)}}
+  if(s>45&&!PG.slow){PG.slow=1;const m=document.getElementById('pg-msg');if(m)m.textContent='Still working. Some websites answer slowly ⏳'}},500);
+}
+function pgSet(pc,s){const f=document.getElementById('pg-fill');if(f)f.style.width=pc+'%';const r=document.getElementById('pg-ring');if(r)r.style.setProperty('--p',pc+'%');const p=document.getElementById('pg-pct');if(p)p.textContent=Math.round(pc)+'%';if(s!=null){const el=document.getElementById('pg-time');if(el)el.textContent=Math.floor(s)+'s'}}
+function pgStep(i){PG.cur=Math.max(PG.cur,i);if(!PG.box)return;PG.box.querySelectorAll('.pg-st').forEach(el=>{const n=+el.dataset.i;el.className='pg-st'+(n<PG.cur?' ok':n===PG.cur?' on':'');el.querySelector('.ic').textContent=n<PG.cur?'✓':PG.steps[n][0]})}
+function pgStop(silent){clearInterval(PG.iv);PG.iv=null;PG.slow=0;
+ if(PG.box){const b=PG.box;if(silent){PG.box=null;b.remove()}else{PG.cur=PG.steps.length;pgStep(PG.steps.length);pgSet(100);const m=document.getElementById('pg-msg');if(m)m.textContent='Done! Opening your report 🎉';PG.box=null;setTimeout(()=>b.remove(),900)}}
+ runBtn.classList.remove('pg-busy');if(PG.label){runBtn.textContent=PG.label;PG.label=''}}
 const siteSubmit=form.onsubmit;
 form.onsubmit=async e=>{
  const old=document.getElementById('pa-detail');if(old)old.remove();
- if(form.querySelector('input[name="auditMode"]:checked').value!=='page')return siteSubmit.call(form,e);
+ if(form.querySelector('input[name="auditMode"]:checked').value!=='page'){
+  if(!form.checkValidity||form.checkValidity()){pgStart('site');const done=()=>pgStop(!!status.className);
+   const r=siteSubmit.call(form,e);status.textContent='';Promise.resolve(r).then(done,()=>pgStop(true));return r}
+  return siteSubmit.call(form,e)}
  e.preventDefault();
  if(document.getElementById('contactConsent').checked&&!document.getElementById('email').value.trim()){document.getElementById('email').focus();status.textContent='Enter your email or uncheck the contact option.';return}
  let url=document.getElementById('url').value.trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
  const norm=crNorm(url);if(!norm||!crHost(norm).includes('.')){status.className='error';status.textContent='Enter the full page URL, for example https://yourwebsite.com/service-page/.';return}
- runBtn.disabled=true;document.getElementById('report').hidden=true;report=null;status.className='';status.textContent='Checking the selected page and SEO signals…';
+ runBtn.disabled=true;document.getElementById('report').hidden=true;report=null;status.className='';pgStart('page');
  try{
   const srvP=fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:document.getElementById('url').value.trim(),limit:1,permission:document.getElementById('permission').checked,email:document.getElementById('email').value.trim(),noticeVersion:'audit-v2',contactConsent:document.getElementById('contactConsent').checked}),signal:AbortSignal.timeout(65000)})
    .then(async r=>{const raw=await r.text();let d=null;try{d=JSON.parse(raw)}catch(x){}return{ok:r.ok,status:r.status,d}}).catch(()=>({ok:false,status:0,d:null}));
@@ -421,14 +479,14 @@ form.onsubmit=async e=>{
   if(!srv.ok&&srv.status>=400&&srv.status<500)throw Error((srv.d&&srv.d.error)||'Audit failed');
   const data=srv.ok?srv.d:null;
   if(R&&data&&R.chain.length===1&&data.pages&&data.pages[0]){const sc=Number(data.pages[0].status);if(sc>=300&&sc<400){R.chain=[{url:norm,code:sc,location:R.final},{url:R.final,code:R.code||'OK'}];R.checks=paChecks(R).filter(c=>c.n!=='HSTS header');R.score=paScore(R.checks);try{paDetails(R,R.checks)}catch(x){}}}
-  if(R){report=paToReport(R,data);render();if(R.html)paShow(R);
+  pgStep(3);if(R){report=paToReport(R,data);pgStop(false);render();if(R.html)paShow(R);
    document.getElementById('scope').textContent='Single page audit of the page source at this URL. Links, images and page speed are not tested. The score is a custom checklist estimate, not a Google ranking score.'}
   else if(data){report=data;render()}
   else throw Error('Could not read this page. Check that it opens in a browser, then try again.');
   loadRecent();
   status.textContent='Audit finished. Your report is ready.'+(!data||data.saved===false?' Usage logging is currently unavailable.':'')+(!R&&data?' Detailed page checks could not read this page, so the standard checks are shown.':'')+(data&&data.leadSaved===false&&document.getElementById('contactConsent').checked?' Your contact request could not be saved. Please use the contact link.':'');
  }catch(err){status.className='error';status.textContent=err.message||'Audit service unavailable.'}
- finally{runBtn.disabled=false}
+ finally{pgStop(true);runBtn.disabled=false}
 };
 
 })();
