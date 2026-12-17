@@ -80,4 +80,356 @@ async function loadRecent(){
  function resize(){document.documentElement.style.setProperty('--audit-viewport',document.documentElement.clientWidth+'px');if(!mobile.matches)setOpen(false)}
  window.addEventListener('resize',resize);resize();
 })();
+</script>
+<script>
+/* Single page audit: the same checks as SEO Studio's Page audit, run in the browser. Website audits are unchanged. */
+(()=>{
+function crNorm(u,base){try{const x=new URL(u,base);if(!/^https?:$/.test(x.protocol))return null;x.hash='';
+ if((x.protocol==='https:'&&x.port==='443')||(x.protocol==='http:'&&x.port==='80'))x.port='';return x.href}catch(e){return null}}
+function crHost(u){try{return new URL(u).hostname.toLowerCase()}catch(e){return''}}
+function crBare(h){return h.replace(/^www\./,'')}
+function crParse(html,url){
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const q=s=>[...doc.querySelectorAll(s)];
+ const txt=e=>(e.textContent||'').replace(/\s+/g,' ').trim();
+ const titles=q('title').map(txt);
+ const metas=n=>q('meta[name]').filter(m=>m.getAttribute('name').toLowerCase()===n).map(m=>(m.getAttribute('content')||'').trim());
+ const canon=q('link[rel]').filter(l=>l.getAttribute('rel').toLowerCase().split(/\s+/).includes('canonical')).map(l=>crNorm(l.getAttribute('href')||'',url)).filter(Boolean);
+ const hreflang=q('link[rel="alternate"][hreflang]').map(l=>({lang:l.getAttribute('hreflang'),href:crNorm(l.getAttribute('href')||'',url)})).filter(x=>x.href);
+ const types=[];q('script[type="application/ld+json"]').forEach(s=>{try{const j=JSON.parse(s.textContent);const walk=o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return}const t=o['@type'];if(t)[].concat(t).forEach(x=>types.push(String(x)));if(o['@graph'])walk(o['@graph'])};walk(j)}catch(e){types.push('Invalid JSON-LD')}});
+ const micro=q('[itemtype]').length;
+ const links=q('a[href]').map(a=>{const h=a.getAttribute('href')||'';return{href:crNorm(h,url),raw:h,text:txt(a).slice(0,100)||(a.querySelector('img[alt]')?('[img] '+a.querySelector('img[alt]').getAttribute('alt')):''),nofollow:/nofollow/i.test(a.getAttribute('rel')||'')}}).filter(l=>l.href);
+ const imgs=q('img').map(i=>({src:crNorm(i.getAttribute('src')||i.getAttribute('data-src')||'',url),alt:i.hasAttribute('alt')?(i.getAttribute('alt')||''):null})).filter(i=>i.src);
+ const mixed=url.startsWith('https:')?q('img[src^="http:"],script[src^="http:"],link[rel=stylesheet][href^="http:"],iframe[src^="http:"]').length:0;
+ q('script,style,noscript,template,svg').forEach(e=>e.remove());
+ const bodyTxt=doc.body?txt(doc.body):'';
+ const words=bodyTxt?bodyTxt.split(' ').filter(w=>/[\p{L}\p{N}]/u.test(w)).length:0;
+ let h=0;const norm=bodyTxt.toLowerCase();for(let i=0;i<norm.length;i++){h=(h*31+norm.charCodeAt(i))|0}
+ const refresh=q('meta[http-equiv]').some(m=>m.getAttribute('http-equiv').toLowerCase()==='refresh');
+ return{titles,descs:metas('description'),robots:metas('robots').concat(metas('googlebot')).join(', ').toLowerCase(),canon,
+  h1:q('h1').map(txt),h2:q('h2').map(txt),lang:(doc.documentElement.getAttribute('lang')||'').trim(),viewport:metas('viewport').length>0,
+  hreflang,types:[...new Set(types)],micro,links,imgs,mixed,words,hash:words>20?String(h):'',refresh,ogTitle:!!q('meta[property="og:title"]').length};
+}
+function parseRobots(t){const groups=[];let g=null,last='';t.split(/\r?\n/).forEach(l=>{l=l.replace(/#.*/,'').trim();if(!l)return;const i=l.indexOf(':');if(i<0)return;const k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();
+ if(k==='user-agent'){if(!g||last!=='ua'){g={agents:[],rules:[]};groups.push(g)}g.agents.push(v.toLowerCase());last='ua'}
+ else if((k==='allow'||k==='disallow')&&g){g.rules.push({type:k,path:v});last='r'}else last='o'});return groups}
+function robotsCheck(groups,ua,path){
+ ua=ua.toLowerCase();let gs=groups.filter(g=>g.agents.some(a=>a!=='*'&&ua.indexOf(a)===0||a===ua));
+ if(!gs.length)gs=groups.filter(g=>g.agents.indexOf('*')>-1);
+ const rules=[].concat(...gs.map(g=>g.rules)).filter(r=>r.path!==''||r.type==='allow');
+ let best=null;rules.forEach(r=>{if(!r.path)return;const re=new RegExp('^'+r.path.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\\\$$|\$$/,'$'));
+  if(re.test(path)){if(!best||r.path.length>best.path.length||(r.path.length===best.path.length&&r.type==='allow'))best=r}});
+ return{allowed:!best||best.type==='allow',rule:best,group:gs.length?gs[0].agents.join(', '):'none'}}
+function paPx(t,font){try{const c=paPx.c||(paPx.c=document.createElement('canvas').getContext('2d'));c.font=font;return Math.round(c.measureText(t).width)}catch(e){return t.length*9}}
+function paExtra(html,url){
+ const doc=new DOMParser().parseFromString(html,'text/html');const q=s=>[...doc.querySelectorAll(s)];const txt=e=>(e.textContent||'').replace(/\s+/g,' ').trim();
+ const meta=(attr,n)=>{const m=q('meta['+attr+']').find(x=>x.getAttribute(attr).toLowerCase()===n);return m?(m.getAttribute('content')||'').trim():''};
+ const heads=q('h1,h2,h3,h4,h5,h6').map(h=>({l:Number(h.tagName[1]),t:txt(h).slice(0,200)}));
+ const imgs=q('img').map(i=>({src:crNorm(i.getAttribute('src')||i.getAttribute('data-src')||i.getAttribute('data-lazy-src')||'',url),alt:i.hasAttribute('alt')?(i.getAttribute('alt')||''):null,w:i.getAttribute('width'),h:i.getAttribute('height'),lazy:(i.getAttribute('loading')||'').toLowerCase()==='lazy'||i.hasAttribute('data-src')})).filter(i=>i.src&&!/^data:/.test(i.src));
+ const charset=!!(q('meta[charset]').length||q('meta[http-equiv]').some(m=>/content-type/i.test(m.getAttribute('http-equiv'))));
+ const icon=q('link[rel]').some(l=>/icon/i.test(l.getAttribute('rel')));
+ const og={title:meta('property','og:title'),desc:meta('property','og:description'),image:meta('property','og:image'),type:meta('property','og:type'),url:meta('property','og:url')};
+ const tw={card:meta('name','twitter:card'),title:meta('name','twitter:title'),image:meta('name','twitter:image')};
+ const scripts=q('script[src]').length,styles=q('link[rel~="stylesheet"]').length,iframes=q('iframe').length;
+ const sum=a=>a.reduce((n,v)=>n+v,0);
+ const weight={js:sum(q('script:not([src])').map(e=>(e.textContent||'').length)),css:sum(q('style').map(e=>(e.textContent||'').length))+sum(q('[style]').map(e=>(e.getAttribute('style')||'').length)),svg:sum(q('svg').map(e=>e.outerHTML.length)),b64:(html.match(/data:[a-z]+\/[\w.+-]+;base64,[A-Za-z0-9+\/=]+/g)||[]).reduce((n,v)=>n+v.length,0)};
+ const mixedList=url.startsWith('https:')?[...new Set(q('img[src^="http:"],script[src^="http:"],link[rel=stylesheet][href^="http:"],iframe[src^="http:"]').map(e=>e.getAttribute('src')||e.getAttribute('href')))]:[];
+ q('script,style,noscript,template,svg').forEach(e=>e.remove());const bt=doc.body?txt(doc.body):'';
+ return{heads,imgs,charset,icon,og,tw,scripts,styles,iframes,weight,mixedList,textLen:bt.length,htmlLen:html.length,sample:bt.slice(0,400)};
+}
+const PA_BLOCK=new Set([401,403,429,999]);
+function paBlocked(r){return !!r&&(PA_BLOCK.has(r.code)||(!r.code&&!!r.error&&!/DNS|not found/i.test(r.error)))}
+function paBroken(r){return !!r&&!paBlocked(r)&&(r.code>=400||(!r.code&&!!r.error))}
+function paChecks(R){
+ const C=[];const add=(g,n,s,d,fix)=>C.push({g,n,s,d:d||'',fix:fix||''});
+ const p=R.p,x=R.x,paste=R.mode==='paste';const host=R.final?crHost(R.final):'';
+ // Indexing
+ if(!paste){
+  if(R.code!=null)add('Indexing','HTTP status',R.code===200?'ok':R.code>=300&&R.code<400?'warn':'fail',R.code+(R.code===200?' OK':''),R.code===200?'':'The page must return 200 for Google to index it.');
+  const hops=R.chain.length-1;add('Indexing','Redirects',hops===0?'ok':hops===1?'warn':'fail',hops?R.chain.map(c=>c.code).join(' → ')+' ('+hops+' redirect'+(hops>1?'s':'')+')':'No redirects',hops?'Link straight to the final URL'+(hops>1?' and redirect the first URL to it in one hop':'')+'.':'');
+  if(R.loop)add('Indexing','Redirect loop','fail','The URL redirects back to itself.','Fix the redirect rules.');
+  add('Indexing','HTTPS',R.final.startsWith('https:')?'ok':'fail',R.final.startsWith('https:')?'Served over HTTPS':'Served over HTTP','Serve the page over HTTPS and 301 redirect HTTP to HTTPS.');
+  if(R.final.startsWith('https:')&&R.httpRedir!=null)add('Indexing','HTTP redirects to HTTPS',R.httpRedir?'ok':'fail',R.httpRedir?'http:// version redirects to https://':'http:// version does not redirect to https://','Add a 301 redirect from http:// to https://.');
+  if(R.robots)add('Indexing','robots.txt',R.robots.none?'info':R.robots.allowed?'ok':'fail',R.robots.none?'No robots.txt found':R.robots.allowed?'Googlebot is allowed':'Blocked by rule: '+(R.robots.rule?R.robots.rule.type+': '+R.robots.rule.path:''),R.robots.allowed===false?'Remove or change the Disallow rule if this page should rank.':'');
+  if(R.headers['x-robots-tag'])add('Indexing','X-Robots-Tag header',/noindex|none/i.test(R.headers['x-robots-tag'])?'fail':'info',R.headers['x-robots-tag'],/noindex|none/i.test(R.headers['x-robots-tag'])?'The server tells Google not to index this page. Remove the header if it should rank.':'');
+ }
+ if(!p){return C}
+ add('Indexing','Meta robots',/noindex|none/.test(p.robots)?'fail':/nofollow/.test(p.robots)?'warn':'ok',p.robots||'Not set (index, follow)',/noindex|none/.test(p.robots)?'Remove noindex if this page should show in Google.':/nofollow/.test(p.robots)?'Remove nofollow so links on this page pass value.':'');
+ const can=p.canon;add('Indexing','Canonical',!can.length?'warn':can.length>1?'fail':can[0]===R.final?'ok':'warn',!can.length?'Missing':can.length>1?can.length+' canonical tags':can[0]===R.final?'Self-referencing':'Points to '+can[0],!can.length?'Add a self-referencing canonical tag.':can.length>1?'Keep one canonical tag.':can[0]!==R.final?'This page asks Google to index another URL. Check that is intended.':'');
+ // Titles and meta
+ const t=p.titles[0]||'';const tpx=t?paPx(t,'20px Arial'):0;
+ add('Title and meta','Page title',!t?'fail':p.titles.length>1?'fail':(t.length>60||tpx>580||t.length<30)?'warn':'ok',t?`"${t}" · ${t.length} characters · ${tpx}px`:'Missing',!t?'Add a title of 30 to 60 characters with the main keyword.':p.titles.length>1?'Keep one <title> tag.':t.length>60||tpx>580?'Shorten it so Google does not cut it off (about 580px).':t.length<30?'Add the keyword and a benefit to use the space.':'');
+ const d=p.descs[0]||'';const dpx=d?paPx(d,'14px Arial'):0;
+ add('Title and meta','Meta description',!d?'warn':p.descs.length>1?'fail':(d.length>155||d.length<70)?'warn':'ok',d?`${d.length} characters · ${dpx}px`:'Missing',!d?'Write a 120 to 155 character summary with a reason to click.':p.descs.length>1?'Keep one meta description.':d.length>155?'Shorten it so it shows in full.':d.length<70?'Add detail and a call to action.':'');
+ // Headings
+ const h1=p.h1;add('Headings','H1',!h1.length?'fail':h1.length>1?'warn':h1[0].length>70?'warn':'ok',!h1.length?'Missing':h1.length>1?h1.length+' H1 tags':`"${h1[0]}"`,!h1.length?'Add one H1 that says what the page is about.':h1.length>1?'Use one H1 and turn the rest into H2s.':h1[0].length>70?'Shorten the main heading.':'');
+ if(h1[0]&&t&&h1[0].toLowerCase()===t.toLowerCase())add('Headings','H1 same as title','info','The H1 and title are identical','Fine, though varying the wording can cover more search terms.');
+ add('Headings','H2 sections',p.h2.length?'ok':'warn',p.h2.length+' H2 heading'+(p.h2.length===1?'':'s'),p.h2.length?'':'Break the content into sections with H2 headings.');
+ let skip='';for(let i=1;i<x.heads.length;i++){if(x.heads[i].l>x.heads[i-1].l+1){skip='H'+x.heads[i-1].l+' → H'+x.heads[i].l+' at "'+x.heads[i].t.slice(0,50)+'"';break}}
+ add('Headings','Heading order',skip?'warn':'ok',skip||'No skipped levels',skip?'Do not skip levels (for example H2 straight to H4).':'');
+ // Content
+ add('Content','Word count',p.words<200?'warn':'ok',p.words+' words',p.words<200?'Thin content. Add useful detail, or merge with a related page.':'');
+ const ratio=x.htmlLen?Math.round(100*x.textLen/x.htmlLen):0;add('Content','Text to HTML ratio',ratio<10?'info':'ok',ratio+'%',ratio<10?'Heavy code for little text. Remove unused scripts and inline code.':'');
+ if(!paste)add('Content','HTML size',R.size>500000?'warn':'ok',Math.round((R.size||x.htmlLen)/1024)+' KB',R.size>500000?'Remove inline code and unused markup.':'');
+ if(p.refresh)add('Content','Meta refresh','warn','Page uses a meta refresh','Use a 301 redirect instead.');
+ // Links
+ const L=p.links;const intl=L.filter(l=>crBare(crHost(l.href))===crBare(host)),extl=L.filter(l=>crBare(crHost(l.href))!==crBare(host));
+ add('Links','Internal links',intl.length?'ok':'warn',intl.length+' internal, '+extl.length+' external',intl.length?'':'Add links to related pages on your site.');
+ if(R.chk){
+  const bad=a=>a.filter(l=>paBroken(R.chk.get(l.href)));
+  const blk=[...new Set(L.filter(l=>paBlocked(R.chk.get(l.href))).map(l=>l.href))];
+  const red=a=>a.filter(l=>{const r=R.chk.get(l.href);return r&&r.code>=300&&r.code<400});
+  const bi=[...new Set(bad(intl).map(l=>l.href))],be=[...new Set(bad(extl).map(l=>l.href))],ri=[...new Set(red(intl).map(l=>l.href))];
+  add('Links','Broken internal links',bi.length?'fail':'ok',bi.length?bi.length+': '+bi.slice(0,3).join(', '):'None found',bi.length?'Fix or remove these links, or redirect the dead pages.':'');
+  add('Links','Broken external links',be.length?'warn':'ok',be.length?be.length+': '+be.slice(0,3).join(', '):'None found',be.length?'Replace or remove these outbound links.':'');
+  add('Links','Internal links that redirect',ri.length?'warn':'ok',ri.length?ri.length+' link'+(ri.length>1?'s':''):'None',ri.length?'Point these links straight to the final URL.':'');
+  if(blk.length)add('Links','Links that refuse automated checks','info',blk.length+' link'+(blk.length>1?'s':'')+', for example '+blk[0],'These sites (LinkedIn, for example) block bots, so they could not be checked. They are not counted as broken. Open one in your browser if you want to be sure.');
+ }else add('Links','Broken links','info','Not checked in the free page audit','Open the links you care about in a browser, or contact Saran for a full crawl that checks every link.');
+ const vague=L.filter(l=>/^(click here|here|read more|more|learn more|this page|link|view more)$/i.test(l.text));add('Links','Anchor text',vague.length?'warn':'ok',vague.length?vague.length+' vague anchor'+(vague.length>1?'s':'')+' like "'+vague[0].text+'"':'Descriptive',vague.length?'Use words that describe the target page instead of "click here" or "read more".':'');
+ const nfi=intl.filter(l=>l.nofollow).length;if(nfi)add('Links','Internal nofollow links','warn',nfi+' link'+(nfi>1?'s':''),'Remove nofollow from links to your own pages.');
+ // Images
+ const im=x.imgs;const noalt=im.filter(i=>i.alt===null||i.alt==='');const nodim=im.filter(i=>!i.w||!i.h);
+ add('Images','Alt text',!im.length?'info':noalt.length?'warn':'ok',!im.length?'No images':noalt.length?noalt.length+' of '+im.length+' images have no alt text':'All '+im.length+' images have alt text',noalt.length?'Describe each meaningful image in its alt text.':'');
+ if(im.length)add('Images','Width and height set',nodim.length?'warn':'ok',nodim.length?nodim.length+' of '+im.length+' images have no width or height':'All set',nodim.length?'Add width and height to stop the layout jumping (CLS).':'');
+ if(R.chk&&im.length){const big=im.filter(i=>{const r=R.chk.get(i.src);return r&&r.size>102400});const br=im.filter(i=>paBroken(R.chk.get(i.src)));
+  add('Images','Image size',big.length?'warn':'ok',big.length?big.length+' over 100 KB':'All under 100 KB, where the size is known',big.length?'Compress, resize and use WebP.':'');
+  add('Images','Broken images',br.length?'fail':'ok',br.length?br.length+' broken':'None',br.length?'Fix or replace these image URLs.':'')}
+ // Schema and social
+ add('Schema and social','Structured data',p.types.includes('Invalid JSON-LD')?'fail':(p.types.length||p.micro)?'ok':'warn',p.types.length?p.types.join(', '):p.micro?p.micro+' microdata items':'None found',p.types.includes('Invalid JSON-LD')?'The schema code does not parse. Fix the JSON-LD syntax and test it in Google\'s Rich Results Test.':(!p.types.length&&!p.micro)?'Add schema such as Organization, Article, Service, FAQ or Breadcrumb.':'');
+ const ogm=['title','desc','image'].filter(k=>!x.og[k]);add('Schema and social','Open Graph tags',ogm.length?'warn':'ok',ogm.length?'Missing og:'+ogm.map(k=>k==='desc'?'description':k).join(', og:'):'Title, description and image set',ogm.length?'Add these so links look good on LinkedIn, Facebook and WhatsApp.':'');
+ add('Schema and social','Twitter card',x.tw.card?'ok':'info',x.tw.card||'Not set',x.tw.card?'':'Optional: add twitter:card (summary_large_image).');
+ // Mobile and technical
+ add('Mobile and technical','Viewport',p.viewport?'ok':'fail',p.viewport?'Set':'Missing',p.viewport?'':'Add <meta name="viewport" content="width=device-width, initial-scale=1">.');
+ add('Mobile and technical','HTML lang',p.lang?'ok':'warn',p.lang||'Missing',p.lang?'':'Add lang="en" (or the right language) to the <html> tag.');
+ add('Mobile and technical','Charset',x.charset?'ok':'warn',x.charset?'Set':'Missing',x.charset?'':'Add <meta charset="utf-8"> near the top of <head>.');
+ add('Mobile and technical','Mixed content',p.mixed?'fail':'ok',p.mixed?p.mixed+' HTTP resource'+(p.mixed>1?'s':'')+' on an HTTPS page':'None',p.mixed?'Load every image, script and style over HTTPS.':'');
+ if(!paste&&R.final.startsWith('https:'))add('Mobile and technical','HSTS header',R.headers['strict-transport-security']?'ok':'info',R.headers['strict-transport-security']?'Set':'Not set',R.headers['strict-transport-security']?'':'Optional: add a Strict-Transport-Security header.');
+ add('Mobile and technical','Favicon',x.icon?'ok':'info',x.icon?'Set':'Not found in the HTML',x.icon?'':'Add a favicon link tag so Google can show your logo in results.');
+ if(p.hreflang.length)add('Mobile and technical','Hreflang',p.hreflang.some(h=>h.href===R.final)?'ok':'warn',p.hreflang.map(h=>h.lang).join(', '),p.hreflang.some(h=>h.href===R.final)?'':'Each page must list itself in its hreflang set.');
+ // Speed
+ if(R.psi){const lh=R.psi.lighthouseResult||{};const sc=Math.round(((lh.categories||{}).performance||{}).score*100);const a=lh.audits||{};const v=k=>a[k]&&a[k].displayValue||'';
+  add('Speed (PageSpeed, mobile)','Performance score',sc>=90?'ok':sc>=50?'warn':'fail',sc+' / 100 · LCP '+v('largest-contentful-paint')+' · CLS '+v('cumulative-layout-shift')+' · TBT '+v('total-blocking-time'),sc<90?'Open PageSpeed and Core Web Vitals for the full list of fixes.':'')}
+ else if(R.psiErr)add('Speed (PageSpeed, mobile)','Performance score','info','Not checked: '+R.psiErr,'');
+ return C;
+}
+function paScore(C){let s=100;C.forEach(c=>{if(c.s==='fail')s-=9;else if(c.s==='warn')s-=3});return Math.max(0,Math.round(s))}
+const PA_WHY={
+ 'HTTP status':['Google only indexes pages that answer with 200 OK. Any other code means the page is redirected, missing or broken for Google.',['Open the URL in a browser and check it loads.','If the page moved, 301 redirect the old URL to the new one and update links.','If it shows 404 or 5xx, restore the page or ask the developer to check the server.']],
+ 'Redirects':['Every redirect adds a delay for visitors and wastes Google crawl time. Chains of 2 or more hops can lose ranking signals.',['Update internal links and the sitemap to use the final URL shown above.','If there are 2 or more hops, change the first redirect so it goes straight to the final URL.']],
+ 'Redirect loop':['The page keeps sending the browser back to itself, so it never loads for visitors or Google.',['Ask the developer to check the redirect rules (.htaccess, Nginx or the CMS redirect plugin).','Remove the rule that sends the URL back to an earlier step.']],
+ 'HTTPS':['Google uses HTTPS as a ranking signal and browsers show "Not secure" on HTTP pages.',['Install an SSL certificate (most hosts give one free).','301 redirect every http:// URL to https://.']],
+ 'HTTP redirects to HTTPS':['If the http:// version also loads, Google can see two copies of the page and visitors can land on the insecure one.',['Add a site-wide 301 redirect from http:// to https:// on the server or in Cloudflare (Always Use HTTPS).','Test by opening the http:// address: the bar should switch to https://.']],
+ 'robots.txt':['If robots.txt blocks Googlebot, Google cannot read the page and it will not rank well.',['Open /robots.txt on the site.','Remove or narrow the Disallow rule shown above if this page should rank.','Open /robots.txt again to confirm the change.']],
+ 'X-Robots-Tag header':['This server header can tell Google not to index the page, even when the HTML looks fine.',['Ask the developer to remove noindex from the X-Robots-Tag header for this URL.']],
+ 'Meta robots':['A noindex tag removes the page from Google. A nofollow tag stops link value passing through the page.',['In the CMS or SEO plugin, set this page to Index and Follow.','Check the page source no longer contains noindex or nofollow.']],
+ 'Canonical':['The canonical tag tells Google which URL is the main version. A missing or wrong canonical can split ranking signals or hide the page.',['Add <link rel="canonical" href="(this page URL)"> in the <head>.','If it points to another page on purpose (a duplicate), leave it. If not, change it to this URL.','Keep only one canonical tag.']],
+ 'Page title':['The title is the blue headline in Google results and one of the strongest on-page ranking signals. Google cuts titles wider than about 580 pixels.',['Put the main keyword near the start.','Keep it about 50 to 60 characters (under 580px).','Make it unique to this page and add a reason to click.']],
+ 'Meta description':['The meta description is the grey text under the title in Google. It does not change rankings directly, but a clear one gets more clicks. Google cuts it after about 155 characters (about 920px).',['Rewrite it to 120 to 155 characters.','Put the keyword and the main benefit in the first 120 characters.','End with a call to action, such as "Book a free demo".']],
+ 'H1':['The H1 is the main heading readers and Google see first. One clear H1 tells Google what the page is about.',['Keep one H1 with the main keyword.','Change any extra H1s to H2.','Keep it under about 70 characters.']],
+ 'H1 same as title':['Using the same words for the title and H1 is fine, but different wording lets the page cover more search terms.',['Optional: keep the keyword in both but vary the rest of the wording.']],
+ 'H2 sections':['H2 headings split the page into sections. Google uses them to understand the topics on the page and to pick passages for featured snippets and AI answers.',['Add an H2 for each main section of the content.','Use questions people search for as some H2s.']],
+ 'Heading order':['Headings should go down one level at a time (H1 → H2 → H3). Skipping a level, such as H2 straight to H4, breaks the page outline for Google and for screen readers. It usually happens when a heading tag is picked for its size, not its place in the outline.',['Find each heading listed above.','Change the heading tag to the suggested level (the CMS heading dropdown, or the HTML tag).','If you only wanted smaller text, keep the right heading level and change the font size with CSS instead.']],
+ 'Word count':['Pages with very little text give Google and AI tools little to understand or quote, and are often seen as thin content.',['Add useful detail: what, who it is for, how it works, prices or FAQs.','Or merge this page with a related page and 301 redirect it.']],
+ 'Text to HTML ratio':['A very low ratio means the page is mostly code. Heavy code slows the page and buries the content.',['Remove unused scripts, page-builder markup and inline styles.','See the HTML size breakdown for where the weight is.']],
+ 'HTML size':['Large HTML takes longer to download and parse, which slows First Contentful Paint and LCP, especially on mobile.',['Look at the breakdown above to see what makes the page heavy.','Move inline scripts and styles into cached external files.','Replace inline SVG and base64 images with normal image files.','Remove unused sections, sliders and page-builder code.']],
+ 'Meta refresh':['Meta refresh redirects are slow and Google treats them as weaker than a 301.',['Replace the meta refresh with a 301 redirect on the server.']],
+ 'Internal links':['Internal links help Google find pages and pass ranking value between them.',['Add links to 3 to 5 related pages with descriptive anchor text.']],
+ 'Broken internal links':['Links to missing pages waste crawl budget, lose link value and frustrate visitors.',['Find each link above (the anchor text shows where it is on the page).','Change it to a live URL, or remove it.','If the target page moved, add a 301 redirect from the old URL.']],
+ 'Broken external links':['Links to dead outside pages look neglected to visitors and Google.',['Replace each link above with a live page, or remove it.']],
+ 'Internal links that redirect':['Each redirect adds a delay and wastes crawl budget. Linking straight to the final URL is faster.',['Change each link above to point straight to the "Redirects to" URL.']],
+ 'Links that refuse automated checks':['These sites block bots (LinkedIn always does), so they could not be tested. They are not counted as broken.',['Open a few in your browser if you want to be sure they work.']],
+ 'Anchor text':['Anchor text tells Google what the linked page is about. "Click here" or "Read more" tells it nothing.',['Rewrite each anchor above to describe the target page, for example "data science course fees".']],
+ 'Internal nofollow links':['Nofollow on links to your own pages stops link value flowing through your site.',['Remove rel="nofollow" from the internal links above.']],
+ 'Alt text':['Alt text describes images for Google Images, AI tools and screen readers. Missing alt text loses image search traffic and fails accessibility.',['Add a short description to each image above (what it shows, with a keyword where natural).','For purely decorative images, use an empty alt (alt="").']],
+ 'Width and height set':['Images without width and height make the layout jump while the page loads. This hurts Cumulative Layout Shift (CLS), a Core Web Vitals metric.',['Add width and height attributes to each image above (the real pixel size of the image file).','In WordPress, re-insert the image or use a plugin that adds missing dimensions.']],
+ 'Image size':['Large images are the most common cause of slow Largest Contentful Paint (LCP).',['Compress each image above (TinyPNG or Squoosh).','Resize it to the largest size it is shown at.','Convert to WebP.']],
+ 'Broken images':['Broken images show empty boxes to visitors and lose image search traffic.',['Fix the image URL or re-upload the image.','Remove the image if it is no longer needed.']],
+ 'Structured data':['Schema helps Google and AI tools understand the page and can earn rich results (stars, FAQs, breadcrumbs).',['Pick the schema that fits: Organization, Course, Service, Article, FAQPage or BreadcrumbList.','Write the JSON-LD for it and paste it into the page <head>.','Test it in Google\'s Rich Results Test.']],
+ 'Open Graph tags':['Open Graph tags control the title, text and image shown when the page is shared on LinkedIn, Facebook and WhatsApp.',['Add the missing tags above to the page <head> (most SEO plugins have a Social tab).','Use an image of 1200 × 630 pixels.']],
+ 'Twitter card':['The Twitter card tag controls how the page looks when shared on X.',['Add <meta name="twitter:card" content="summary_large_image">.']],
+ 'Viewport':['Without a viewport tag the page shows as a tiny desktop page on phones, which fails Google\'s mobile checks.',['Add <meta name="viewport" content="width=device-width, initial-scale=1"> to the <head>.']],
+ 'HTML lang':['The lang attribute tells Google and screen readers the page language.',['Add lang="en" (or the right language) to the <html> tag.']],
+ 'Charset':['Without a charset, some characters (₹, quotes, accents) can show as garbled symbols.',['Add <meta charset="utf-8"> as the first tag in <head>.']],
+ 'Mixed content':['HTTP files on an HTTPS page are blocked or show a "Not secure" warning.',['Change each URL above from http:// to https://.','If the file is not available over HTTPS, host it on your own site.']],
+ 'HSTS header':['HSTS tells browsers to always use HTTPS, which is safer and skips a redirect.',['Optional: add a Strict-Transport-Security header on the server or in Cloudflare.']],
+ 'Favicon':['Google shows the favicon next to your result. Without one it shows a plain globe.',['Add <link rel="icon" href="/favicon.png"> with a square image of at least 48 × 48 pixels.']],
+ 'Hreflang':['Hreflang tells Google which language or country version to show. Each page must list itself.',['Add a self-referencing hreflang tag for this page.']],
+ 'Performance score':['PageSpeed shows how fast the page loads on a mid-range phone.',['Test the page at pagespeed.web.dev.']]
+};
+function paDetails(R,C){
+ const p=R.p,x=R.x;if(!p)return;const host=crBare(crHost(R.final||R.url));
+ const isInt=u=>crBare(crHost(u))===host;
+ const anchors=u=>[...new Set(p.links.filter(l=>l.href===u).map(l=>l.text||'(no text)'))].join(' | ');
+ const st=u=>{const r=R.chk&&R.chk.get(u);return r?(r.code||r.error||'No response'):''};
+ C.forEach(c=>{
+  const w=PA_WHY[c.n];if(w){c.why=w[0];c.steps=w[1]}
+  const T=(cols,rows)=>{if(rows.length)c.items={cols,rows}};
+  switch(c.n){
+   case 'Redirects':case 'HTTP status':if(R.chain&&R.chain.length>1)T(['Step','URL','Status','Goes to'],R.chain.map((h,i)=>[i+1,h.url,h.code||h.error,h.location?crNorm(h.location,h.url)||h.location:'']));break;
+   case 'robots.txt':if(R.robots&&R.robots.rule)c.found='Matching rule for '+(R.robots.group||'*')+': '+R.robots.rule.type+': '+R.robots.rule.path;break;
+   case 'Canonical':T(['Canonical URL','Same as this page?'],p.canon.map(u=>[u,u===R.final?'Yes':'No']));break;
+   case 'Page title':{const t=p.titles[0]||'';if(t){const px=paPx(t,'20px Arial');let cut=t;while(cut.length&&paPx(cut+'…','20px Arial')>580)cut=cut.slice(0,-1);
+     c.found='Full title: "'+t+'"\nLength: '+t.length+' characters, about '+px+'px (limit about 580px).'+(cut.length<t.length?'\nGoogle would likely show: "'+cut.trim()+'…"':'')}
+    if(p.titles.length>1)T(['Title tag'],p.titles.map(x=>[x]));break}
+   case 'Meta description':{const d=p.descs[0]||'';if(d){let cut=d;while(cut.length&&paPx(cut+' ...','14px Arial')>920)cut=cut.slice(0,-1);
+     c.found='Full description: "'+d+'"\nLength: '+d.length+' characters, about '+paPx(d,'14px Arial')+'px (limit about 155 characters / 920px).'+(cut.length<d.length?'\nGoogle would likely show: "'+cut.trim()+' ..."\nCut-off text: "'+d.slice(cut.length).trim()+'"':'')}
+    if(p.descs.length>1)T(['Meta description tag'],p.descs.map(x=>[x]));break}
+   case 'H1':T(['#','H1 text','Characters'],p.h1.map((h,i)=>[i+1,h,h.length]));break;
+   case 'H2 sections':T(['#','H2 text'],p.h2.slice(0,50).map((h,i)=>[i+1,h]));break;
+   case 'Heading order':{const rows=[];let last=null;x.heads.forEach((h,i)=>{if(last&&h.l>last.l+1)rows.push(['H'+last.l+': '+last.t,'H'+h.l+': '+h.t,'Change to H'+(last.l+1)]);last=h});
+    T(['Heading before it','Heading that skips a level','Fix'],rows);if(rows.length)c.found=rows.length+' heading'+(rows.length>1?'s skip':' skips')+' a level. Each row shows the heading just before the skip, so you can find it on the page.';break}
+   case 'Word count':c.found=p.words+' words of visible text. Most pages that rank for competitive terms have 500 or more. Start of the text: "'+(x.sample||'').slice(0,200)+'…"';break;
+   case 'HTML size':case 'Text to HTML ratio':{const kb=n=>Math.round(n/1024)+' KB';const b=x.weight||{};
+    T(['Part of the page','Size','Share'],[['Inline JavaScript (code inside script tags)',kb(b.js||0),Math.round(100*(b.js||0)/x.htmlLen)+'%'],['Inline CSS (style tags and style attributes)',kb(b.css||0),Math.round(100*(b.css||0)/x.htmlLen)+'%'],['Inline SVG icons',kb(b.svg||0),Math.round(100*(b.svg||0)/x.htmlLen)+'%'],['Base64 images (data:)',kb(b.b64||0),Math.round(100*(b.b64||0)/x.htmlLen)+'%'],['Visible text',kb(x.textLen),Math.round(100*x.textLen/x.htmlLen)+'%'],['Everything else (tags, attributes, JSON)',kb(Math.max(0,x.htmlLen-(b.js||0)-(b.css||0)-(b.svg||0)-(b.b64||0)-x.textLen)),'']]);
+    c.found='HTML: '+kb(x.htmlLen)+'. External files: '+x.scripts+' scripts, '+x.styles+' stylesheets, '+x.iframes+' iframes.';break}
+   case 'Internal links':T(['URL','Anchor text'],[...new Set(p.links.filter(l=>isInt(l.href)).map(l=>l.href))].slice(0,300).map(u=>[u,anchors(u)]));break;
+   case 'Broken internal links':T(['Broken URL','Status','Anchor text (where it is on the page)'],[...new Set(p.links.filter(l=>isInt(l.href)&&paBroken(R.chk&&R.chk.get(l.href))).map(l=>l.href))].map(u=>[u,st(u),anchors(u)]));break;
+   case 'Broken external links':T(['Broken URL','Status','Anchor text (where it is on the page)'],[...new Set(p.links.filter(l=>!isInt(l.href)&&paBroken(R.chk&&R.chk.get(l.href))).map(l=>l.href))].map(u=>[u,st(u),anchors(u)]));break;
+   case 'Internal links that redirect':T(['Link URL','Redirects to','Anchor text'],[...new Set(p.links.filter(l=>{const r=R.chk&&R.chk.get(l.href);return isInt(l.href)&&r&&r.code>=300&&r.code<400}).map(l=>l.href))].map(u=>{const r=R.chk.get(u);return[u,(crNorm(r.location||'',u)||r.location||'')+' ('+r.code+')',anchors(u)]}));break;
+   case 'Links that refuse automated checks':T(['URL','Answer','Anchor text'],[...new Set(p.links.filter(l=>paBlocked(R.chk&&R.chk.get(l.href))).map(l=>l.href))].map(u=>[u,st(u),anchors(u)]));break;
+   case 'Anchor text':T(['Anchor text','Links to'],p.links.filter(l=>/^(click here|here|read more|more|learn more|this page|link|view more)$/i.test(l.text)).map(l=>[l.text,l.href]));break;
+   case 'Internal nofollow links':T(['URL','Anchor text'],p.links.filter(l=>l.nofollow&&isInt(l.href)).map(l=>[l.href,l.text]));break;
+   case 'Alt text':T(['Image','Alt'],x.imgs.filter(i=>i.alt===null||i.alt==='').map(i=>[i.src,i.alt===null?'No alt attribute':'Empty alt=""']));break;
+   case 'Width and height set':T(['Image','Alt text','Width','Height'],x.imgs.filter(i=>!i.w||!i.h).map(i=>[i.src,i.alt||'',i.w||'Missing',i.h||'Missing']));break;
+   case 'Image size':T(['Image','Size','Alt text'],x.imgs.filter(i=>{const r=R.chk&&R.chk.get(i.src);return r&&r.size>102400}).map(i=>[i.src,Math.round(R.chk.get(i.src).size/1024)+' KB',i.alt||'']).sort((a,b)=>parseInt(b[1])-parseInt(a[1])));break;
+   case 'Broken images':T(['Image','Status','Alt text'],x.imgs.filter(i=>paBroken(R.chk&&R.chk.get(i.src))).map(i=>[i.src,st(i.src),i.alt||'']));break;
+   case 'Structured data':T(['Schema type'],p.types.map(t=>[t]));break;
+   case 'Open Graph tags':{const miss=[];if(!x.og.title)miss.push('<meta property="og:title" content="'+(p.titles[0]||'Page title')+'">');if(!x.og.desc)miss.push('<meta property="og:description" content="'+(p.descs[0]||'Short summary')+'">');if(!x.og.image)miss.push('<meta property="og:image" content="https://'+host+'/path-to-1200x630-image.jpg">');if(miss.length)c.code=miss.join('\n');break}
+   case 'Mixed content':T(['HTTP resource'],(x.mixedList||[]).map(u=>[u]));break;
+   case 'Viewport':if(c.s!=='ok')c.code='<meta name="viewport" content="width=device-width, initial-scale=1">';break;
+   case 'Charset':if(c.s!=='ok')c.code='<meta charset="utf-8">';break;
+   case 'HTML lang':if(c.s!=='ok')c.code='<html lang="en">';break;
+   case 'Hreflang':T(['Language','URL'],p.hreflang.map(h=>[h.lang,h.href]));break;
+   case 'Performance score':{const a=((R.psi||{}).lighthouseResult||{}).audits||{};const op=Object.values(a).filter(z=>z&&z.details&&z.details.type==='opportunity'&&z.numericValue>100).sort((m,n)=>n.numericValue-m.numericValue).slice(0,8);
+    T(['Opportunity','Possible saving'],op.map(z=>[z.title,(z.numericValue/1000).toFixed(1)+' s']));break}
+  }
+ });
+}
+
+/* ---- Read the page and robots.txt in the browser, without the fetch helper ---- */
+async function paGet(url,ms){
+ const tries=[
+  ['https://api.allorigins.win/get?url='+encodeURIComponent(url),'json'],
+  ['https://corsproxy.io/?url='+encodeURIComponent(url),'raw'],
+  ['https://api.allorigins.win/raw?url='+encodeURIComponent(url),'raw'],
+  ['https://r.jina.ai/'+url,'jina']];
+ let notFound=null;
+ for(const [f,kind] of tries){
+  try{
+   const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||20000);
+   const r=await fetch(f,{signal:c.signal,cache:'no-store',headers:kind==='jina'?{'X-Return-Format':'html'}:{}});clearTimeout(tm);
+   if(kind==='json'){if(!r.ok)continue;const j=await r.json();const st=j&&j.status||{};const code=Number(st.http_code)||null;
+    if(code&&code>=400){notFound={code};continue}
+    if(j&&typeof j.contents==='string'&&j.contents.length>0)return{body:j.contents,code,final:st.url||url};continue}
+   if(!r.ok)continue;
+   const body=await r.text();if(body)return{body,code:kind==='raw'?r.status:null,final:url};
+  }catch(e){}
+ }
+ return notFound?{body:'',code:notFound.code,final:url,failed:true}:null;
+}
+
+/* ---- Single page audit, same checks as SEO Studio's Page audit ---- */
+async function paAudit(url,srv){
+ const R={url,mode:'fetch',ts:Date.now(),chain:[],headers:{}};
+ const got=await paGet(url,25000);
+ if(!got||(!got.body&&got.failed)){
+  if(got&&got.code){R.code=got.code;R.final=url;R.chain=[{url,code:got.code}];R.checks=paChecks(R);R.score=paScore(R.checks);return R}
+  return null}
+ const html=got.body;if(!/<(html|head|body|title|meta|h1|p|div)[\s>]/i.test(html))return null;
+ const s=srv&&srv.pages&&srv.pages[0];const sCode=s&&Number(s.status)||null;
+ R.final=crNorm(got.final||url)||url;R.html=html;R.size=html.length;
+ R.code=got.code||(sCode&&!(sCode>=300&&sCode<400)?sCode:null);
+ const moved=crNorm(url)!==R.final;
+ if(sCode>=300&&sCode<400)R.chain=[{url,code:sCode,location:moved?R.final:''},{url:R.final,code:R.code||'OK'}];
+ else if(moved)R.chain=[{url,code:'Redirect',location:R.final},{url:R.final,code:R.code||'OK'}];
+ else R.chain=[{url:R.final,code:R.code||'OK'}];
+ try{const o=new URL(R.final);const rb=await paGet(o.origin+'/robots.txt',12000);
+  if(rb&&rb.body&&!/<html/i.test(rb.body.slice(0,600)))R.robots=robotsCheck(parseRobots(rb.body),'googlebot',o.pathname+o.search);
+  else R.robots={none:true}}catch(e){R.robots={none:true}}
+ R.p=crParse(html,R.final);R.x=paExtra(html,R.final);
+ R.checks=paChecks(R).filter(c=>c.n!=='HSTS header');R.score=paScore(R.checks);
+ try{paDetails(R,R.checks)}catch(e){}
+ return R;
+}
+
+/* ---- Turn the page audit into the report this page already draws, downloads and prints ---- */
+function paToReport(R,srv){
+ const pri={fail:'High',warn:'Medium',info:'Low'};const p=R.p||{};const url=R.final||R.url;
+ const findings=R.checks.filter(c=>c.s!=='ok').map(c=>({category:c.g,priority:pri[c.s]||'Review',issue:c.n,url,
+  evidence:String(c.found||c.d||'').slice(0,600),impact:c.why||'',
+  fix:[c.fix,(c.steps||[]).map((x,i)=>(i+1)+'. '+x).join(' ')].filter(Boolean).join(' ')||'Review in context.'}));
+ const noindex=/noindex|none/.test(p.robots||'');
+ const page={url,status:R.code||'',state:R.html?'html':'unavailable',html:!!R.html,indexable:!!R.html&&!noindex&&!(R.robots&&R.robots.allowed===false),
+  title:(p.titles||[])[0]||'',description:(p.descs||[])[0]||'',h1:(p.h1||[])[0]||'',canonical:(p.canon||[])[0]||'',noindex,
+  missingAlt:R.x?R.x.imgs.filter(i=>i.alt===null||i.alt==='').length:'',words:p.words||''};
+ return {start:R.url,date:new Date(R.ts).toISOString(),score:R.html?R.score:null,pages:[page],checked:R.html?1:0,findings,
+  stopped:'Single page audit',remaining:0,saved:srv?srv.saved:false,leadSaved:srv?srv.leadSaved:undefined,pageAudit:true};
+}
+
+/* ---- Detailed page panel: every check, with why it matters and how to fix ---- */
+function paEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function paPanel(R){
+ const C=R.checks,n=k=>C.filter(c=>c.s===k).length,x=R.x,p=R.p;
+ const tag={ok:'<span class="tag pa-ok">Pass</span>',warn:'<span class="tag Medium">Warning</span>',fail:'<span class="tag High">Fix</span>',info:'<span class="tag Low">Info</span>'};
+ const detail=c=>`${c.found?`<p><b>What we found</b><br>${paEsc(c.found).replace(/\n/g,'<br>')}</p>`:''}
+  ${c.items?`<div class="tablewrap" style="max-height:300px;margin:8px 0"><table><thead><tr>${c.items.cols.map(h=>`<th>${paEsc(h)}</th>`).join('')}</tr></thead><tbody>${c.items.rows.slice(0,200).map(r=>`<tr>${r.map(v=>`<td>${paEsc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+  ${c.why&&c.s!=='ok'?`<p><b>Why it matters</b><br>${paEsc(c.why)}</p>`:''}
+  ${c.steps&&c.s!=='ok'?`<b>How to fix</b><ol>${c.steps.map(s=>`<li>${paEsc(s)}</li>`).join('')}</ol>`:''}
+  ${c.code?`<b>Code to add</b><pre>${paEsc(c.code)}</pre>`:''}`;
+ const rows=list=>list.map(c=>{const has=(c.s!=='ok'&&(c.why||c.items||c.found||c.code))||(c.items&&c.s==='ok');
+  return `<tr><td style="width:96px;white-space:nowrap">${tag[c.s]}</td><td style="width:210px"><b>${paEsc(c.n)}</b></td><td>${paEsc(c.d)}${c.fix&&c.s!=='ok'?`<br><span class="fine">${paEsc(c.fix)}</span>`:''}${has?`<details class="pa-more"><summary>${c.s==='ok'?'Show list':'Details and how to fix'}${c.items?' ('+c.items.rows.length+')':''}</summary>${detail(c)}</details>`:''}</td></tr>`}).join('');
+ const top=C.filter(c=>c.s==='fail').concat(C.filter(c=>c.s==='warn')).slice(0,8);
+ const groups=[...new Set(C.map(c=>c.g))];
+ const host=p?crBare(crHost(R.final)):'';
+ const links=p?[...new Map(p.links.map(l=>[l.href,l])).values()]:[];
+ const tabs=[['checks','All checks'],['heads','Headings'],['links','Links ('+links.length+')'],['imgs','Images ('+(x?x.imgs.length:0)+')'],['social','Schema and social']];
+ const tbl=(cols,rs)=>`<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${paEsc(c)}</th>`).join('')}</tr></thead><tbody>${rs.slice(0,300).map(r=>`<tr>${r.map(v=>`<td>${paEsc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ return `<style>#pa-detail .pa-ok{background:#e5f4ea;color:#1d6b38}#pa-detail details.pa-more summary{cursor:pointer;font-size:12px;font-weight:650;color:#6b4fb0;margin-top:6px}#pa-detail details.pa-more>p,#pa-detail details.pa-more ol{font-size:13px;color:#333;margin:8px 0}#pa-detail pre{white-space:pre-wrap;background:#f7f6fa;border:1px solid #e6e3f0;border-radius:8px;padding:8px;font-size:12px}#pa-detail h4{margin:18px 0 8px}#pa-detail .pa-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}#pa-detail .pa-score{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1}</style>
+ <div class="pa-head"><div><div class="pa-score" style="color:${R.score>=80?'#1d6b38':R.score>=50?'#854b00':'#9b2424'}">${R.score}<span style="font-size:18px;color:#777">/100</span></div><span class="fine">Page score</span></div>
+ <div style="flex:1;min-width:220px"><b style="overflow-wrap:anywhere">${paEsc(R.final)}</b>${R.final!==R.url?`<div class="fine">Requested ${paEsc(R.url)}</div>`:''}
+ <div class="actions" style="margin-top:8px"><span class="tag High">${n('fail')} to fix</span><span class="tag Medium">${n('warn')} warnings</span><span class="tag pa-ok">${n('ok')} passed</span></div></div></div>
+ ${top.length?`<h4>Fix these first</h4><div class="tablewrap" style="max-height:none"><table><tbody>${rows(top)}</tbody></table></div>`:'<h4>Nothing to fix</h4><p>Every check passed.</p>'}
+ <div class="filters noprint" style="margin-top:20px">${tabs.map((t,i)=>`<button type="button" class="outline" data-pat="${t[0]}" aria-pressed="${i?'false':'true'}">${paEsc(t[1])}</button>`).join('')}</div>
+ <div data-pap="checks">${groups.map(g=>`<h4>${paEsc(g)}</h4><div class="tablewrap" style="max-height:none"><table><tbody>${rows(C.filter(c=>c.g===g))}</tbody></table></div>`).join('')}</div>
+ <div data-pap="heads" hidden>${x&&x.heads.length?x.heads.map(h=>`<div style="padding-left:${(h.l-1)*20}px;margin:4px 0"><span class="tag">H${h.l}</span> ${paEsc(h.t)||'<i>(empty)</i>'}</div>`).join(''):'<p>No headings found.</p>'}</div>
+ <div data-pap="links" hidden>${tbl(['URL','Type','Anchor text','Rel'],links.map(l=>[l.href,crBare(crHost(l.href))===host?'Internal':'External',l.text,l.nofollow?'nofollow':'']))}<p class="fine">Link status codes are not checked in the free page audit.</p></div>
+ <div data-pap="imgs" hidden>${x?tbl(['Image','Alt text','Width × height','Lazy'],x.imgs.map(i=>[i.src,i.alt===null?'(no alt attribute)':i.alt===''?'(empty)':i.alt,i.w&&i.h?i.w+'×'+i.h:'Not set',i.lazy?'Yes':''])):''}</div>
+ <div data-pap="social" hidden>${x?tbl(['Tag','Value'],[['Schema types',p.types.join(', ')||'None'],['og:title',x.og.title],['og:description',x.og.desc],['og:image',x.og.image],['og:type',x.og.type],['og:url',x.og.url],['twitter:card',x.tw.card],['Canonical',p.canon.join(', ')],['Meta robots',p.robots||'(not set)'],['Hreflang',p.hreflang.map(h=>h.lang+' → '+h.href).join(', ')]].map(r=>[r[0],r[1]||'(not set)'])):''}</div>`;
+}
+function paShow(R){
+ const old=document.getElementById('pa-detail');if(old)old.remove();
+ const sec=document.createElement('section');sec.className='panel';sec.id='pa-detail';sec.innerHTML='<h3>Page audit details</h3>'+paPanel(R);
+ document.getElementById('scope').after(sec);
+ sec.querySelectorAll('[data-pat]').forEach(b=>b.onclick=()=>{sec.querySelectorAll('[data-pat]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sec.querySelectorAll('[data-pap]').forEach(pn=>pn.hidden=pn.dataset.pap!==b.dataset.pat)});
+}
+
+/* ---- Hook into the form: website audits run exactly as before; single page audits use the checks above ---- */
+const form=document.getElementById('form'),runBtn=document.getElementById('run'),status=document.getElementById('status');
+const siteSubmit=form.onsubmit;
+form.onsubmit=async e=>{
+ const old=document.getElementById('pa-detail');if(old)old.remove();
+ if(form.querySelector('input[name="auditMode"]:checked').value!=='page')return siteSubmit.call(form,e);
+ e.preventDefault();
+ if(document.getElementById('contactConsent').checked&&!document.getElementById('email').value.trim()){document.getElementById('email').focus();status.textContent='Enter your email or uncheck the contact option.';return}
+ let url=document.getElementById('url').value.trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
+ const norm=crNorm(url);if(!norm||!crHost(norm).includes('.')){status.className='error';status.textContent='Enter the full page URL, for example https://yourwebsite.com/service-page/.';return}
+ runBtn.disabled=true;document.getElementById('report').hidden=true;report=null;status.className='';status.textContent='Checking the selected page and SEO signals…';
+ try{
+  const srvP=fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:document.getElementById('url').value.trim(),limit:1,permission:document.getElementById('permission').checked,email:document.getElementById('email').value.trim(),noticeVersion:'audit-v2',contactConsent:document.getElementById('contactConsent').checked}),signal:AbortSignal.timeout(65000)})
+   .then(async r=>{const raw=await r.text();let d=null;try{d=JSON.parse(raw)}catch(x){}return{ok:r.ok,status:r.status,d}}).catch(()=>({ok:false,status:0,d:null}));
+  const [srv,R]=await Promise.all([srvP,paAudit(norm,null).catch(()=>null)]);
+  if(!srv.ok&&srv.status>=400&&srv.status<500)throw Error((srv.d&&srv.d.error)||'Audit failed');
+  const data=srv.ok?srv.d:null;
+  if(R&&data&&R.chain.length===1&&data.pages&&data.pages[0]){const sc=Number(data.pages[0].status);if(sc>=300&&sc<400){R.chain=[{url:norm,code:sc,location:R.final},{url:R.final,code:R.code||'OK'}];R.checks=paChecks(R).filter(c=>c.n!=='HSTS header');R.score=paScore(R.checks);try{paDetails(R,R.checks)}catch(x){}}}
+  if(R){report=paToReport(R,data);render();if(R.html)paShow(R);
+   document.getElementById('scope').textContent='Single page audit of the page source at this URL. Links, images and page speed are not tested. The score is a custom checklist estimate, not a Google ranking score.'}
+  else if(data){report=data;render()}
+  else throw Error('Could not read this page. Check that it opens in a browser, then try again.');
+  loadRecent();
+  status.textContent='Audit finished. Your report is ready.'+(!data||data.saved===false?' Usage logging is currently unavailable.':'')+(!R&&data?' Detailed page checks could not read this page, so the standard checks are shown.':'')+(data&&data.leadSaved===false&&document.getElementById('contactConsent').checked?' Your contact request could not be saved. Please use the contact link.':'');
+ }catch(err){status.className='error';status.textContent=err.message||'Audit service unavailable.'}
+ finally{runBtn.disabled=false}
+};
+
+})();
 </script></body></html>
