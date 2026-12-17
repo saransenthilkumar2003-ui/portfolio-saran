@@ -74,7 +74,7 @@
 <style>
 :root{--p:#5E42C0;--pd:#4E2FBB;--pdd:#33208A;--pl:#F2EEFB;--pll:#F8F6FD;--ink:#1F1D26;--g:#363636;--mut:#6B6880;--line:#E6E2F0;--bg:#F7F6FB;--ok:#16A34A;--okl:#E8F7EE;--warn:#D97706;--warnl:#FEF3E2;--bad:#DC2626;--badl:#FDECEC;--blue:#2563EB;--bluel:#EAF1FE}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
 h1,h2,h3,h4{font-family:Montserrat,Inter,sans-serif;margin:0;letter-spacing:-.2px}
 a{color:var(--p)}
@@ -3749,7 +3749,7 @@ async function fhPost(payload,url,tok,ms){
   const r=await fetch(url||window.EFL_FETCH_URL,{method:'POST',body:JSON.stringify(Object.assign({tok:tok||window.EFL_FETCH_TOK},payload)),signal:ctl.signal});
   const txt=await r.text();let j;
   try{j=JSON.parse(txt)}catch(e){throw Object.assign(new Error(r.ok?'The fetch helper sent back a web page instead of data. In Apps Script, check "Who has access" is set to Anyone, then deploy again.':'The fetch helper answered with error '+r.status+'.'),{code:'fh_setup'})}
-  if(j.error==='bad token')throw Object.assign(new Error('The fetch helper did not accept the secret code. In Admin dashboard → Fetch helper, copy the helper code again and paste it into Apps Script.'),{code:'fh_setup'});
+  if(j.error==='bad token')throw Object.assign(new Error("The secret code does not match your Apps Script. Open the script and copy the text between the quotes on the line const TOKEN = '...'; then paste it in Secret code. If you changed the script code, also click Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy, or Google keeps running the old code."),{code:'fh_setup'});
   if(j.error==='quota')throw Object.assign(new Error("The fetch helper has reached Google's daily fetch limit. It resets within 24 hours."),{code:'fh_quota'});
   if(j.error)throw new Error('Fetch helper: '+j.error);
   if(j.used!=null)FH.used=j.used;
@@ -4023,8 +4023,8 @@ function fhNewTok(){const a=new Uint8Array(18);crypto.getRandomValues(a);return 
 const __taDrawFh=taDraw;
 taDraw=async function(){await __taDrawFh();const a=$('#bk_card')||$('#ps_card')||$('#ak_card');if(!a)return;$$('#fh_card').forEach(x=>x.remove());
  const tok0=window.EFL_FETCH_TOK||'';const on=fhReady();const builtIn=(window.EFL_FETCH_URL||'')===FH_DEFAULT_URL;
- const tokNow=()=>{const i=$('#fh_tok');let v=i?i.value.trim():'';if(!v){try{v=localStorage.getItem('seobysaran_fh_draft')||''}catch(e){}if(!v){v=fhNewTok();try{localStorage.setItem('seobysaran_fh_draft',v)}catch(e){}}if(i)i.value=v}return v};
- const codeNow=()=>FH_CODE.replace('__TOKEN__',tokNow());
+ const tokNow=fill=>{const i=$('#fh_tok');let v=i?i.value.trim():'';if(!v){try{v=localStorage.getItem('seobysaran_fh_draft')||''}catch(e){}if(!v){v=fhNewTok();try{localStorage.setItem('seobysaran_fh_draft',v)}catch(e){}}if(i&&fill){i.value=v;const n=$('#fh_toknote');if(n)n.hidden=false}}return v};
+ const codeNow=fill=>FH_CODE.replace('__TOKEN__',tokNow(fill));
  a.insertAdjacentHTML('afterend',`<div class="card" id="fh_card"><div class="row"><h2>Fetch helper</h2><span class="pill ${on?'ok':window.EFL_FETCH_URL?'warn':'grey'}" id="fh_pill">${on?'Connected':window.EFL_FETCH_URL?'Needs secret code':'Not set up'}</span></div>
  <p class="sub">A free Google Apps Script web app that fetches pages for <b>Page audit</b> and <b>Site audit crawler</b>, so they run here with nothing to download. Google allows about 20,000 fetches a day on a Gmail account and about 100,000 on a Google Workspace account, shared by the whole team.</p>
  <details ${on?'':'open'} style="margin:10px 0"><summary style="cursor:pointer;font-weight:600">Set-up steps (about 5 minutes)</summary><ol class="sub" style="line-height:1.9;padding-left:18px;margin-top:8px">
@@ -4038,9 +4038,9 @@ taDraw=async function(){await __taDrawFh();const a=$('#bk_card')||$('#ps_card')|
  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn o" id="fh_copy">Copy helper code</button><button class="btn q sm" id="fh_show">Show code</button></div>
  <pre id="fh_code" class="mono" hidden style="max-height:260px;overflow:auto;background:#F6F5FB;padding:10px;border-radius:8px;font-size:11.5px;white-space:pre-wrap;margin-top:8px"></pre>
  <div class="fld" style="margin-top:14px"><label>Web app URL ${builtIn?'<span class="pill grey">Built-in link</span>':'<span class="pill blue">Saved by admin</span>'}</label><input type="text" id="fh_url" placeholder="https://script.google.com/macros/s/.../exec" style="max-width:640px" value="${esc(window.EFL_FETCH_URL||'')}"></div>
- <div class="fld"><label>Secret code (TOKEN in the Apps Script)</label><div class="row" style="gap:8px;flex-wrap:wrap"><input type="text" id="fh_tok" class="mono" autocomplete="off" placeholder="Paste the TOKEN from your Apps Script" style="max-width:420px" value="${esc(tok0)}"><button class="btn p" id="fh_go">Save and test</button><button class="btn d sm" id="fh_rm"${builtIn&&!tok0?' style="display:none"':''}>Reset to built-in link</button></div>
+ <div class="fld"><label>Secret code (TOKEN in the Apps Script)</label><div class="row" style="gap:8px;flex-wrap:wrap"><input type="text" id="fh_tok" class="mono" autocomplete="off" placeholder="Paste the TOKEN from your Apps Script" style="max-width:420px" value="${esc(tok0)}"><button class="btn p" id="fh_go">Save and test</button><button class="btn d sm" id="fh_rm"${builtIn&&!tok0?' style="display:none"':''}>Reset to built-in link</button></div><p class="sub" id="fh_toknote" hidden style="margin:6px 0 0">This code was put in the helper code you just copied. Use it only if you paste that code into Apps Script and deploy it. For a script you deployed earlier, paste the TOKEN from that script instead.</p>
  <p class="sub" id="fh_st" style="margin:6px 0 0">${on?'✓ Connected.':window.EFL_FETCH_URL?'Add the secret code, then click Save and test.':'Not connected yet.'}</p></div></div>`);
- $('#fh_copy').onclick=()=>{const c=codeNow();$('#fh_code').textContent=c;copy(c)};
+ $('#fh_copy').onclick=()=>{const c=codeNow(true);$('#fh_code').textContent=c;copy(c)};
  $('#fh_show').onclick=()=>{const c=$('#fh_code');c.textContent=codeNow();c.hidden=!c.hidden;$('#fh_show').textContent=c.hidden?'Show code':'Hide code'};
  $('#fh_tok').oninput=()=>{if(!$('#fh_code').hidden)$('#fh_code').textContent=codeNow()};
  const ping=async(url,t)=>{const j=await fhPost({op:'ping'},url,t,30000);return j};
