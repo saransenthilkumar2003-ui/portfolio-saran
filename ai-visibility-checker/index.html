@@ -3737,7 +3737,7 @@ function shortErr(m) {
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 `;
 /* Built-in fetch helper link. Admins can change the link and the secret code in Admin dashboard → Fetch helper; what they save there is used instead. */
-const FH_DEFAULT_URL='https://script.google.com/macros/s/AKfycby3BP64_vydFDTcfPURn9-Aq8zPHaWGcESx5BnGvV_BiypwSotlrrjD-uMsLhDzX92Q/exec';
+const FH_DEFAULT_URL='https://script.google.com/macros/s/AKfycbxmEKD1xH31c7TTodHNGBHG-IRa7IjB5hQ9jj_p_gnWFWB_knLlkWA08Hr14oBEFXw/exec';
 const FH_DEFAULT_TOK='';
 if(!window.EFL_FETCH_URL)window.EFL_FETCH_URL=FH_DEFAULT_URL;
 if(!window.EFL_FETCH_TOK&&FH_DEFAULT_TOK)window.EFL_FETCH_TOK=FH_DEFAULT_TOK;
