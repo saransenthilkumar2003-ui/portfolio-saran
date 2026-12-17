@@ -57,7 +57,17 @@
   if(n==='downloads')return {save:async({filename,data})=>linkDl(filename,data)};
   return null}};
  window.__gemini=gemini;window.__linkDl=linkDl;
- window.EFL_WEB={getKey,setKey:k=>{try{localStorage.setItem(KEY,k.trim())}catch(e){}good=null},test:async()=>{const r=await gemini('Reply with the single word: ready');return r.text}};
+ /* Gemini with Google Search grounding: used by the Blog checker to find the top Google results. */
+ async function grounded(prompt){const key=getKey();if(!key)throw{code:'no_key'};let last;
+  for(const m of MODELS){
+   let r,j;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}]})});j=await r.json().catch(()=>({}))}catch(e){last=e;continue}
+   if(!r.ok){last={status:r.status,message:(j.error&&j.error.message)||('HTTP '+r.status)};if(r.status===429)throw{code:'rate_limited'};
+    if((r.status===400||r.status===401||r.status===403)&&/key|permission|denied|unauth/i.test(last.message))throw{message:'The AI key did not work: '+last.message};continue}
+   const c=(j.candidates||[])[0]||{};const t=texts(c.content||{},[]).join('');const g=(c.groundingMetadata&&c.groundingMetadata.groundingChunks)||[];
+   return {text:t,sources:g.map(x=>x&&x.web).filter(Boolean).map(w=>({uri:w.uri,title:w.title||''}))}}
+  throw last||{message:'Google Search through Gemini did not answer'};
+ }
+ window.EFL_WEB={serp:grounded,getKey,setKey:k=>{try{localStorage.setItem(KEY,k.trim())}catch(e){}good=null},test:async()=>{const r=await gemini('Reply with the single word: ready');return r.text}};
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1222,11 +1232,11 @@ function admRender(){
 
 /* ---------------- navigation ---------------- */
 const NAV=[
- {g:'AI visibility',items:[['checker','AI visibility checker'],['history','Audit history'],['competitors','Competitors'],['prompts','Prompt generator'],['fanout','Query fan-out','ai'],['llms','llms.txt generator'],['aimode','AI Overview and AI Mode','soon']]},
- {g:'Technical SEO',items:[['robots','Robots.txt and AI bot tester'],['schema','Schema generator'],['hreflang','Hreflang generator'],['redirects','Redirect rule builder'],['siteaudit','Site audit crawler'],['brokenlinks','Broken link checker','soon'],['cwv','PageSpeed and Core Web Vitals']]},
- {g:'Content',items:[['titles','Blog title generator','ai'],['meta','Meta tags and SERP preview'],['content','Content checker'],['brief','Content brief','ai']]},
+ {g:'AI visibility',items:[['checker','AI visibility checker','ai'],['history','Audit history'],['tracking','Daily tracking','ai'],['competitors','Competitors'],['prompts','Prompt generator'],['fanout','Query fan-out','ai'],['llms','llms.txt generator'],['aimode','AI Overview and AI Mode','soon']]},
+ {g:'Technical SEO',items:[['robots','Robots.txt and AI bot tester'],['schema','Schema generator'],['hreflang','Hreflang generator'],['redirects','Redirect rule builder'],['pageaudit','Page audit (one URL)'],['siteaudit','Site audit crawler'],['brokenlinks','Broken link checker','soon'],['cwv','PageSpeed and Core Web Vitals']]},
+ {g:'Content',items:[['titles','Blog title generator','ai'],['meta','Meta tags and SERP preview','ai'],['content','Copy rules checker','ai'],['brief','Content brief','ai']]},
  {g:'Social Kit',items:[['repurpose','Content repurposer','ai'],['captions','Caption and hashtag writer','ai'],['reels','Reel and Shorts script','ai']]},
- {g:'Competitor analysis',items:[['comppages','Competitor page compare','soon'],['contentgap','Content gap finder','ai']]},
+ {g:'Competitor analysis',items:[['blogcheck','Blog checker vs Google top results','ai'],['contentgap','Content gap finder','ai']]},
  {g:'Keywords and ranks',items:[['cluster','Keyword clustering','ai'],['ranks','Rank tracker','soon'],['volume','Search volume','soon']]},
  {g:'Local SEO',items:[['review','Review link and QR code'],['geotag','Photo geotagger'],['nap','NAP consistency checker'],['mappack','Map pack tracker','soon']]},
  {g:'Off-page',items:[['backlinks','Backlink checker','soon'],['outreach','Outreach email writer','ai']]},
@@ -1243,7 +1253,7 @@ function renderSide(){
  $('#projsel').onchange=e=>setCur(e.target.value);
  $('#addproj').onclick=()=>{S.editProj=null;location.hash='newproject'};
  const shut=S.prefs.shut||{};
- $('#menu').innerHTML='<div class="grp"><div class="items"><a href="#home" data-v="home">Home</a></div></div>'+(S.isAdmin?'<div class="grp"><button>Admin</button><div class="items"><a href="#admin" data-v="admin">Admin dashboard<span class="tg ai" id="adm_badge" style="display:none"></span></a></div></div>':'')+NAV.map((g,gi)=>`<div class="grp${shut[gi]?' shut':''}" data-g="${gi}"><button>${esc(g.g)}</button><div class="items">${g.items.map(i=>`<a href="#${i[0]}" data-v="${i[0]}">${esc(i[1])}${i[2]==='ai'?'<span class="tg ai">AI</span>':i[2]==='soon'?'<span class="tg soon">Soon</span>':''}</a>`).join('')}</div></div>`).join('');
+ $('#menu').innerHTML='<div class="grp"><div class="items"><a href="#home" data-v="home">Home</a></div></div>'+(S.isAdmin?'<div class="grp"><button>Admin</button><div class="items"><a href="#admin" data-v="admin">Admin dashboard<span class="tg ai" id="adm_badge" style="display:none"></span></a></div></div>':'')+NAV.map((g,gi)=>`<div class="grp${shut[gi]?' shut':''}" data-g="${gi}"><button>${esc(g.g)}</button><div class="items">${g.items.map(i=>`<a href="#${i[0]}" data-v="${i[0]}">${esc(i[1])}${i[2]==='ai'?'<span class="tg ai" title="Uses AI. Needs the team AI key.">AI</span>':i[2]==='soon'?'<span class="tg soon">Soon</span>':''}</a>`).join('')}</div></div>`).join('');
  if(S.isAdmin)admBadge();
  $$('.grp[data-g]>button').forEach(b=>b.onclick=()=>{const g=b.parentNode;g.classList.toggle('shut');S.prefs.shut=S.prefs.shut||{};S.prefs.shut[g.dataset.g]=g.classList.contains('shut');put('prefs',S.prefs)});
  $$('.items a').forEach(a=>a.onclick=()=>$('#side').classList.remove('open'));
@@ -1648,7 +1658,39 @@ function vLlms(m){
 }
 
 /* ---------------- technical ---------------- */
-const BOTS=[['Googlebot','Google Search'],['Bingbot','Bing and Copilot'],['GPTBot','OpenAI training'],['OAI-SearchBot','ChatGPT search'],['ChatGPT-User','ChatGPT browsing'],['ClaudeBot','Anthropic training'],['Claude-SearchBot','Claude search'],['Claude-User','Claude browsing'],['PerplexityBot','Perplexity'],['Google-Extended','Gemini training'],['Applebot-Extended','Apple AI'],['CCBot','Common Crawl']];
+const BOT_CAT={search:'Search engines',aisearch:'AI search and citations',aiuser:'AI assistants opening a page for a user',train:'AI model training',social:'Social link previews',seo:'SEO tools'};
+const BOT_TIP={search:'Keep allowed. Blocking removes your pages from that search engine.',aisearch:'Keep allowed for AI visibility. Blocking stops your pages being shown and linked in these AI answers.',aiuser:'Keep allowed. These run only when a person asks the AI to open your page.',train:'Your choice. Blocking keeps your content out of future model training. It does not remove you from AI search answers.',social:'Keep allowed so shared links show a title and image.',seo:'Your choice. Blocking hides your site data from these tools, and also from competitors who use them.'};
+const BOTS=[
+['Googlebot','Google','search','Crawls pages for Google Search, AI Overviews and AI Mode.'],
+['Bingbot','Microsoft','search','Crawls pages for Bing. Copilot and several other AI tools use the Bing index.'],
+['Applebot','Apple','search','Crawls for Siri and Spotlight suggestions in Safari.'],
+['DuckDuckBot','DuckDuckGo','search','Crawls for DuckDuckGo search.'],
+['YandexBot','Yandex','search','Crawls for Yandex search.'],
+['Baiduspider','Baidu','search','Crawls for Baidu search (China).'],
+['OAI-SearchBot','OpenAI','aisearch','Finds pages to show and link in ChatGPT search answers.'],
+['Claude-SearchBot','Anthropic','aisearch','Finds pages to show and link in Claude search answers.'],
+['PerplexityBot','Perplexity','aisearch','Builds the Perplexity search index used for cited answers.'],
+['DuckAssistBot','DuckDuckGo','aisearch','Fetches pages for DuckDuckGo AI answers (Duck.ai).'],
+['ChatGPT-User','OpenAI','aiuser','Opens a page when a ChatGPT user asks about it or shares the link.'],
+['Claude-User','Anthropic','aiuser','Opens a page when a Claude user asks about it.'],
+['Perplexity-User','Perplexity','aiuser','Opens a page when a Perplexity user asks about it.'],
+['MistralAI-User','Mistral','aiuser','Opens a page when a Le Chat user asks about it.'],
+['GPTBot','OpenAI','train','Collects pages to train OpenAI models.'],
+['ClaudeBot','Anthropic','train','Collects pages to train Anthropic Claude models.'],
+['Google-Extended','Google','train','A control token. Blocking it stops Gemini model training and Gemini grounding use. It does not affect Google Search.'],
+['Applebot-Extended','Apple','train','A control token. Blocking it stops Apple using your pages to train Apple Intelligence.'],
+['Meta-ExternalAgent','Meta','train','Collects pages to train Meta AI (Llama) models.'],
+['Amazonbot','Amazon','train','Crawls for Alexa answers and Amazon AI models.'],
+['CCBot','Common Crawl','train','Builds the free Common Crawl archive, which many AI companies train on.'],
+['Bytespider','ByteDance','train','Collects pages for ByteDance (TikTok) AI models.'],
+['cohere-ai','Cohere','train','Collects pages for Cohere AI models.'],
+['Diffbot','Diffbot','train','Extracts page data for AI and knowledge graph products.'],
+['facebookexternalhit','Meta','social','Builds link previews on Facebook, Instagram and WhatsApp.'],
+['LinkedInBot','LinkedIn','social','Builds link previews on LinkedIn.'],
+['Twitterbot','X (Twitter)','social','Builds link previews on X.'],
+['AhrefsBot','Ahrefs','seo','Crawls for the Ahrefs backlink and SEO database.'],
+['SemrushBot','Semrush','seo','Crawls for the Semrush SEO database.'],
+['MJ12bot','Majestic','seo','Crawls for the Majestic backlink database.']];
 function parseRobots(t){const groups=[];let g=null,last='';t.split(/\r?\n/).forEach(l=>{l=l.replace(/#.*/,'').trim();if(!l)return;const i=l.indexOf(':');if(i<0)return;const k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();
  if(k==='user-agent'){if(!g||last!=='ua'){g={agents:[],rules:[]};groups.push(g)}g.agents.push(v.toLowerCase());last='ua'}
  else if((k==='allow'||k==='disallow')&&g){g.rules.push({type:k,path:v});last='r'}else last='o'});return groups}
@@ -1659,20 +1701,59 @@ function robotsCheck(groups,ua,path){
  let best=null;rules.forEach(r=>{if(!r.path)return;const re=new RegExp('^'+r.path.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\\\$$|\$$/,'$'));
   if(re.test(path)){if(!best||r.path.length>best.path.length||(r.path.length===best.path.length&&r.type==='allow'))best=r}});
  return{allowed:!best||best.type==='allow',rule:best,group:gs.length?gs[0].agents.join(', '):'none'}}
-function vRobots(m){
- const p=cur();
- m.innerHTML=`<div class="card"><h2>Robots.txt and AI bot tester</h2><p class="sub">Paste your robots.txt to see which search and AI bots can crawl a page. Open <a href="${esc(safeUrl(p.website.replace(/\/$/,'')+'/robots.txt')||'#')}" target="_blank" rel="noopener">${esc(p.domain)}/robots.txt</a>, copy everything, and paste it here.</p>
- <div class="grid g2"><div class="fld"><label>robots.txt content</label><textarea id="rb_t" class="mono" style="min-height:220px" placeholder="User-agent: *&#10;Disallow: /admin/"></textarea></div>
- <div><div class="fld"><label>Page path to test</label><input type="text" id="rb_p" value="/"><div class="hint">For example /blog/seo-guide/ or a full URL.</div></div><button class="btn p" id="rb_go">Test all bots</button></div></div></div><div id="rb_out"></div>`;
- $('#rb_go').onclick=()=>{const t=$('#rb_t').value;if(!t.trim()){toast('Paste your robots.txt first');return}let path=val('rb_p')||'/';try{if(/^https?:/i.test(path)){const u=new URL(path);path=u.pathname+u.search}}catch(e){}
-  const g=parseRobots(t),res=BOTS.map(b=>Object.assign({bot:b[0],what:b[1]},robotsCheck(g,b[0],path)));const blocked=res.filter(r=>!r.allowed);
-  const sm=(t.match(/^\s*sitemap:\s*(\S+)/gim)||[]).map(x=>x.replace(/^\s*sitemap:\s*/i,''));
-  $('#rb_out').innerHTML=`<div class="card"><div class="row"><h3>Results for ${esc(path)}</h3><span class="sp"></span>${blocked.length?`<span class="pill bad">${blocked.length} bots blocked</span>`:'<span class="pill ok">All bots allowed</span>'}</div>
-  <div class="tw"><table class="t"><thead><tr><th>Bot</th><th>Used for</th><th>Result</th><th>Matching rule</th></tr></thead><tbody>${res.map(r=>`<tr><td><b>${esc(r.bot)}</b></td><td>${esc(r.what)}</td><td>${r.allowed?'<span class="pill ok">Allowed</span>':'<span class="pill bad">Blocked</span>'}</td><td><code>${r.rule?esc(r.rule.type+': '+r.rule.path):'No rule matched'}</code></td></tr>`).join('')}</tbody></table></div>
-  <p class="sub" style="margin-top:10px">Sitemap lines found: ${sm.length?sm.map(esc).join(', '):'<b>none</b>. Add a Sitemap: line so crawlers find your XML sitemap.'}</p>
-  ${blocked.some(r=>/Search|browsing|Perplexity/.test(r.what))?'<p class="pill warn">A search or browsing bot is blocked. That page cannot be quoted or linked in those AI answers.</p>':''}
-  <p class="sub">Note: a server firewall or CDN can still block bots that robots.txt allows. The desktop runner will test that live.</p></div>`};
+async function fetchRobots(site){
+ let u;try{u=new URL(/^https?:\/\//i.test(site)?site:'https://'+site)}catch(e){throw{msg:'Enter a full website address'}}
+ const url=u.origin+'/robots.txt';
+ const ok=t=>typeof t==='string'&&!/<html|<!doctype/i.test(t.slice(0,600));
+ const tries=[[url,x=>x],['https://api.allorigins.win/raw?url='+encodeURIComponent(url),x=>x],['https://corsproxy.io/?url='+encodeURIComponent(url),x=>x],
+  ['https://r.jina.ai/'+url,x=>{const i=x.indexOf('Markdown Content:');return i>-1?x.slice(i+17).trim():x}]];
+ let notFound=false;
+ for(const [f,clean] of tries){try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+   const r=await fetch(f,{signal:ctl.signal,cache:'no-store'});clearTimeout(tm);
+   if(r.status===404){notFound=true;continue}if(!r.ok)continue;const t=clean(await r.text());if(ok(t))return{url,text:t}}catch(e){}}
+ if(notFound)return{url,text:'',missing:true};
+ throw{msg:'Could not fetch '+url+'. Open it, copy everything and paste it in the box.',url};
 }
+function vRobots(m){
+ const p=cur();const site=(p.website||'').replace(/\/$/,'');
+ m.innerHTML=`<div class="card"><h2>Robots.txt and AI bot tester</h2><p class="sub">Enter the website. SEO Studio reads its robots.txt and checks ${BOTS.length} search, AI, social and SEO bots, with what each one does. Choose Allow or Block for any bot and copy the lines to add.</p>
+ <div class="grid g2"><div class="fld"><label>Website</label><input type="text" id="rb_site" value="${esc(site)}" placeholder="https://example.com"></div>
+ <div class="fld"><label>Page path to test</label><input type="text" id="rb_p" value="/"><div class="hint">For example /blog/seo-guide/ or a full URL.</div></div></div>
+ <div class="row" style="gap:8px"><button class="btn p" id="rb_fetch">Fetch and test all bots</button><span class="sub" id="rb_st"></span></div>
+ <details style="margin-top:12px" id="rb_det"><summary class="sub" style="cursor:pointer">robots.txt content (filled in by Fetch, or paste it yourself)</summary>
+ <textarea id="rb_t" class="mono" style="min-height:200px;margin-top:8px" placeholder="User-agent: *&#10;Disallow: /admin/"></textarea>
+ <button class="btn o sm" id="rb_go" style="margin-top:8px">Test pasted robots.txt</button></details></div><div id="rb_out"></div>`;
+ const run=(t,src)=>{let path=val('rb_p')||'/';try{if(/^https?:/i.test(path)){const u=new URL(path);path=u.pathname+u.search}}catch(e){}
+  const g=parseRobots(t),res=BOTS.map(b=>Object.assign({bot:b[0],owner:b[1],cat:b[2],desc:b[3]},robotsCheck(g,b[0],path)));
+  const blocked=res.filter(r=>!r.allowed);RB.res=res;RB.choice={};res.forEach(r=>RB.choice[r.bot]=r.allowed?'allow':'block');
+  const sm=(t.match(/^\s*sitemap:\s*(\S+)/gim)||[]).map(x=>x.replace(/^\s*sitemap:\s*/i,''));
+  const keyBlocked=blocked.filter(r=>/search|aisearch|aiuser/.test(r.cat));
+  $('#rb_out').innerHTML=`<div class="card"><div class="row"><h3>Results for ${esc(path)}</h3><span class="sp"></span>${blocked.length?`<span class="pill bad">${blocked.length} of ${res.length} bots blocked</span>`:'<span class="pill ok">All bots allowed</span>'}</div>
+  ${src?`<p class="sub">${src}</p>`:''}
+  ${keyBlocked.length?`<p class="pill warn" style="white-space:normal">Search or AI search bots blocked: ${keyBlocked.map(r=>esc(r.bot)).join(', ')}. These pages cannot show or be linked in those answers.</p>`:''}
+  ${Object.keys(BOT_CAT).map(c=>{const rs=res.filter(r=>r.cat===c);return `<h3 style="margin-top:18px">${esc(BOT_CAT[c])}</h3><p class="sub" style="margin:2px 0 8px">${esc(BOT_TIP[c])}</p>
+   <div class="tw"><table class="t"><thead><tr><th>Bot</th><th>What it does</th><th>Now</th><th>Matching rule</th><th>You want</th></tr></thead><tbody>${rs.map(r=>`<tr><td><b>${esc(r.bot)}</b><div class="sub">${esc(r.owner)}</div></td><td>${esc(r.desc)}</td><td>${r.allowed?'<span class="pill ok">Allowed</span>':'<span class="pill bad">Blocked</span>'}</td><td><code>${r.rule?esc(r.rule.type+': '+r.rule.path):'No rule matched'}</code><div class="sub">Group: ${esc(r.group)}</div></td>
+   <td style="white-space:nowrap"><select style="min-width:96px" data-rbc="${esc(r.bot)}"><option value="allow"${r.allowed?' selected':''}>Allow</option><option value="block"${r.allowed?'':' selected'}>Block</option></select></td></tr>`).join('')}</tbody></table></div>`}).join('')}
+  <p class="sub" style="margin-top:12px">Sitemap lines found: ${sm.length?sm.map(esc).join(', '):'<b>none</b>. Add a Sitemap: line so crawlers find your XML sitemap.'}</p>
+  <div id="rb_fix"></div>
+  <p class="sub">Note: a server firewall or CDN (for example Cloudflare bot blocking) can still block bots that robots.txt allows. Check that in your hosting or CDN settings.</p></div>`;
+  $$('[data-rbc]').forEach(s=>s.onchange=()=>{RB.choice[s.dataset.rbc]=s.value;rbFix()});rbFix()};
+ const rbFix=()=>{const ch=RB.res.filter(r=>RB.choice[r.bot]!==(r.allowed?'allow':'block'));const el=$('#rb_fix');
+  if(!ch.length){el.innerHTML='<p class="sub">Change "You want" to Allow or Block for any bot, and the lines to add show here.</p>';return}
+  const txt=ch.map(r=>`User-agent: ${r.bot}\n${RB.choice[r.bot]==='allow'?'Allow: /':'Disallow: /'}`).join('\n\n');
+  el.innerHTML=`<div class="crbox" style="margin-top:10px"><div class="row"><b>Add these lines to robots.txt (${ch.length} change${ch.length>1?'s':''})</b><span class="sp"></span><button class="btn o sm" id="rb_cp">Copy lines</button></div>
+  <pre class="out" style="margin-top:8px">${esc(txt)}</pre><p class="sub">Put them above any "User-agent: *" group. If the file already has a group for one of these bots, edit that group instead. A bot with its own group follows only that group and ignores "User-agent: *".</p></div>`;
+  $('#rb_cp').onclick=()=>copy(txt)};
+ $('#rb_fetch').onclick=async()=>{const b=$('#rb_fetch'),st=$('#rb_st');const s=val('rb_site');if(!s){toast('Enter the website');return}
+  b.disabled=true;b.innerHTML='<span class="spin"></span> Fetching robots.txt';st.textContent='';
+  try{const r=await fetchRobots(s);$('#rb_t').value=r.text;
+   if(r.missing){run('','No robots.txt found at '+esc(r.url)+'. Every bot is allowed by default.')}
+   else run(r.text,'Read from <a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a>.')}
+  catch(e){st.textContent=(e&&e.msg)||'Could not fetch robots.txt.';$('#rb_det').open=true}
+  b.disabled=false;b.textContent='Fetch and test all bots'};
+ $('#rb_go').onclick=()=>{const t=$('#rb_t').value;if(!t.trim()){toast('Paste your robots.txt first');return}run(t,'Tested the pasted robots.txt.')};
+}
+const RB={res:[],choice:{}};
 const SCH={
  Organization:[['name','Name'],['url','Website'],['logo','Logo URL'],['description','Description','ta'],['telephone','Phone'],['email','Email'],['sameAs','Social profile URLs (one per line)','ta']],
  LocalBusiness:[['name','Business name'],['url','Website'],['telephone','Phone'],['streetAddress','Street address'],['addressLocality','City'],['addressRegion','State'],['postalCode','Postal code'],['addressCountry','Country code (e.g. IN)'],['latitude','Latitude'],['longitude','Longitude'],['openingHours','Opening hours (e.g. Mo-Fr 09:30-18:30)'],['priceRange','Price range (e.g. ₹₹)']],
@@ -1753,24 +1834,90 @@ Rules: title 50 to 60 characters with the keyword near the start; description 14
    $$('[data-use]').forEach(u=>u.onclick=()=>{const x=o[+u.dataset.use];$('#mt_t').value=x.title;$('#mt_d').value=x.description;upd()})}catch(e){toast(aiErr(e))}
   b.disabled=false;b.textContent='✨ Suggest with AI'};
 }
-const BANNED=['not just','not only','rather than',"whether you're",'imagine',"let's",'here\'s why','the truth is','the reality is',"in today's world",'rapidly evolving','ever-changing','landscape','leverage','unlock','unlocking','transform','revolutionize','game-changing','game changer','cutting-edge','next-generation','seamless','future-proof','delve','delve into','dive into','diving into','enable','enhance','ensure','facilitate','foster','navigate','navigating','seek to','underscore','underscores','unveil','a leap towards','a testament to','all about','akin to','at the end of the day','crown jewels','designed to enhance','every step of the way','hustle and bustle','in conclusion','in summary','in the heart of','in the realm of',"in today's digital era",'it depends on','it is advisable',"it's important to note","it's not merely","it's worth noting that",'on the other hand','out of the box','that being said','the world of','unsung hero','when it comes to','you could consider','you may want to','beacon','crucible','enigma','gossamer','labyrinth','metamorphosis','nestled','symphony','tapestry','treasure','whispering','measurable','no longer','real',"doesn't","isn't",'—'];
-const STARTERS=['Additionally','Alternatively','Also','Although','Arguably','As a result','As previously mentioned','Consequently','Despite','Essentially','Furthermore','Generally','Given that','However','Importantly','In contrast','In order to','Indeed','Notably','Similarly','Specifically','Subsequently','Therefore','Thus','To summarize','Ultimately','Moreover','While'];
+const CR_CATS={pattern:['AI sentence patterns','Rewrite the whole sentence. Say the point directly, without contrast tricks.','#C0262D'],
+ word:['AI-style words','Use a plain everyday word, or cut it.','#C0262D'],
+ verb:['Banned verbs','Rewrite the whole sentence, not only the word.','#B4235A'],
+ filler:['Filler phrases','Delete it. The sentence usually reads better without it.','#9A4D00'],
+ atmo:['Atmospheric words','Too flowery. Use a concrete word.','#7A3FB0'],
+ punct:['Em dashes','Use a full stop or a comma instead.','#C0262D'],
+ starter:['Banned paragraph starters','Start the paragraph with the point itself.','#9A4D00'],
+ passive:['Passive voice (check)','Say who does the action. Example: "We fixed the page" instead of "The page was fixed".','#6B6880']};
+const CR_RULES=[
+ ['pattern',["not just","not only","not merely","it's not merely","not just about","not a","no longer","doesn't","isn't","rather than","whether you're","imagine","let's","here's why","the truth is","the reality is","in today's world","in today's digital era"]],
+ ['word',["rapidly evolving","ever-changing","landscape","real","measurable","leverage","transform","transformative","game-changing","game changer","cutting-edge","next-generation","seamless","seamlessly","future-proof","robust","holistic","synergy","paradigm"]],
+ ['verb',["delve","delve into","delving into","dive into","diving into","enable","enables","enabling","enhance","enhances","enhancing","ensure","ensures","ensuring","facilitate","facilitates","foster","fosters","fostering","navigate","navigating","revolutionize","revolutionizes","seek to","seeking to","underscore","underscores","unlock","unlocks","unlocking","unveil","unveils"]],
+ ['filler',["a leap towards","a testament to","all about","akin to","at the end of the day","crown jewels","designed to enhance","every step of the way","get a grip","hustle and bustle","in conclusion","in summary","in the heart of","in the realm of","it depends on","it is advisable","it's important to note","it's worth noting that","low-down","on the other hand","out of the box","that being said","the world of","train wreck","unsung hero","when it comes to","you could consider","you may want to"]],
+ ['atmo',["beacon","crucible","dance","enigma","gossamer","labyrinth","labyrinthine","metamorphosis","moist","nestled","remnant","soul","symphony","tapestry","treasure","whispering"]]];
+const STARTERS=['Additionally','Alternatively','Also','Although','Arguably','As a professional','As a result','As previously mentioned','As well as','Because','Consequently','Despite','Due to','Essentially','Even if','Even though','Furthermore','Generally','Given that','However','Importantly','In contrast','In order to','Indeed','Moreover','Notably','Similarly','Specifically','Subsequently','Therefore','Thus','To consider','To put it simply','To summarize','Ultimately','Unless','While'];
+const BANNED=[].concat(...CR_RULES.map(r=>r[1]));
+const CR_IRREG='been|done|made|given|taken|written|seen|known|shown|built|found|told|sent|paid|kept|held|run|set|put|chosen|driven|grown|bought|brought|caught|taught|thought|led|left|lost|met|read|said|sold|spent|won|understood|forgotten|hidden|broken|spoken|stolen';
 function syl(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');const m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1}
+function crEsc(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function copyScan(raw){
+ const t=raw.replace(/[‘’]/g,"'");const hits=[];
+ CR_RULES.forEach(([cat,list])=>list.forEach(ph=>{const re=new RegExp((/^\w/.test(ph)?'\\b':'')+crEsc(ph)+(/\w$/.test(ph)?'\\b':''),'gi');let m;while((m=re.exec(t)))hits.push({s:m.index,e:m.index+m[0].length,cat,label:ph})}));
+ let m;const nb=/\bnot\b[^.!?\n]{1,60}?,?\s+but\b/gi;while((m=nb.exec(t)))hits.push({s:m.index,e:m.index+m[0].length,cat:'pattern',label:'not ... but'});
+ const dr=/[—–]|(?<=\w)\s--\s(?=\w)/g;while((m=dr.exec(t)))hits.push({s:m.index,e:m.index+m[0].length,cat:'punct',label:'em dash'});
+ let pos=0;t.split('\n').forEach(par=>{const lead=par.match(/^\s*[-*•\d.)\s]*/)[0].length;const body=par.slice(lead);
+  const st=STARTERS.find(x=>new RegExp('^'+crEsc(x)+'\\b','i').test(body));if(st)hits.push({s:pos+lead,e:pos+lead+st.length,cat:'starter',label:st});pos+=par.length+1});
+ const pv=new RegExp("\\b(am|is|are|was|were|be|been|being|get|gets|got)\\s+(\\w+ly\\s+)?(\\w+ed|"+CR_IRREG+")\\b","gi");while((m=pv.exec(t)))hits.push({s:m.index,e:m.index+m[0].length,cat:'passive',label:m[0].toLowerCase()});
+ hits.sort((a,b)=>a.s-b.s||(b.e-b.s)-(a.e-a.s));const out=[];let end=-1;hits.forEach(h=>{if(h.s>=end){out.push(h);end=h.e}else if(h.cat!=='passive'&&out.length&&out[out.length-1].cat==='passive'&&h.s<end){out[out.length-1]=h;end=h.e}});
+ // sentences with positions
+ const sents=[];const sr=/[^.!?\n]+(?:[.!?]+["')\]]*|(?=\n)|$)/g;while((m=sr.exec(t))){const x=m[0].trim();if(x&&/[a-z]/i.test(x)){const off=m.index+m[0].indexOf(x);sents.push({s:off,e:off+x.length,text:x,words:(x.match(/\S+/g)||[]).length})}if(m[0]==='')sr.lastIndex++}
+ out.forEach(h=>{const se=sents.find(x=>h.s>=x.s&&h.s<x.e);h.sent=se?se.text:''});
+ const paras=raw.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(x=>x&&/[a-z]/i.test(x));
+ return{t,hits:out,sents,paras};
+}
+function copyStats(t,sents){const words=t.match(/[A-Za-z][A-Za-z'-]*/g)||[];const sy=words.reduce((s,w)=>s+syl(w),0);const n=Math.max(1,sents.length);
+ const asl=words.length/n,asw=sy/Math.max(1,words.length);return{words:words.length,sents:sents.length,asl,fre:Math.round(206.835-1.015*asl-84.6*asw),fk:Math.max(0,Math.round((0.39*asl+11.8*asw-15.59)*10)/10)}}
 function vContent(m){
- m.innerHTML=`<div class="card"><h2>Content checker</h2><p class="sub">Paste a draft to check reading level, sentence length and the banned words list.</p><textarea id="cc_t" style="min-height:200px" placeholder="Paste your blog or page copy here"></textarea><div class="row" style="margin-top:10px"><button class="btn p" id="cc_go">Check content</button></div></div><div id="cc_out"></div>`;
- $('#cc_go').onclick=()=>{const t=$('#cc_t').value.trim();if(!t){toast('Paste some text first');return}
-  const sents=t.replace(/\n+/g,'. ').split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>/[a-z]/i.test(s));const words=t.match(/[A-Za-z][A-Za-z'’-]*/g)||[];
-  const sy=words.reduce((s,w)=>s+syl(w),0),asl=words.length/Math.max(1,sents.length),asw=sy/Math.max(1,words.length);
-  const fre=Math.round(206.835-1.015*asl-84.6*asw),fk=Math.max(0,Math.round((0.39*asl+11.8*asw-15.59)*10)/10);
-  const long=sents.filter(s=>(s.match(/\S+/g)||[]).length>20);const passive=(t.match(/\b(is|are|was|were|be|been|being)\s+\w+ed\b/gi)||[]).length;
-  const low=t.toLowerCase();const found=BANNED.map(b=>{const re=new RegExp((/^\w/.test(b)?'\\b':'')+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]")+(/\w$/.test(b)?'\\b':''),'gi');const n=(t.match(re)||[]).length;return{b,n,re}}).filter(x=>x.n);
-  const st=t.split(/\n+/).map(par=>STARTERS.find(s=>new RegExp('^\\s*'+s+'\\b').test(par))).filter(Boolean);
-  let prev=esc(t);found.forEach(f=>{const re=new RegExp(f.re.source,'gi');prev=prev.replace(re,x=>`<mark class="ban">${x}</mark>`)});
-  const grade=fk<=7?['ok','Easy to read']:fk<=10?['warn','A little hard']:['bad','Hard to read'];
-  $('#cc_out').innerHTML=`<div class="tiles" style="margin-bottom:18px"><div class="tile"><div class="k">Grade level</div><div class="v">${fk}</div><div class="d"><span class="pill ${grade[0]}">${grade[1]}</span> Aim for 6 to 8</div></div><div class="tile"><div class="k">Reading ease</div><div class="v">${fre}</div><div class="d flat">Higher is easier. 60+ is good</div></div><div class="tile"><div class="k">Avg sentence length</div><div class="v">${asl.toFixed(1)}</div><div class="d flat">words. Aim for about 11</div></div><div class="tile"><div class="k">Words</div><div class="v">${words.length}</div><div class="d flat">${sents.length} sentences</div></div><div class="tile"><div class="k">Long sentences</div><div class="v">${long.length}</div><div class="d flat">over 20 words</div></div><div class="tile"><div class="k">Banned words</div><div class="v" style="color:${found.length?'#DC2626':'#16A34A'}">${found.reduce((s,f)=>s+f.n,0)}</div><div class="d flat">${passive} possible passive phrases</div></div></div>
-  <div class="grid g2"><div class="card"><h3>Banned words and starters</h3>${found.length||st.length?`<div class="row">${found.map(f=>`<span class="pill bad">${esc(f.b)} × ${f.n}</span>`).join('')}${st.map(s=>`<span class="pill warn">Starts with "${esc(s)}"</span>`).join('')}</div><p class="sub" style="margin-top:10px">Rewrite the whole sentence. Swapping one word usually keeps the same pattern.</p>`:'<p class="pill ok">None found</p>'}</div>
-  <div class="card"><h3>Long sentences to split</h3>${long.length?`<ul class="list">${long.slice(0,8).map(s=>`<li style="display:block">${esc(s)} <span class="pill warn">${(s.match(/\S+/g)||[]).length} words</span></li>`).join('')}</ul>`:'<p class="pill ok">None over 20 words</p>'}</div></div>
-  <div class="card"><h3>Preview</h3><div class="preview">${prev}</div></div>`};
+ m.innerHTML=`<div class="card"><h2>Copy rules checker</h2><p class="sub">Paste a blog or page draft. It checks the copy rules in one second: banned words and phrases, AI sentence patterns, banned paragraph starters, em dashes, passive voice, Grade 6 reading level and sentence length. No AI is used for the check, so it is free and gives the same answer every time.</p>
+ <textarea id="cc_t" style="min-height:220px" placeholder="Paste your blog or page copy here"></textarea>
+ <div class="row" style="margin-top:10px;gap:8px"><button class="btn p" id="cc_go">Check copy</button><button class="btn o" id="cc_clr">Clear</button><span class="sub" id="cc_wc"></span></div></div><div id="cc_out"></div>`;
+ const ta=$('#cc_t');try{const d=sessionStorage.getItem('seobysaran_cc');if(d)ta.value=d}catch(e){}
+ const wc=()=>{$('#cc_wc').textContent=(ta.value.match(/\S+/g)||[]).length+' words'};ta.oninput=()=>{wc();try{sessionStorage.setItem('seobysaran_cc',ta.value)}catch(e){}};wc();
+ $('#cc_clr').onclick=()=>{ta.value='';wc();$('#cc_out').innerHTML='';try{sessionStorage.removeItem('seobysaran_cc')}catch(e){}};
+ $('#cc_go').onclick=()=>{const raw=ta.value;if(!raw.trim()){toast('Paste some text first');return}copyReport(raw)};
+}
+function copyReport(raw){
+ const {t,hits,sents,paras}=copyScan(raw);const st=copyStats(t,sents);
+ const hard=hits.filter(h=>h.cat!=='passive'),passive=hits.filter(h=>h.cat==='passive');
+ const long=sents.filter(x=>x.words>20);const longP=paras.filter(p=>(p.match(/[.!?]+(\s|$)/g)||[]).length>4||(p.match(/\S+/g)||[]).length>70);
+ const gOk=st.fk<=6.5?'ok':st.fk<=8?'warn':'bad',lOk=st.asl<=13?'ok':st.asl<=16?'warn':'bad';
+ const ready=!hard.length&&gOk!=='bad'&&lOk!=='bad';
+ let prev='',i=0;hits.forEach(h=>{prev+=esc(t.slice(i,h.s))+`<mark title="${esc(CR_CATS[h.cat][0]+': '+h.label)}" style="background:${h.cat==='passive'?'#EEEDF3':'#FDE7E9'};color:${CR_CATS[h.cat][2]};border-bottom:2px solid ${CR_CATS[h.cat][2]};border-radius:3px;padding:0 2px">${esc(t.slice(h.s,h.e))}</mark>`;i=h.e});prev+=esc(t.slice(i));
+ const groups=Object.keys(CR_CATS).map(c=>{const hs=hits.filter(h=>h.cat===c);if(!hs.length)return'';const cnt={};hs.forEach(h=>{const k=h.label.toLowerCase();cnt[k]=(cnt[k]||0)+1});
+  return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row"><b style="color:${CR_CATS[c][2]}">${esc(CR_CATS[c][0])}</b><span class="pill ${c==='passive'?'grey':'bad'}">${hs.length}</span></div><p class="sub" style="margin:4px 0 6px">${esc(CR_CATS[c][1])}</p>
+  <div>${Object.entries(cnt).map(([k,n])=>`<span class="chip c-a">${esc(k)}${n>1?' × '+n:''}</span>`).join('')}</div>
+  <details style="margin-top:6px"><summary class="sub" style="cursor:pointer">Show the sentences</summary><ul class="list">${[...new Set(hs.map(h=>h.sent))].filter(Boolean).slice(0,30).map(x=>`<li style="display:block">${esc(x)}</li>`).join('')}</ul></details></div>`}).join('');
+ $('#cc_out').innerHTML=`<div class="card" style="border-color:${ready?'#BFE5CD':'#F3C4C4'};background:${ready?'#F3FBF6':'#FFF8F8'}"><div class="row"><h3>${ready?'✓ Ready: no banned words and easy to read':'✕ Needs edits: '+hard.length+' rule break'+(hard.length===1?'':'s')+(gOk==='bad'?', reading level too high':'')+(lOk==='bad'?', sentences too long':'')}</h3><span class="sp"></span>${hard.length||long.length?`<button class="btn p sm" id="cc_fix">✦ Fix with AI</button>`:''}</div></div>
+ <div class="tiles" style="margin:14px 0 18px"><div class="tile"><div class="k">Grade level</div><div class="v">${st.fk}</div><div class="d"><span class="pill ${gOk}">${gOk==='ok'?'On target':gOk==='warn'?'A bit hard':'Too hard'}</span> Target: Grade 6</div></div>
+ <div class="tile"><div class="k">Avg sentence length</div><div class="v">${st.asl.toFixed(1)}</div><div class="d"><span class="pill ${lOk}">${lOk==='ok'?'Good':'Too long'}</span> Target: about 11 words</div></div>
+ <div class="tile"><div class="k">Rule breaks</div><div class="v">${hard.length}</div><div class="d flat">Banned words, patterns, starters, dashes</div></div>
+ <div class="tile"><div class="k">Passive voice</div><div class="v">${passive.length}</div><div class="d flat">Check each one</div></div>
+ <div class="tile"><div class="k">Reading ease</div><div class="v">${st.fre}</div><div class="d flat">Higher is easier. 70+ is good</div></div>
+ <div class="tile"><div class="k">Words</div><div class="v">${st.words}</div><div class="d flat">${st.sents} sentences, ${paras.length} paragraphs</div></div></div>
+ <div id="cc_ai"></div>
+ <div class="grid g2"><div class="card"><h3>Issues by type</h3>${groups||'<p class="pill ok">No banned words, patterns or starters found</p>'}</div>
+ <div><div class="card"><h3>Long sentences to split (over 20 words)</h3>${long.length?`<ul class="list">${long.slice(0,15).map(x=>`<li style="display:block">${esc(x.text)} <span class="pill warn">${x.words} words</span></li>`).join('')}</ul>`:'<p class="pill ok">None</p>'}</div>
+ <div class="card"><h3>Long paragraphs (over 4 sentences)</h3>${longP.length?`<ul class="list">${longP.slice(0,8).map(x=>`<li style="display:block">${esc(x.slice(0,140))}… <span class="pill warn">${(x.match(/\S+/g)||[]).length} words</span></li>`).join('')}</ul>`:'<p class="pill ok">None</p>'}</div></div></div>
+ <div class="card"><div class="row"><h3>Your text with issues marked</h3><span class="sp"></span><span class="sub">Hover a mark to see the rule</span></div><div class="preview" style="white-space:pre-wrap;line-height:1.8">${prev}</div></div>`;
+ const fb=$('#cc_fix');if(fb)fb.onclick=()=>copyFix(hard,long);
+}
+async function copyFix(hard,long){
+ const list=[...new Set(hard.map(h=>h.sent).concat(long.map(x=>x.text)))].filter(Boolean).slice(0,30);if(!list.length){toast('Nothing to fix');return}
+ const b=$('#cc_fix');b.disabled=true;b.innerHTML='<span class="spin"></span> Rewriting '+list.length+' sentences';const box=$('#cc_ai');box.innerHTML='';
+ const prompt=`Rewrite each numbered sentence so it follows these copy rules. Keep the meaning, facts, numbers, names and links. Grade 6 reading level, active voice, about 11 words per sentence; split a long sentence into two or three short ones. Plain, conversational English. Do not use any of these words or phrases: ${BANNED.join(', ')}. Do not start with: ${STARTERS.join(', ')}. No em dashes or en dashes. No "not X but Y" contrasts.
+Sentences:
+${list.map((x,i)=>(i+1)+'. '+x).join('\n')}
+Return JSON only: {"fixes":[{"n":1,"rewrite":""}]}`;
+ try{const r=await ask(prompt);const fx=((r&&r.fixes)||[]).filter(f=>f&&f.rewrite);
+  const rows=fx.map(f=>{const o=list[(f.n||0)-1]||'';const left=copyScan(f.rewrite).hits.filter(h=>h.cat!=='passive');return{o,r:f.rewrite,left}}).filter(x=>x.o);window._ccfx=rows;
+  box.innerHTML=`<div class="card"><div class="row"><h3>AI rewrites (${rows.length})</h3><span class="sp"></span><button class="btn o sm" id="cc_cpa">Copy all rewrites</button></div><p class="sub">Check each rewrite before you use it. AI can change the meaning.</p>
+  <div class="tw"><table class="t"><thead><tr><th>Before</th><th>After</th><th></th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td class="sub">${esc(x.o)}</td><td><b>${esc(x.r)}</b>${x.left.length?`<div><span class="pill warn">Still has: ${esc([...new Set(x.left.map(h=>h.label))].join(', '))}</span></div>`:''}</td><td><button class="btn o sm" data-ccc="${i}">Copy</button></td></tr>`).join('')}</tbody></table></div></div>`;
+  $$('[data-ccc]').forEach(x=>x.onclick=()=>copy(window._ccfx[+x.dataset.ccc].r));$('#cc_cpa').onclick=()=>copy(rows.map(x=>x.r).join('\n\n'))}
+ catch(e){console.warn(e);if(!(e&&e.code==='cancelled'))box.innerHTML='<div class="card" style="border-color:#F3C4C4;background:#FFF6F6"><b>The AI did not answer</b><p class="sub" style="margin-top:6px">'+esc(aiErr(e))+'</p></div>'}
+ b.disabled=false;b.textContent='✦ Fix with AI';
 }
 function vBrief(m){const p=cur();aiTool(m,{title:'Content brief',sub:'A writer-ready outline: search intent, headings, questions to answer and internal link ideas.',btn:'Create brief',
  form:`<div class="grid g2"><div class="fld"><label>Focus keyword</label><input type="text" id="cb_k" placeholder="SEO services in Bangalore"></div><div class="fld"><label>Page type</label><select id="cb_t"><option>Blog post</option><option>Service page</option><option>Location page</option><option>Pillar page</option></select></div></div>`,
@@ -1930,7 +2077,8 @@ function vCwv(m){
  m.innerHTML=`<div class="card"><h2>PageSpeed and Core Web Vitals</h2><p class="sub">Test any page with Google's free PageSpeed Insights, then save the scores here to track them month by month.</p>
  <div class="grid g3" style="margin-top:12px"><div class="fld" style="grid-column:span 2"><label>Page URL</label><input type="text" id="cw_u" value="${esc(base)}" list="cw_pages" placeholder="https://example.com/page"><datalist id="cw_pages">${pages.map(u=>`<option value="${esc(u)}">`).join('')}</datalist></div>
  <div class="fld"><label>Device</label><select id="cw_d"><option value="mobile">Mobile (Google ranks on this)</option><option value="desktop">Desktop</option></select></div></div>
- <div class="row"><a class="btn p" id="cw_go" href="${esc(psUrl(base||'https://example.com','mobile'))}" target="_blank" rel="noopener">1. Test on PageSpeed ↗</a><button class="btn o" id="cw_copy">Copy link</button><span class="sub">Opens Google's report in a new tab. Wait about 30 seconds for it to finish. If nothing opens, copy the link and paste it in a new tab.</span></div></div>
+ ${window.EFL_PSIKEY?'<div class="row" style="margin-bottom:8px"><button class="btn p" id="cw_auto_go">⚡ Run test now</button><span class="sub">Tests the page with Google PageSpeed and fills in the scores below. Takes about 30 seconds.</span></div>':`<p class="sub" style="margin-bottom:8px"><span class="pill grey">Automatic test off</span> ${S.isAdmin?'Add the PageSpeed key in Admin dashboard → PageSpeed API key to test pages in one click.':'Ask the admin to add the PageSpeed key to test pages in one click. You can still test by hand below.'}</p>`}
+  <div class="row"><a class="btn ${window.EFL_PSIKEY?'o':'p'}" id="cw_go" href="${esc(psUrl(base||'https://example.com','mobile'))}" target="_blank" rel="noopener">${window.EFL_PSIKEY?'Or test by hand ↗':'1. Test on PageSpeed ↗'}</a><button class="btn o" id="cw_copy">Copy link</button><span class="sub">Opens Google's report in a new tab. Wait about 30 seconds for it to finish. If nothing opens, copy the link and paste it in a new tab.</span></div></div><div id="cw_auto"></div>
  <div class="card"><h3>2. Paste the report</h3><p class="sub">On the PageSpeed page, press <b>Ctrl+A</b> then <b>Ctrl+C</b> (Mac: Cmd+A, Cmd+C), then paste here. The scores fill in by themselves.</p>
  <textarea id="cw_paste" rows="3" placeholder="Paste the whole PageSpeed page here" style="margin-top:8px"></textarea><div id="cw_pmsg" class="sub" style="margin-top:6px"></div></div>
  <div class="card"><h3>3. Check the scores and save</h3><p class="sub">You can also type them in. Use the top section, "Discover what your real users are experiencing". If it says "No data", set Source to "Lab test only" and use the numbers under "Diagnose performance issues". The lab test has no INP, so leave that box empty.</p>
@@ -1965,10 +2113,130 @@ function vCwv(m){
   if(!got.length){$('#cw_pmsg').innerHTML='<span class="pill warn">No scores found</span> Wait until the report finishes loading, then copy the whole page again.';return}
   ['lcp','inp','cls','perf'].forEach(k=>{$('#cw_'+k).value=r[k]===''?'':(k==='lcp'?Math.round(r[k]*10)/10:k==='cls'?Math.round(r[k]*100)/100:Math.round(r[k]))});$('#cw_src').value=r.src;live();
   $('#cw_pmsg').innerHTML='<span class="pill ok">Filled in</span> '+(r.src==='field'?'Real user data found.':'No real user data for this page, so lab test numbers were used.')+' Check the device matches the tab you copied from, then click Save scores.'};
- $$('[data-cwdel]',m).forEach(b=>b.onclick=async()=>{p.cwv=p.cwv.filter(r=>String(r.ts)!==b.dataset.cwdel);await put('proj_'+p.id,p);route()});
+   const PC=window.__psiCache=window.__psiCache||{};
+  const ab=$('#cw_auto_go');
+  const runAuto=async dev=>{const u=fixU();if(!/^https?:\/\/[^\s.]+\.[^\s]+/.test(u)){toast('Enter a full page URL');return}
+   $('#cw_u').value=u;$('#cw_d').value=dev;upd();const out=$('#cw_auto'),ck=u+'|'+dev;ab.disabled=true;ab.innerHTML='<span class="spin"></span> Testing';
+   if(!PC[ck])out.innerHTML='<div class="card"><span class="spin"></span> Google is testing '+esc(u)+' on '+(dev==='desktop'?'desktop':'mobile')+'. This takes about 30 seconds.</div>';
+   try{const r=PC[ck]||psiParse(await psiRun(u,dev,window.EFL_PSIKEY));PC[ck]=r;
+    ['lcp','inp','cls','perf'].forEach(k=>$('#cw_'+k).value=r[k]);$('#cw_src').value=r.src;live();
+    out.innerHTML=psiHTML(r,dev);psiBind(out,runAuto);track('cwv_auto',u);
+    const sb=$('#cw_auto_save');if(sb)sb.onclick=()=>$('#cw_save').click()}
+   catch(e){out.innerHTML='<div class="card"><span class="pill bad">Test failed</span> '+esc((e&&e.message)||'Something went wrong. Try again.')+'</div>'}
+   ab.disabled=false;ab.textContent='⚡ Run test now'};
+  if(ab)ab.onclick=()=>runAuto($('#cw_d').value);
+  $$('[data-cwdel]',m).forEach(b=>b.onclick=async()=>{p.cwv=p.cwv.filter(r=>String(r.ts)!==b.dataset.cwdel);await put('proj_'+p.id,p);route()});
  const cb=$('#cw_csv');if(cb)cb.onclick=()=>{const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const csv=['Date,Page,Device,Source,LCP (s),INP (ms),CLS,Performance score,Note'].concat(rows.map(r=>[new Date(r.ts).toISOString().slice(0,10),r.url,r.device,r.src,r.lcp,r.inp,r.cls,r.perf,r.note].map(q).join(','))).join('\n');save('core-web-vitals_'+(p.name||'project').replace(/\W+/g,'-').toLowerCase()+'.csv',new Blob([csv],{type:'text/csv'}))};
 }
 
+/* ---------------- PageSpeed Insights API: automatic test, report laid out like Google's ---------------- */
+async function psiRun(url,dev,key,cats){
+ const q=new URLSearchParams({url,strategy:dev==='desktop'?'desktop':'mobile'});
+ (cats||['performance','accessibility','best-practices','seo']).forEach(c=>q.append('category',c));if(key)q.set('key',key);
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),120000);let r;
+ try{r=await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?'+q.toString(),{signal:ac.signal})}
+ catch(e){clearTimeout(tm);throw{message:e&&e.name==='AbortError'?'Google took too long to answer. Try again.':'Could not reach Google PageSpeed. Check your internet and try again.'}}
+ clearTimeout(tm);const j=await r.json().catch(()=>({}));
+ if(!r.ok){const m=(j.error&&j.error.message)||('HTTP '+r.status);
+  if(r.status===429)throw{code:'rate_limited',message:'The PageSpeed limit is used up for now. Wait a minute and try again.'};
+  if((r.status===400||r.status===403)&&/key|referer|referrer|permission|blocked/i.test(m))throw{code:'bad_key',message:'The PageSpeed key did not work: '+m};
+  throw{message:/lighthouse|FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|NO_FCP/i.test(m)?'Google could not load this page. Check the URL opens in a browser, then try again. ('+m+')':m}}
+ return j}
+const PSI_FM=[['lcp','LARGEST_CONTENTFUL_PAINT_MS','Largest Contentful Paint (LCP)'],['inp','INTERACTION_TO_NEXT_PAINT','Interaction to Next Paint (INP)'],['cls','CUMULATIVE_LAYOUT_SHIFT_SCORE','Cumulative Layout Shift (CLS)'],['fcp','FIRST_CONTENTFUL_PAINT_MS','First Contentful Paint (FCP)'],['ttfb','EXPERIMENTAL_TIME_TO_FIRST_BYTE','Time to First Byte (TTFB)']];
+function psiParse(d){
+ const lh=d.lighthouseResult||{},cats=lh.categories||{},au=lh.audits||{},grp=lh.categoryGroups||{};
+ const plain=t=>String(t||'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/`/g,'');
+ const fieldOf=fe=>{if(!fe||!fe.metrics)return null;const M={};PSI_FM.forEach(([k,id,name])=>{const x=fe.metrics[id];if(x)M[k]={name,p:x.percentile,cat:x.category,dist:(x.distributions||[]).map(z=>z.proportion||0)}});return Object.keys(M).length?{overall:fe.overall_category||'',m:M}:null};
+ const page=fieldOf(d.loadingExperience),origin=fieldOf(d.originLoadingExperience),fe=page||origin;
+ const num=id=>au[id]&&typeof au[id].numericValue==='number'?au[id].numericValue:null;
+ let lcp='',inp='',cls='',src='lab';
+ if(fe&&fe.m.lcp){src='field';lcp=Math.round(fe.m.lcp.p/100)/10;inp=fe.m.inp?Math.round(fe.m.inp.p):'';cls=fe.m.cls?Math.round(fe.m.cls.p)/100:''}
+ else{lcp=num('largest-contentful-paint')!=null?Math.round(num('largest-contentful-paint')/100)/10:'';cls=num('cumulative-layout-shift')!=null?Math.round(num('cumulative-layout-shift')*100)/100:''}
+ const lab=['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].filter(id=>au[id]).map(id=>({t:au[id].title,v:au[id].displayValue||'-',s:au[id].score}));
+ const order=['performance','accessibility','best-practices','seo'];
+ const secs=Object.keys(cats).sort((a,b)=>(order.indexOf(a)<0?9:order.indexOf(a))-(order.indexOf(b)<0?9:order.indexOf(b))).map(cid=>{
+  const c=cats[cid],G={},gorder=[],passed=[],na=[],manual=[];
+  (c.auditRefs||[]).forEach(ref=>{const a=au[ref.id];if(!a||ref.group==='hidden'||(cid==='performance'&&(ref.group==='metrics'||ref.group==='budgets')))return;
+   const mode=a.scoreDisplayMode,save=Math.max((a.details&&a.details.overallSavingsMs)||0,a.metricSavings?(a.metricSavings.LCP||0)+(a.metricSavings.FCP||0)+(a.metricSavings.TBT||0):0);
+   const it={t:plain(a.title),d:plain(a.description),v:a.displayValue||'',s:a.score,mode,save};
+   if(mode==='notApplicable'){na.push(it);return}if(mode==='manual'){manual.push(it);return}if(mode==='error')return;
+   if(mode!=='informative'&&a.score!=null&&a.score>=0.9){passed.push(it);return}
+   const g=ref.group||'other';if(!G[g]){G[g]=[];gorder.push(g)}G[g].push(it)});
+  const rank=x=>x.mode==='informative'||x.s==null?2:x.s<0.5?0:1;
+  const groups=gorder.map(g=>({title:(grp[g]&&grp[g].title)||(cid==='performance'?'Diagnostics':'Other checks'),desc:plain(grp[g]&&grp[g].description),items:G[g].sort((x,y)=>rank(x)-rank(y)||y.save-x.save)}));
+  return {id:cid,title:c.title,score:c.score!=null?Math.round(c.score*100):null,desc:plain(c.description),groups,passed,na,manual}});
+ return {url:lh.finalDisplayedUrl||lh.finalUrl||d.id,when:lh.fetchTime||'',ua:(lh.environment&&lh.environment.hostUserAgent)||'',lcp,inp,cls,perf:secs.find(x=>x.id==='performance')?.score??'',src,page,origin,lab,secs,
+  film:((au['screenshot-thumbnails']&&au['screenshot-thumbnails'].details&&au['screenshot-thumbnails'].details.items)||[]).map(i=>i.data),
+  shot:au['final-screenshot']&&au['final-screenshot'].details&&au['final-screenshot'].details.data||''}}
+const PSI_CSS=`<style id="psi_css">
+.psi-tabs{display:flex;justify-content:center;gap:24px;border-bottom:1px solid #e6e1ef;margin:4px 0 14px}.psi-tabs button{background:none;border:0;padding:8px 4px;font:inherit;color:#6b6578;cursor:pointer;border-bottom:3px solid transparent}.psi-tabs button.on{color:#5B2D90;border-color:#5B2D90;font-weight:600}
+.psi-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}.psi-h h3{margin:0;font-size:15px}.psi-h .sp{flex:1}
+.psi-seg{display:inline-flex;border:1px solid #e6e1ef;border-radius:6px;overflow:hidden}.psi-seg button{border:0;background:#fff;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;color:#6b6578}.psi-seg button.on{background:#F3EEFB;color:#5B2D90;font-weight:600}
+.psi-ass{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:14px}.psi-ass .ok{color:#0c9d58}.psi-ass .bad{color:#d93025}
+.psi-fm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 24px}.psi-fm .k{font-size:13px;display:flex;align-items:center;gap:6px}.psi-fm .v{font-size:22px;font-weight:700;margin:2px 0 6px}
+.psi-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#eee}.psi-bar i{display:block;height:100%}
+.psi-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.psi-c-ok{color:#0c9d58}.psi-c-warn{color:#e8890c}.psi-c-bad{color:#d93025}.psi-b-ok{background:#0c9d58}.psi-b-warn{background:#e8890c}.psi-b-bad{background:#d93025}.psi-b-grey{background:#bbb}
+.psi-lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b6578;margin:18px 0 10px;font-weight:600}
+.psi-info{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 16px;background:#f7f6fa;border-radius:8px;padding:10px 14px;font-size:12px;color:#6b6578;margin-top:16px}
+.psi-gs{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:6px 0 18px}.psi-gs button{background:none;border:0;cursor:pointer;font:inherit;font-size:12px;text-align:center;color:#1e1b26}
+.psi-g text{font-family:inherit}.psi-big{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:center;border-top:1px solid #e6e1ef;padding-top:18px}
+.psi-big .c{text-align:center}.psi-big h3{margin:6px 0}.psi-leg{display:flex;justify-content:center;gap:14px;font-size:12px;color:#6b6578;margin-top:8px}.psi-shot{width:100%;max-height:300px;object-fit:cover;object-position:top;border:1px solid #e6e1ef;border-radius:8px}
+.psi-lm{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.psi-lm>div{border-bottom:1px solid #e6e1ef;padding:10px 0}.psi-lm .k{display:flex;align-items:center;gap:8px;font-size:13px}.psi-lm .v{font-size:20px;font-weight:700;margin-left:17px}
+.psi-film{display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:1px solid #e6e1ef}.psi-film img{height:90px;border:1px solid #e6e1ef;border-radius:4px}
+.psi-sec{border-top:1px solid #e6e1ef;margin-top:26px;padding-top:22px}.psi-sec .c{text-align:center;max-width:560px;margin:0 auto}.psi-sec .c p{font-size:12px;color:#6b6578}
+.psi-a{border-bottom:1px solid #e6e1ef}.psi-a summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 4px;cursor:pointer;font-size:13px}.psi-a summary::-webkit-details-marker{display:none}.psi-a summary:after{content:'⌄';margin-left:auto;color:#6b6578}.psi-a[open] summary:after{content:'⌃'}
+.psi-a .d{font-size:12px;color:#6b6578;padding:0 4px 12px 28px}.psi-a .val{color:#d93025}.psi-a .val.warn{color:#e8890c}.psi-a .val.grey{color:#6b6578}
+.psi-i{width:12px;height:12px;flex:none;display:inline-block}.psi-i.bad{background:#d93025;clip-path:polygon(50% 0,100% 100%,0 100%)}.psi-i.warn{background:#e8890c;width:10px;height:10px}.psi-i.grey{border:1.5px solid #9a94a6;border-radius:50%;width:11px;height:11px}.psi-i.ok{background:#0c9d58;border-radius:50%;width:10px;height:10px}
+.psi-more>summary{cursor:pointer;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b6578;font-weight:600;padding:14px 0 8px;display:flex}.psi-more>summary:after{content:'Show';margin-left:auto;text-transform:none;letter-spacing:0;color:#5B2D90}.psi-more[open]>summary:after{content:'Hide'}
+.psi-gd{font-size:12px;color:#6b6578;margin:6px 0 0}
+@media(max-width:760px){.psi-fm,.psi-info,.psi-lm{grid-template-columns:1fr}.psi-big{grid-template-columns:1fr}}
+</style>`;
+function psiGauge(s,size){const r=size/2-6,c=2*Math.PI*r,g=s==null?'grey':s>=90?'ok':s>=50?'warn':'bad',col={ok:'#0c9d58',warn:'#e8890c',bad:'#d93025',grey:'#999'}[g],bg={ok:'#e6f6ee',warn:'#fdf3e4',bad:'#fce9e7',grey:'#eee'}[g];
+ return `<svg class="psi-g" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="${bg}" stroke="${bg}" stroke-width="${size/14}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${size/14}" stroke-linecap="round" stroke-dasharray="${c*(s||0)/100} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" dy=".35em" text-anchor="middle" font-size="${size/3.2}" font-weight="700" fill="${col}">${s==null?'-':s}</text></svg>`}
+function psiFieldHTML(f){
+ if(!f)return '<p class="sub">Google has not collected enough visitor data for this yet. Use the lab results below.</p>';
+ const V={FAST:'ok',AVERAGE:'warn',SLOW:'bad'};
+ const fmt=(k,p)=>k==='cls'?(p/100).toFixed(2):k==='inp'?Math.round(p)+' ms':(p/1000).toFixed(1)+' s';
+ const core=['lcp','inp','cls'].filter(k=>f.m[k]),pass=core.length&&core.every(k=>f.m[k].cat==='FAST');
+ const tile=k=>{const x=f.m[k];if(!x)return '';const g=V[x.cat]||'grey',d=x.dist.length===3?x.dist:[0,0,0];
+  return `<div><div class="k"><span class="psi-dot psi-b-${g}"></span>${esc(x.name)}</div><div class="v psi-c-${g}">${fmt(k,x.p)}</div>
+  <div class="psi-bar" title="Good ${Math.round(d[0]*100)}% · Needs work ${Math.round(d[1]*100)}% · Poor ${Math.round(d[2]*100)}%"><i class="psi-b-ok" style="width:${d[0]*100}%"></i><i class="psi-b-warn" style="width:${d[1]*100}%"></i><i class="psi-b-bad" style="width:${d[2]*100}%"></i></div>
+  <div class="sub" style="font-size:11px;margin-top:4px">${Math.round(d[0]*100)}% of visits good</div></div>`};
+ return `<div class="psi-ass">Core Web Vitals assessment: <span class="${pass?'ok':'bad'}">${pass?'Passed':'Failed'}</span></div>
+ <div class="psi-fm">${tile('lcp')}${tile('inp')}${tile('cls')}</div>
+ ${f.m.fcp||f.m.ttfb?`<div class="psi-lbl">Other notable metrics</div><div class="psi-fm">${tile('fcp')}${tile('ttfb')}</div>`:''}
+ <div class="psi-info"><span>📅 Latest 28-day period</span><span>📱 Many devices</span><span>👥 Many visitor samples (Chrome UX Report)</span><span>⏱ Full visit durations</span><span>📶 Various network connections</span><span>🌐 All Chrome versions</span></div>`}
+function psiAudits(items){
+ return items.map(x=>{const g=x.mode==='informative'||x.s==null?'grey':x.s<0.5?'bad':x.s<0.9?'warn':'ok';
+  return `<details class="psi-a"><summary><span class="psi-i ${g}"></span><span>${esc(x.t)}${x.v?` <span class="val ${g==='bad'?'':g}">· ${esc(x.v)}</span>`:''}</span></summary><div class="d">${esc(x.d)}</div></details>`}).join('')}
+function psiSection(s,r){
+ const groups=s.groups.map(g=>`<div class="psi-lbl">${esc(g.title)}</div>${psiAudits(g.items)}${g.desc?`<p class="psi-gd">${esc(g.desc)}</p>`:''}`).join('');
+ const more=(t,a)=>a.length?`<details class="psi-more"><summary>${t} (${a.length})</summary>${psiAudits(a)}</details>`:'';
+ let head;
+ if(s.id==='performance'){
+  head=`<div class="psi-big"><div class="c">${psiGauge(s.score,130)}<h3>Performance</h3><p class="sub" style="font-size:12px">Values are estimated and may vary. The score is worked out from the lab metrics below.</p>
+   <div class="psi-leg"><span><span class="psi-i bad"></span> 0–49</span><span><span class="psi-i warn"></span> 50–89</span><span><span class="psi-i ok"></span> 90–100</span></div></div>
+   ${r.shot?`<img class="psi-shot" src="${r.shot}" alt="Page screenshot">`:'<div></div>'}</div>
+   <div class="psi-lbl">Metrics</div><div class="psi-lm">${r.lab.map(m=>{const g=m.s==null?'grey':m.s>=0.9?'ok':m.s>=0.5?'warn':'bad';return `<div><div class="k"><span class="psi-i ${g}"></span>${esc(m.t)}</div><div class="v psi-c-${g}">${esc(m.v)}</div></div>`}).join('')}</div>
+   <div class="psi-info"><span>📅 Captured ${r.when?esc(new Date(r.when).toLocaleString()):''}</span><span>🖥 Lighthouse lab test</span><span>⏱ Single page load</span></div>
+   ${r.film.length?`<div class="psi-film">${r.film.map(f=>`<img src="${f}" alt="">`).join('')}</div>`:''}`}
+ else head=`<div class="c">${psiGauge(s.score,110)}<h3>${esc(s.title)}</h3>${s.desc?`<p>${esc(s.desc)}</p>`:''}</div>`;
+ return `<div class="psi-sec" id="psi_${s.id}">${head}${groups}${more('Additional items to check manually',s.manual)}${more('Passed audits',s.passed)}${more('Not applicable',s.na)}</div>`}
+function psiHTML(r,dev){
+ const scope=r.page?'page':'origin';
+ return `${$('#psi_css')?'':PSI_CSS}<div class="card">
+ <div class="row" style="gap:8px;flex-wrap:wrap"><b style="word-break:break-all">${esc(r.url)}</b><span class="sp"></span><button class="btn p" id="cw_auto_save">Save scores to history</button></div>
+ <p class="sub" style="margin:2px 0 0">Report from ${r.when?esc(new Date(r.when).toLocaleString()):'now'}. The scores are filled in below too.</p>
+ <div class="psi-tabs"><button data-psidev="mobile" class="${dev!=='desktop'?'on':''}">📱 Mobile</button><button data-psidev="desktop" class="${dev==='desktop'?'on':''}">🖥 Desktop</button></div>
+ <div class="psi-h"><h3>What your visitors are experiencing</h3><span class="sp"></span><div class="psi-seg"><button data-psiscope="page" class="${scope==='page'?'on':''}">This URL</button><button data-psiscope="origin" class="${scope==='origin'?'on':''}">Whole site</button></div></div>
+ <div data-psifield="page" ${scope==='page'?'':'hidden'}>${psiFieldHTML(r.page)}</div><div data-psifield="origin" ${scope==='origin'?'':'hidden'}>${psiFieldHTML(r.origin)}</div></div>
+ <div class="card"><div class="psi-h"><h3>Diagnose performance issues</h3></div>
+ <div class="psi-gs">${r.secs.map(s=>`<button data-psijump="${esc(s.id)}">${psiGauge(s.score,64)}<div>${esc(s.title)}</div></button>`).join('')}</div>
+ ${r.secs.map(s=>psiSection(s,r)).join('')}</div>`}
+function psiBind(out,onDev){
+ $$('[data-psiscope]',out).forEach(b=>b.onclick=()=>{$$('[data-psiscope]',out).forEach(x=>x.classList.toggle('on',x===b));$$('[data-psifield]',out).forEach(x=>x.hidden=x.dataset.psifield!==b.dataset.psiscope)});
+ $$('[data-psijump]',out).forEach(b=>b.onclick=()=>{const t=document.getElementById('psi_'+b.dataset.psijump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+ $$('[data-psidev]',out).forEach(b=>b.onclick=()=>{if(!b.classList.contains('on'))onDev(b.dataset.psidev)})}
 
 /* ---------------- Site audit crawler page ---------------- */
 function vSiteAudit(m){const p=cur();
@@ -2175,7 +2443,318 @@ function histReplay(h,i){const it=histItems(h)[i],btn=histBtn();if(!it||!btn)ret
 function histMount(m,h){if(!HIST_BTN[h]||document.getElementById('hist_box'))return;const out=m.querySelector('#ai_out,#rp_out,#cp_out,#rl_out'),b=document.createElement('div');b.id='hist_box';b.dataset.h=h;if(out)out.parentNode.insertBefore(b,out);else m.insertBefore(b,m.firstChild);histDraw(h)}
 if(!window._hL){window._hL=1;document.addEventListener('click',e=>{try{const h=histCur();if(!HIST_BTN[h]||window._hRe)return;const bt=histBtn(),c=e.target&&e.target.closest&&e.target.closest('button');if(!bt||c!==bt)return;window._hForm=histForm();if(HIST_FORM.indexOf(h)>=0)histSaveForm(h,window._hForm)}catch(x){}},true)}
 async function ask(prompt,o){const hr=window._hr;if(hr){window._hr=null;return hr.r}const r=await ask0(prompt,o);const h=histCur();if(HIST_ASK.indexOf(h)>=0)histSave(h,r);return r}
-const VIEWS={repurpose:vRepurpose,captions:vCaptions,reels:vReels,home:vHome,checker:vChecker,history:vHistory,competitors:vCompetitors,prompts:vPrompts,fanout:vFanout,llms:vLlms,robots:vRobots,schema:vSchema,hreflang:vHreflang,redirects:vRedirects,titles:vTitles,meta:vMeta,content:vContent,brief:vBrief,contentgap:vContentGap,cluster:vCluster,review:vReview,cwv:vCwv,siteaudit:vSiteAudit,geotag:vGeotag,nap:vNap,outreach:vOutreach,utm:vUtm,reports:vReports,blog:vBlog,glossary:vGlossary,profile:vProfile,admin:vAdmin,
+/* ---------------- Blog checker vs Google top results (SERP competitor analysis + content gap) ---------------- */
+const BC_GEO={in:'India',us:'United States',gb:'United Kingdom',ae:'UAE',au:'Australia',ca:'Canada',sg:'Singapore'};
+function bcHost(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
+function bcNorm(u){u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{return new URL(u).href}catch(e){return ''}}
+async function bcGet(url){
+ const tries=[['https://api.allorigins.win/raw?url='+encodeURIComponent(url),'html'],['https://corsproxy.io/?url='+encodeURIComponent(url),'html'],['https://r.jina.ai/'+url,'md']];
+ for(const [f,kind] of tries){try{const c=new AbortController();const tm=setTimeout(()=>c.abort(),20000);const r=await fetch(f,{signal:c.signal});clearTimeout(tm);
+  if(!r.ok)continue;const t=await r.text();if(kind==='html'&&!/<(html|body|h1|p)[\s>]/i.test(t))continue;if(t.length<500)continue;return {kind,body:t}}catch(e){}}
+ return null}
+function bcClean(h){const d=new DOMParser().parseFromString('<div>'+h+'</div>','text/html');d.querySelectorAll('script,style,meta,link').forEach(x=>x.remove());
+ d.querySelectorAll('p,div,span').forEach(e=>{const st=(e.getAttribute('style')||'')+' '+(e.getAttribute('class')||'');const mt=/(?:^|\W)(?:heading|title)[ _-]?([1-3])/i.exec(e.getAttribute('class')||'')||(/role=.heading/.test(e.outerHTML.slice(0,80))&&[0,e.getAttribute('aria-level')]);
+  if(mt&&mt[1]&&e.tagName!=='SPAN'){const n=d.createElement('h'+mt[1]);n.innerHTML=e.innerHTML;e.replaceWith(n)}});return d.body.firstChild.innerHTML}
+let _mammoth=null;function bcMammoth(){if(window.mammoth)return Promise.resolve(window.mammoth);if(_mammoth)return _mammoth;
+ _mammoth=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js';sc.onload=()=>res(window.mammoth);sc.onerror=()=>{_mammoth=null;rej({message:'Could not load the Word reader. Check your internet, or paste the text instead.'})};document.head.appendChild(sc)});return _mammoth}
+async function bcReadFile(f){const n=f.name.toLowerCase();if(f.size>8e6)throw{message:'That file is too big. Use a file under 8 MB.'};
+ if(n.endsWith('.docx')){const mm=await bcMammoth();const r=await mm.convertToHtml({arrayBuffer:await f.arrayBuffer()});return bcClean(r.value)}
+ const t=await f.text();if(/\.html?$/.test(n)){const d=new DOMParser().parseFromString(t,'text/html');const b=d.querySelector('article')||d.querySelector('main')||d.body;return bcClean(b?b.innerHTML:t)}
+ if(n.endsWith('.md'))return t.split(/\n{2,}/).map(b=>{const m=/^(#{1,3})\s+(.+)/.exec(b.trim());return m?`<h${m[1].length}>${esc(m[2])}</h${m[1].length}>`:`<p>${esc(b.trim()).replace(/\n/g,'<br>')}</p>`}).join('');
+ if(n.endsWith('.txt'))return t.split(/\n{2,}/).map(b=>`<p>${esc(b.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+ throw{message:'Use a .docx, .txt, .md or .html file.'}}
+function bcWords(t){return (String(t).match(/[A-Za-z0-9\u0900-\u097F][A-Za-z0-9'\u0900-\u097F-]*/g)||[])}
+function bcKwIn(t,kw){t=String(t||'').toLowerCase();kw=String(kw||'').toLowerCase().trim();if(!kw)return false;if(t.includes(kw))return true;
+ const parts=kw.split(/\s+/).filter(w=>w.length>2);return parts.length>1&&parts.every(w=>t.includes(w))}
+function bcAnalyze(src,url,kw){
+ const host=bcHost(url);const o={url,host,ok:true,kind:src.kind};
+ if(src.kind==='html'||src.kind==='doc'){
+  const d=new DOMParser().parseFromString(src.body,'text/html');
+  const meta=n=>{const e=d.querySelector(`meta[name="${n}"],meta[property="${n}"]`);return e?(e.getAttribute('content')||'').trim():''};
+  o.title=(d.querySelector('title')||{}).textContent||meta('og:title');o.title=String(o.title).trim();o.desc=meta('description');
+  const ld=[];d.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{try{const j=JSON.parse(s.textContent);const walk=x=>{if(!x||typeof x!=='object')return;if(Array.isArray(x)){x.forEach(walk);return}ld.push(x);if(x['@graph'])walk(x['@graph'])};walk(j)}catch(e){}});
+  o.schema=[...new Set(ld.flatMap(x=>[].concat(x['@type']||[])).map(String))];
+  const art=ld.find(x=>/Article|BlogPosting|NewsArticle/.test([].concat(x['@type']||[]).join(' ')))||{};
+  o.updated=art.dateModified||art.datePublished||meta('article:modified_time')||meta('article:published_time')||(d.querySelector('time[datetime]')||{getAttribute:()=>''}).getAttribute('datetime')||'';
+  o.author=!!(art.author||meta('author')||d.querySelector('[rel="author"],.author,.byline,[itemprop="author"]'));
+  d.querySelectorAll('script,style,noscript,svg,iframe:not([src*="youtube"]),form').forEach(x=>x.remove());
+  o.video=!!d.querySelector('video,iframe[src*="youtube"],iframe[src*="vimeo"]');
+  const body=d.querySelector('article')||d.querySelector('main')||d.body;
+  if(body&&body!==d.querySelector('article'))body.querySelectorAll('nav,header,footer,aside').forEach(x=>x.remove());
+  const hs=t=>[...(body||d).querySelectorAll(t)].map(h=>h.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
+  o.h1=[...d.querySelectorAll('h1')].map(h=>h.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);o.h2=hs('h2');o.h3=hs('h3');
+  o.text=(body?body.textContent:'').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+  const imgs=[...(body||d).querySelectorAll('img')];o.images=imgs.length;o.noAlt=imgs.filter(i=>!(i.getAttribute('alt')||'').trim()).length;
+  let il=0,el=0;(body||d).querySelectorAll('a[href]').forEach(a=>{let h;try{h=new URL(a.getAttribute('href'),url)}catch(e){return}if(!/^https?:/.test(h.protocol))return;if(h.hostname.replace(/^www\./,'')===host)il++;else el++});o.intLinks=il;o.extLinks=el;
+  o.tables=(body||d).querySelectorAll('table').length;o.lists=(body||d).querySelectorAll('ul,ol').length;
+ }else{
+  const t=src.body;const ti=/^Title:\s*(.+)$/m.exec(t);o.title=ti?ti[1].trim():'';const i=t.indexOf('Markdown Content:');const md=i>-1?t.slice(i+17):t;
+  const hs=n=>[...md.matchAll(new RegExp('^'+'#'.repeat(n)+'\\s+(.+)$','gm'))].map(m=>m[1].replace(/[*_`]/g,'').trim());
+  o.h1=hs(1);o.h2=hs(2);o.h3=hs(3);o.desc=null;o.schema=null;o.updated='';o.author=null;o.video=/youtube\.com|vimeo\.com/.test(md);
+  const imgs=[...md.matchAll(/!\[([^\]]*)\]\(/g)];o.images=imgs.length;o.noAlt=imgs.filter(m=>!m[1].trim()).length;
+  let il=0,el=0;[...md.matchAll(/(?<!!)\[[^\]]*\]\((https?:\/\/[^)\s]+)/g)].forEach(m=>{bcHost(m[1])===host?il++:el++});o.intLinks=il;o.extLinks=el;
+  o.tables=(md.match(/^\|.*\|\s*$/gm)||[]).length?1:0;o.lists=(md.match(/^\s*[-*]\s+/gm)||[]).length?1:0;
+  o.text=md.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[#*_`>|]/g,' ').trim();
+ }
+ if(src.kind==='doc'){o.title=o.h1[0]||'';o.desc=null;o.schema=null;o.author=null;o.updated=''}
+ const w=bcWords(o.text);o.words=w.length;const first=w.slice(0,100).join(' ');
+ const sents=o.text.split(/[.!?]+\s/).map(s=>bcWords(s).length).filter(n=>n>2);o.avgSent=sents.length?Math.round(sents.reduce((a,b)=>a+b,0)/sents.length):0;
+ const k=String(kw||'').toLowerCase().trim();o.kwCount=k?(o.text.toLowerCase().split(k).length-1):0;o.density=o.words?+(o.kwCount*bcWords(k).length*100/o.words).toFixed(2):0;
+ o.kwTitle=bcKwIn(o.title,kw);o.kwH1=o.h1.some(h=>bcKwIn(h,kw));o.kwFirst=bcKwIn(first,kw);o.kwUrl=src.kind==='doc'?null:bcKwIn(decodeURIComponent(url).replace(/[-_/]/g,' '),kw);
+ o.faq=(o.schema||[]).includes('FAQPage')||o.h2.concat(o.h3).some(h=>/faq|frequently asked/i.test(h));o.qHeads=o.h2.concat(o.h3).filter(h=>/\?\s*$/.test(h)).length;
+ return o}
+function bcScore(me,comps){
+ const avg=f=>{const v=comps.map(f).filter(x=>typeof x==='number');return v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+ const aw=avg(c=>c.words),ah=avg(c=>c.h2.length);const C=[];const add=(w,ok,label,fix,na)=>C.push({w,ok:na?null:ok,label,fix});
+ add(8,me.kwTitle,me.kind==='doc'?'Keyword in the title (H1)':'Keyword in the title tag','Put the focus keyword near the start of the title.');
+ const tl=me.title.length;add(5,tl>=30&&tl<=60,'Title is 30 to 60 characters ('+tl+')','Rewrite the title to 30 to 60 characters so Google shows all of it.');
+ add(5,me.desc&&me.desc.length>=120&&me.desc.length<=160,'Meta description is 120 to 160 characters ('+(me.desc?me.desc.length:0)+')','Write a 120 to 160 character meta description with the keyword.',me.desc===null);
+ add(6,me.h1.length===1,'Exactly one H1 ('+me.h1.length+' found)','Use one H1 for the blog title.');
+ add(6,me.kwH1,'Keyword in the H1','Add the focus keyword to the H1.');
+ add(6,me.kwFirst,'Keyword in the first 100 words','Mention the focus keyword in the opening paragraph.');
+ add(12,!aw||me.words>=aw*0.8,'Length close to competitors ('+me.words+' words, top results average '+Math.round(aw)+')','Add the missing topics below. Aim for about '+Math.round(aw)+' words, without padding.');
+ add(8,!ah||me.h2.length>=ah*0.7,'Enough H2 sections ('+me.h2.length+', top results average '+Math.round(ah)+')','Break the post into more H2 sections, one per subtopic.');
+ add(6,me.faq,'FAQ section','Add an FAQ section that answers the questions listed below.');
+ add(6,me.images>0&&me.noAlt===0,'Images have alt text ('+me.images+' images, '+me.noAlt+' missing alt)',me.images?'Add alt text to every image.':'Add at least one helpful image with alt text.');
+ add(6,me.intLinks>=3,'3 or more internal links ('+me.intLinks+')','Link to at least 3 related pages on your site.');
+ add(4,me.extLinks>=1,'At least 1 external source link ('+me.extLinks+')','Link to 2 or 3 trusted sources for facts and numbers.');
+ add(6,(me.schema||[]).some(t=>/Article|BlogPosting/.test(t)),'Article or BlogPosting schema','Add BlogPosting schema with author and dates.',me.schema===null);
+ add(5,!!me.updated,'Published or updated date found','Show the updated date on the page and in the schema.',me.kind==='md'||me.kind==='doc');
+ add(5,!!me.author,'Author shown','Add an author name with a short bio.',me.author===null);
+ add(6,me.avgSent>0&&me.avgSent<=20,'Easy sentences (average '+me.avgSent+' words)','Shorten long sentences. Aim for 11 to 15 words on average.');
+ const tot=C.filter(c=>c.ok!==null).reduce((a,c)=>a+c.w,0),got=C.filter(c=>c.ok).reduce((a,c)=>a+c.w,0);
+ return {score:tot?Math.round(got*100/tot):0,checks:C,aw,ah}}
+
+function vBlogCheck(m){const p=cur();p.bcHist=p.bcHist||[];
+ const st={serp:[],pages:null};
+ m.innerHTML=`<div class="card"><h2>Blog checker vs Google top results</h2><p class="sub">Find the pages ranking on Google for your keyword, compare your blog with them, and see the topics and questions you are missing.</p>${aiNote()}
+ <div class="row" style="gap:8px;margin:4px 0 10px"><button class="btn o sm" data-bcm="url">Enter a link</button><button class="btn q sm" data-bcm="doc">Paste or upload content</button></div>
+ <div class="fld" id="bc_url_w"><label>Your blog link</label><input type="text" id="bc_u" placeholder="${esc((p.website||'https://www.example.com').replace(/\/$/,''))}/blog/your-post"></div>
+ <div class="fld hidden" id="bc_doc_w"><label>Your blog content</label>
+ <div class="row" style="gap:8px;margin-bottom:6px"><label class="btn o sm" style="cursor:pointer">⬆ Upload file<input type="file" id="bc_file" accept=".docx,.txt,.md,.html,.htm" style="display:none"></label><span class="sub" id="bc_fname">Word (.docx), .txt, .md or .html. Or paste below.</span></div>
+ <div id="bc_doc" contenteditable="true" style="min-height:180px;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff" data-ph="Paste your blog here. Copy it from Google Docs or Word so the headings (H1, H2, H3) come with it."></div>
+ <div class="hint">Use real heading styles (Heading 1, Heading 2) in your doc. Plain bold text is not counted as a heading.</div></div>
+ <div class="grid g2">
+ <div class="fld"><label>Focus keyword</label><input type="text" id="bc_k" placeholder="digital marketing agency in Chennai"></div>
+ <div class="fld"><label>Google country</label><select id="bc_g">${Object.keys(BC_GEO).map(k=>`<option value="${k}">${BC_GEO[k]}</option>`).join('')}</select></div>
+ <div class="fld"><label>&nbsp;</label><div class="row" style="gap:8px"><button class="btn p" id="bc_find">1. Find top Google results</button><a class="btn o" id="bc_g_open" target="_blank" rel="noopener">Open Google ↗</a></div></div></div>
+ <div id="bc_serp"></div></div><div id="bc_out"></div>
+ ${p.bcHist.length?`<div class="card"><h3>Recent checks</h3><div class="tw"><table class="t"><thead><tr><th>Keyword</th><th>Blog</th><th>Score</th><th>Missing topics</th><th>Date</th></tr></thead><tbody>${p.bcHist.map(h=>`<tr><td><b>${esc(h.kw)}</b></td><td class="sub">${esc(h.url)}</td><td><span class="pill ${h.score>=80?'ok':h.score>=60?'warn':'bad'}">${h.score}</span></td><td>${h.gaps==null?'':h.gaps}</td><td>${esc(new Date(h.ts).toLocaleDateString())}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+ let mode='url',docName='';
+ const style=document.createElement('style');style.textContent='#bc_doc:empty:before{content:attr(data-ph);color:var(--mut)}#bc_doc h1{font-size:22px}#bc_doc h2{font-size:18px}#bc_doc h3{font-size:15px}';m.appendChild(style);
+ $$('[data-bcm]',m).forEach(b=>b.onclick=()=>{mode=b.dataset.bcm;$$('[data-bcm]',m).forEach(x=>x.className='btn sm '+(x===b?'o':'q'));$('#bc_url_w').classList.toggle('hidden',mode!=='url');$('#bc_doc_w').classList.toggle('hidden',mode!=='doc')});
+ $('#bc_doc').addEventListener('input',()=>{docName=''});
+ $('#bc_file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#bc_fname').textContent='Reading '+f.name+'...';
+  try{const html=await bcReadFile(f);$('#bc_doc').innerHTML=html;docName=f.name;$('#bc_fname').textContent='Loaded '+f.name+'. You can edit it below.'}
+  catch(er){$('#bc_fname').textContent=er&&er.message?er.message:'Could not read that file.'}e.target.value=''};
+ const gUrl=()=>'https://www.google.com/search?q='+encodeURIComponent(val('bc_k'))+'&gl='+val('bc_g')+'&num=10';
+ $('#bc_g_open').onclick=e=>{if(!val('bc_k')){e.preventDefault();toast('Add the keyword first');return}$('#bc_g_open').href=gUrl()};
+ const drawSerp=(note)=>{const mine=(mode==='url'&&bcHost(bcNorm(val('bc_u'))))||bcHost(bcNorm(p.website||''));let n=0;
+  $('#bc_serp').innerHTML=`<div class="crbox"><div class="row"><h3 style="margin:0">Competitors to compare</h3><span class="sp"></span><span class="sub">Pick up to 5</span></div>${note?`<p class="sub" style="margin:6px 0">${note}</p>`:''}
+  <ul class="list" style="margin-top:8px">${st.serp.map((r,i)=>{const own=mine&&bcHost(r.url)===mine;const on=!own&&n<3;if(on)n++;return `<li><label style="display:flex;gap:10px;align-items:center;flex:1;font-weight:400"><input type="checkbox" data-bcs="${i}" ${on?'checked':''}><span class="pill grey">#${i+1}</span><span style="flex:1"><b>${esc(r.title||bcHost(r.url))}</b><br><span class="sub">${esc(r.url)}</span></span>${own?'<span class="pill blue">Your site</span>':''}</label></li>`}).join('')}</ul>
+  <div class="fld" style="margin-top:10px"><label>Add more competitor links (optional)</label><textarea id="bc_extra" class="mono" style="min-height:60px" placeholder="One link per line. Paste from Google if a result is missing."></textarea></div>
+  <button class="btn p" id="bc_go">2. Check my blog against these</button></div>`;
+  $('#bc_go').onclick=run};
+ $('#bc_find').onclick=async()=>{const kw=val('bc_k');if(!kw){toast('Add the focus keyword');return}const b=$('#bc_find');b.disabled=true;b.innerHTML='<span class="spin"></span> Searching Google...';track('ai','Blog checker SERP');
+  try{
+   if(!(window.EFL_WEB&&window.EFL_WEB.serp))throw{manual:true};
+   const r=await window.EFL_WEB.serp(`Search Google ${BC_GEO[val('bc_g')]} for: "${kw}". List the top 10 organic results in ranking order, the way they appear on google.${val('bc_g')==='in'?'co.in':'com'}. Skip ads, maps, videos, forums and "People also ask". Give the exact page URL of each result, not just the domain.
+Return JSON only: {"results":[{"url":"","title":""}]}`);
+   let list=[];try{list=(parseJSON(r.text).results||[]).map(x=>({url:bcNorm(x.url),title:x.title||''})).filter(x=>x.url&&!/google\.|youtube\.com|reddit\.com|quora\.com/.test(x.url))}catch(e){}
+   if(list.length<3)list=list.concat((r.sources||[]).map(s=>({url:s.uri,title:s.title})));
+   const seen=new Set();st.serp=list.filter(x=>{const k=x.url.replace(/\/$/,'');if(seen.has(k))return false;seen.add(k);return true}).slice(0,10);
+   if(!st.serp.length)throw{message:'No results came back.'};
+   drawSerp('Found with Google Search through Gemini. Order can differ a little from your own Google page. <a href="#" id="bc_vf">Check on Google</a> and add any missing link below.');
+   const vf=$('#bc_vf');if(vf)vf.onclick=e=>{e.preventDefault();window.open(gUrl(),'_blank','noopener')};
+  }catch(e){st.serp=[];drawSerp(e&&e.manual?'Automatic search works on the SEO Studio website. Here, click "Open Google", copy the top result links and paste them below.':'Could not search automatically ('+esc(e&&e.message?e.message:aiErr(e))+'). Click "Open Google", copy the top result links and paste them below.')}
+  b.disabled=false;b.textContent='1. Find top Google results'};
+
+ async function run(){
+  const kw=val('bc_k');let me,docHtml='';
+  if(mode==='url'){me=bcNorm(val('bc_u'));if(!me){toast('Add your blog link');return}}
+  else{docHtml=bcClean($('#bc_doc').innerHTML);if(bcWords($('#bc_doc').textContent).length<100){toast('Paste or upload your blog (at least 100 words)');return}me=bcNorm(p.website||'https://example.com')}
+  if(!kw){toast('Add the focus keyword');return}
+  let comps=$$('[data-bcs]').filter(x=>x.checked).map(x=>st.serp[+x.dataset.bcs].url);
+  comps=comps.concat(($('#bc_extra')?$('#bc_extra').value:'').split('\n').map(bcNorm).filter(Boolean));
+  comps=[...new Set(comps)].filter(u=>u.replace(/\/$/,'')!==me.replace(/\/$/,'')).slice(0,5);
+  if(!comps.length){toast('Pick at least one competitor');return}
+  const b=$('#bc_go');b.disabled=true;const out=$('#bc_out');
+  const prog=(t)=>{b.innerHTML='<span class="spin"></span> '+t};
+  try{
+   prog('Reading '+(comps.length+(mode==='url'?1:0))+' pages...');
+   const raw=await Promise.all((mode==='url'?[me]:[]).concat(comps).map(u=>bcGet(u)));if(mode==='doc')raw.unshift({kind:'doc',body:'<html><body><article>'+docHtml+'</article></body></html>'});
+   if(!raw[0])throw{message:'Could not read your blog page. Check the link opens in a browser, or use "Paste or upload content".'};
+   const mine=bcAnalyze(raw[0],me,kw);if(mode==='doc'){mine.url=docName?'Draft: '+docName:'Draft (pasted)';mine.draft=true}
+   const cs=comps.map((u,i)=>raw[i+1]?bcAnalyze(raw[i+1],u,kw):{url:u,host:bcHost(u),ok:false});
+   const okc=cs.filter(c=>c.ok);if(!okc.length)throw{message:'Could not read any competitor page. Some sites block page readers. Try other results.'};
+   const sc=bcScore(mine,okc);
+   out.innerHTML=bcReport(mine,cs,sc,null,kw);
+   prog('Finding content gaps with AI...');
+   let gap=null;
+   try{gap=await ask(`You are an SEO content analyst. Focus keyword: "${kw}" (Google ${BC_GEO[val('bc_g')]}).
+Compare OUR blog with the top-ranking competitor pages. Find what the competitors cover that our blog does not, so we can update our post to compete.
+OUR BLOG (${mine.draft?'unpublished draft':me}), ${mine.words} words:
+Headings: ${mine.h1.concat(mine.h2,mine.h3).slice(0,60).join(' | ')}
+Text: """${mine.text.slice(0,6000)}"""
+${okc.map((c,i)=>`COMPETITOR ${i+1} (${c.host}), ${c.words} words:\nHeadings: ${c.h1.concat(c.h2,c.h3).slice(0,50).join(' | ')}\nText: """${c.text.slice(0,2800)}"""`).join('\n')}
+Rules: only list a gap if our text does not already cover it. Merge near-duplicates. Rank by how much it helps rank for the keyword. Use plain words. No em dashes. Do not use these words: ${BANNED_FOR_AI}.
+Return JSON only: {"intent":"one line on what the searcher wants","summary":"2 short sentences on why the competitors rank","missing_topics":[{"topic":"","covered_by":[1],"priority":"high|medium|low","suggested_h2":"","what_to_write":"one line"}],"missing_questions":[{"question":"","covered_by":[1]}],"missing_terms":["words and entities competitors use that we do not"],"our_strengths":["what our blog does better"],"recommended_words":1500}`)}catch(e){gap={error:aiErr(e)}}
+   out.innerHTML=bcReport(mine,cs,sc,gap,kw);bcBind(out,mine,cs,sc,gap,kw);
+   p.bcHist.unshift({kw,url:mine.url,score:sc.score,gaps:gap&&gap.missing_topics?gap.missing_topics.length:null,ts:Date.now()});p.bcHist=p.bcHist.slice(0,10);put('proj_'+p.id,p);
+  }catch(e){out.innerHTML='<div class="card" style="border-color:#F3C4C4;background:#FFF6F6"><b>The check did not finish</b><p class="sub" style="margin-top:6px">'+esc(e&&e.message?e.message:'Try again.')+'</p></div>'}
+  b.disabled=false;b.textContent='2. Check my blog against these'}
+}
+function bcReport(me,cs,sc,gap,kw){
+ const okc=cs.filter(c=>c.ok);const yn=v=>v===null||v===undefined?'<span class="sub">n/a</span>':v?'<span class="pill ok">Yes</span>':'<span class="pill bad">No</span>';
+ const num=(v,a,hi)=>{if(v==null)return '<span class="sub">n/a</span>';if(!a)return v;const good=hi?v>=a*0.8:v<=a*1.2;return `<span class="${good?'':'sk-low'}" style="${good?'':'color:var(--bad);font-weight:700'}">${v}</span>`};
+ const avg=f=>{const v=okc.map(f).filter(x=>typeof x==='number');return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
+ const rows=[['Words',c=>c.words,true],['H2 sections',c=>c.h2.length,true],['H3 sections',c=>c.h3.length,true],['Question headings',c=>c.qHeads,true],['Images',c=>c.images,true],['Internal links',c=>c.intLinks,true],['External links',c=>c.extLinks,true],['Avg sentence length',c=>c.avgSent,false],['Keyword uses',c=>c.kwCount,true]];
+ const flags=[['Keyword in title',c=>c.kwTitle],['Keyword in H1',c=>c.kwH1],['Keyword in first 100 words',c=>c.kwFirst],['Keyword in URL',c=>c.kwUrl],['FAQ section',c=>c.faq],['Table',c=>c.tables>0],['Video',c=>c.video],['Author shown',c=>c.author],['Date shown',c=>c.kind==='md'||c.kind==='doc'?null:!!c.updated],['Schema',c=>c.schema?(c.schema.filter(t=>!/WebSite|Organization|BreadcrumbList|WebPage|ImageObject|SiteNavigationElement|Person|ListItem|SearchAction|EntryPoint/.test(t)).join(', ')||'Basic only'):null]];
+ const head=`<tr><th></th><th>Your blog</th>${cs.map((c,i)=>`<th title="${esc(c.url)}">#${i+1} ${esc(c.host)}</th>`).join('')}<th>Top results average</th></tr>`;
+ const body=rows.map(([l,f,hi])=>{const a=avg(f);return `<tr><td><b>${l}</b></td><td>${num(f(me),a,hi)}</td>${cs.map(c=>`<td>${c.ok?f(c):'<span class="sub">Could not read</span>'}</td>`).join('')}<td>${a}</td></tr>`}).join('')+
+  flags.map(([l,f])=>`<tr><td><b>${l}</b></td>${[me].concat(cs).map(c=>{if(!c.ok)return '<td></td>';const v=f(c);return `<td>${typeof v==='string'?esc(v):yn(v)}</td>`}).join('')}<td></td></tr>`).join('');
+ const s=sc.score;const fails=sc.checks.filter(c=>c.ok===false).sort((a,b)=>b.w-a.w);
+ let g='';
+ if(!gap)g='<div class="card"><span class="spin"></span> AI is comparing the content...</div>';
+ else if(gap.error)g=`<div class="card" style="border-color:#F3C4C4;background:#FFF6F6"><b>The content gap step did not finish</b><p class="sub">${esc(gap.error)} The numbers above are still correct.</p></div>`;
+ else{const t=gap.missing_topics||[],q=gap.missing_questions||[],pr={high:0,medium:1,low:2};t.sort((a,b)=>(pr[a.priority]??3)-(pr[b.priority]??3));
+  const by=a=>(a||[]).map(n=>{const c=okc[n-1];return c?`<span class="chip c-a">${esc(c.host)}</span>`:''}).join('');
+  g=`<div class="card"><div class="row"><h3>Content gap</h3><span class="sp"></span><button class="btn o sm" id="bc_cp">Copy update plan</button></div>
+  ${gap.intent?`<p><span class="pill blue">Search intent</span> ${esc(gap.intent)}</p>`:''}${gap.summary?`<p class="sub">${esc(gap.summary)}</p>`:''}
+  ${gap.recommended_words?`<p class="sub">Suggested length: about <b>${esc(gap.recommended_words)}</b> words (you have ${me.words}).</p>`:''}
+  <h4 style="margin:14px 0 6px">Topics to add (${t.length})</h4>${t.length?`<div class="tw"><table class="t"><thead><tr><th>Priority</th><th>Topic</th><th>Suggested H2</th><th>What to write</th><th>Covered by</th></tr></thead><tbody>${t.map(x=>`<tr><td><span class="pill ${x.priority==='high'?'bad':x.priority==='medium'?'warn':'grey'}">${esc(x.priority||'')}</span></td><td><b>${esc(x.topic)}</b></td><td>${esc(x.suggested_h2||'')}</td><td>${esc(x.what_to_write||'')}</td><td>${by(x.covered_by)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sub">No missing topics found. Your post covers what the top results cover.</p>'}
+  ${q.length?`<h4 style="margin:14px 0 6px">Questions to answer (good for an FAQ)</h4><ul class="list">${q.map(x=>`<li><span style="flex:1">${esc(x.question)}</span>${by(x.covered_by)}</li>`).join('')}</ul>`:''}
+  ${(gap.missing_terms||[]).length?`<h4 style="margin:14px 0 6px">Words and terms to include</h4><div>${gap.missing_terms.map(x=>`<span class="chip c-a">${esc(x)}</span>`).join('')}</div>`:''}
+  ${(gap.our_strengths||[]).length?`<h4 style="margin:14px 0 6px">What your blog already does better</h4><ul class="sub" style="padding-left:18px">${gap.our_strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`}
+ return `<div class="card"><div class="row"><h3>Blog score</h3><span class="sp"></span><button class="btn o sm" id="bc_csv" ${gap?'':'disabled'}>⬇ Download CSV</button></div>
+ <div class="row" style="gap:18px;align-items:center;margin-top:8px"><div style="font-size:44px;font-weight:800;color:${s>=80?'var(--ok,#1E8E3E)':s>=60?'var(--warn,#B7791F)':'var(--bad,#D93025)'}">${s}<span style="font-size:18px;color:var(--mut)">/100</span></div>
+ <div class="sub" style="flex:1">${me.draft?'<span class="pill blue">Draft</span> ':''}For "<b>${esc(kw)}</b>", checked against ${okc.length} top result${okc.length===1?'':'s'}. ${fails.length?fails.length+' things to fix, biggest first.':'Everything passes.'}</div></div>
+ ${fails.length?`<ul class="list" style="margin-top:10px">${fails.map(c=>`<li><span class="pill bad">Fix</span><span style="flex:1"><b>${esc(c.label)}</b><br><span class="sub">${esc(c.fix)}</span></span></li>`).join('')}</ul>`:''}
+ <details style="margin-top:10px"><summary class="sub" style="cursor:pointer">Passed checks (${sc.checks.filter(c=>c.ok).length})</summary><ul class="list">${sc.checks.filter(c=>c.ok).map(c=>`<li><span class="pill ok">Pass</span>${esc(c.label)}</li>`).join('')}</ul></details></div>
+ <div class="card"><h3>Side by side</h3><p class="sub">Red numbers are well below the top results average.${me.draft?' For a draft, title tag, meta description, schema, author and date show n/a. Check those after you publish.':''}</p><div class="tw"><table class="t"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+ <details style="margin-top:10px"><summary class="sub" style="cursor:pointer">See every heading</summary><div class="grid g2" style="margin-top:8px">${[me].concat(okc).map((c,i)=>`<div class="crbox" style="margin-top:0"><b>${i?'#'+(cs.indexOf(c)+1)+' '+esc(c.host):'Your blog'}</b><ul class="sub" style="padding-left:16px;margin:6px 0 0">${c.h2.map(h=>`<li>${esc(h)}</li>`).join('')||'<li>No H2 headings</li>'}</ul></div>`).join('')}</div></details></div>${g}`}
+function bcBind(out,me,cs,sc,gap,kw){
+ const cp=$('#bc_cp',out);if(cp)cp.onclick=()=>{const t=(gap.missing_topics||[]).map(x=>`- [${x.priority}] ${x.suggested_h2||x.topic}: ${x.what_to_write||''}`).join('\n');const q=(gap.missing_questions||[]).map(x=>'- '+x.question).join('\n');
+  const f=sc.checks.filter(c=>c.ok===false).map(c=>'- '+c.fix).join('\n');copy(`Blog update plan for "${kw}"\n${me.url}\nScore: ${sc.score}/100\n\nFixes\n${f}\n\nSections to add\n${t}\n\nFAQ questions\n${q}\n\nTerms to include\n${(gap.missing_terms||[]).join(', ')}`)};
+ const cv=$('#bc_csv',out);if(cv)cv.onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const okc=cs.filter(c=>c.ok);const all=[me].concat(okc);
+  const L=[['Metric','Your blog'].concat(okc.map(c=>c.host)).map(q).join(',')];
+  [['URL',c=>c.url],['Title',c=>c.title],['Words',c=>c.words],['H2',c=>c.h2.length],['H3',c=>c.h3.length],['Images',c=>c.images],['Internal links',c=>c.intLinks],['External links',c=>c.extLinks],['Keyword uses',c=>c.kwCount],['FAQ',c=>c.faq?'Yes':'No']].forEach(([l,f])=>L.push([l].concat(all.map(f)).map(q).join(',')));
+  L.push('');L.push(['Priority','Topic','Suggested H2','What to write'].map(q).join(','));(gap&&gap.missing_topics||[]).forEach(x=>L.push([x.priority,x.topic,x.suggested_h2,x.what_to_write].map(q).join(',')));
+  save('blog-check-'+kw.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.csv',new Blob([L.join('\n')],{type:'text/csv'}))}}
+
+
+/* ---------------- daily tracking ---------------- */
+function vTracking(m){
+ const p=cur();if(!p){m.innerHTML='<div class="empty">Add a project to start.</div>';return}
+ const t=p.tracking||{enabled:false,prompts:[]},pr=t.prompts||[],meta={};
+ pr.forEach(x=>{meta[x.query]={intent:x.intent,topic:x.topic}});
+ const daily=auditsOf(p.id).filter(a=>a.source==='daily').slice().reverse();
+ daily.forEach(a=>enrich(a));
+ const plats=Array.from(new Set(daily.reduce((s,a)=>s.concat(a.platforms||[]),[])));
+ const pts=daily.map(a=>{const M=metrics(a.rows);return{s:M?M.score:0,l:a.date.slice(5)}});
+ const platPct=(a,pl)=>{const M=metrics(a.rows.filter(r=>r.platform===pl));return M?pct(M.presence):'-'};
+ m.innerHTML=`<div class="card"><h2>Daily tracking</h2><p class="sub">The same 5 prompts are asked every day at 7:00 AM IST on ChatGPT, Gemini and Perplexity. Each day is saved as an audit, so the trend builds up on its own.</p>
+ ${S.mode==='db'?'':'<div class="note" style="margin-bottom:10px">Daily tracking needs the team (cloud) version. In this browser-only mode the daily runner cannot see your project.</div>'}
+ <label class="row" style="gap:8px;margin:6px 0 12px"><input type="checkbox" id="tr_on"${t.enabled?' checked':''}> <b>Track ${esc(p.name)} every day</b></label>
+ ${[0,1,2,3,4].map(i=>`<div class="fld"><label>Prompt ${i+1}</label><input type="text" data-tp="${i}" value="${esc((pr[i]&&pr[i].query)||'')}" placeholder="A question a buyer would ask an AI tool"></div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn p" id="tr_save">Save tracking</button><button class="btn o" id="tr_sug">Suggest 5 prompts</button><span class="sp"></span><span class="sub" style="margin:0">${t.enabled?'Tracking is on':'Tracking is off'}</span></div></div>
+ <div id="trrun"></div>
+ <div class="card"><h2>Score over time</h2>${daily.length?`<p class="sub">${daily.length} daily run${daily.length>1?'s':''}</p>${trend(pts)}`:'<p class="sub">No daily runs yet. The first run saves here after tracking is on and the runner has run once.</p>'}</div>
+ ${daily.length?`<div class="card"><h3>Visibility by platform</h3><p class="sub">Share of answers that named or linked ${esc(p.name)}.</p><div class="tw"><table class="t"><thead><tr><th>Date</th><th>Score</th>${plats.map(x=>`<th>${esc(x)}</th>`).join('')}<th></th></tr></thead><tbody>${daily.slice().reverse().map((a,i)=>{const M=metrics(a.rows);return`<tr><td>${esc(a.date)}</td><td><b>${M?M.score:'-'}</b></td>${plats.map(x=>`<td>${platPct(a,x)}</td>`).join('')}<td><button class="btn o sm" data-tro="${esc(a.id)}">Open</button></td></tr>`}).join('')}</tbody></table></div></div><div id="trview"></div>`:''}`;
+ trRunInit(m,p);$$('[data-tro]',m).forEach(b=>b.onclick=()=>{const l=daily.slice().reverse(),i=l.findIndex(a=>a.id===b.dataset.tro);renderAudit($('#trview'),l[i],l[i+1]);$('#trview').scrollIntoView({behavior:'smooth'})});
+ $('#tr_sug').onclick=()=>{const q=templateQueries(p,{brand_nav:1,brand_reputation:1,commercial:2,transactional:1});q.forEach((x,i)=>{meta[x.query]={intent:x.intent,topic:x.topic};const el=m.querySelector('[data-tp="'+i+'"]');if(el)el.value=x.query})};
+ $('#tr_save').onclick=async()=>{
+  const list=[];$$('[data-tp]',m).forEach(el=>{const v=el.value.trim();if(v)list.push({query:v,intent:(meta[v]&&meta[v].intent)||'custom',topic:(meta[v]&&meta[v].topic)||''})});
+  const on=$('#tr_on').checked;
+  if(on&&!list.length){toast('Add at least one prompt first');return}
+  p.tracking={enabled:on,prompts:list.slice(0,5)};
+  if(await put('proj_'+p.id,p)){toast(on?'Daily tracking saved':'Tracking is off');route()}
+ };
+}
+
+
+/* ---------------- browser connector (runs prompts in the user's own signed-in browser) ---------------- */
+const EXT={ready:false,ver:''};
+const TR={running:false,jobId:null,prompts:[],platforms:[],answers:[],log:[],note:''};
+const PLN={chatgpt:'ChatGPT',gemini:'Gemini',perplexity:'Perplexity',google:'Google AI Overview'};
+function extPost(msg){try{window.postMessage({eflotStudio:'to-ext',id:'m'+Math.random().toString(36).slice(2),msg},'*')}catch(e){}}
+if(!window._extBound){window._extBound=1;window.addEventListener('message',e=>{
+ const d=e.data;if(e.source!==window||!d||!d.eflotStudio)return;
+ if(d.eflotStudio==='ready'||(d.eflotStudio==='from-ext'&&d.resp&&d.resp.ok)){EXT.ready=true;EXT.ver=d.version||d.resp&&d.resp.version||EXT.ver;trRunDraw()}
+ if(d.eflotStudio==='event')trRunEvent(d.ev)})}
+function trRunInit(m,p){TR.p=p;extPost({type:'ping'});trRunDraw();setTimeout(trRunDraw,1500)}
+function trRunDraw(){
+ const box=document.getElementById('trrun');if(!box)return;
+ const keep=box.querySelector('#trr_log');const logHtml=TR.log.map(l=>'<div>'+esc(l)+'</div>').join('');
+ if(box.dataset.built&&keep){keep.innerHTML=logHtml;const st=box.querySelector('#trr_state');if(st)st.innerHTML=EXT.ready?'<span class="up">Connector found</span> <span class="flat">v'+esc(EXT.ver)+'</span>':'<span class="down">Connector not found</span>';
+  const go=box.querySelector('#trr_go');if(go){go.disabled=!EXT.ready||TR.running;go.textContent=TR.running?'Running...':'Run now in my browser'}
+  const sp=box.querySelector('#trr_stop');if(sp)sp.style.display=TR.running?'':'none';
+  const help=box.querySelector('#trr_help');if(help)help.style.display=EXT.ready?'none':'';return}
+ box.dataset.built='1';
+ box.innerHTML=`<div class="card"><h2>Run in my browser</h2><p class="sub">Uses your own signed-in ChatGPT, Gemini, Perplexity and Google. The Connector extension opens a minimized window, asks the 5 prompts in new chats, and closes it. Answers show here as they arrive.</p>
+ <div class="row" style="margin:6px 0 10px"><span id="trr_state"></span></div>
+ <div id="trr_help" class="note" style="margin-bottom:10px"><b>Install the Connector once (Chrome):</b> open chrome://extensions, switch on Developer mode, click Load unpacked, choose the folder <b>extension</b> from the SEO Studio files, then reload this page.</div>
+ <div class="row" style="gap:14px;margin-bottom:10px">${Object.keys(PLN).map(k=>`<label class="row" style="gap:5px"><input type="checkbox" data-trp="${k}" checked> ${esc(PLN[k])}</label>`).join('')}</div>
+ <div class="row"><button class="btn p" id="trr_go">Run now in my browser</button><button class="btn o" id="trr_stop" style="display:none">Stop</button></div>
+ <p class="sub" style="margin:10px 0 0">If a platform shows a sign-in page, sign in to it in Chrome once and run again. You can keep working while it runs.</p>
+ <div class="log" id="trr_log">${logHtml}</div></div>`;
+ box.querySelector('#trr_go').onclick=trRunStart;
+ box.querySelector('#trr_stop').onclick=()=>{extPost({type:'cancel',jobId:TR.jobId});TR.log.unshift('Stopping...');trRunDraw()};
+ trRunDraw();
+}
+function trRunStart(){
+ const p=TR.p||cur();if(!p||TR.running)return;
+ const m=document.getElementById('main')||document;
+ const list=[];m.querySelectorAll('[data-tp]').forEach(el=>{const v=el.value.trim();if(v)list.push({query:v,intent:'custom',topic:''})});
+ const saved=(p.tracking&&p.tracking.prompts)||[];
+ list.forEach(x=>{const f=saved.find(y=>y.query===x.query);if(f){x.intent=f.intent||'custom';x.topic=f.topic||''}});
+ if(!list.length){toast('Add at least one prompt first');return}
+ const plats=Array.from(document.querySelectorAll('[data-trp]')).filter(c=>c.checked).map(c=>c.dataset.trp);
+ if(!plats.length){toast('Pick at least one platform');return}
+ TR.prompts=list.slice(0,5);TR.platforms=plats;TR.answers=[];TR.log=['Started '+new Date().toLocaleTimeString()+': '+TR.prompts.length+' prompts on '+plats.map(x=>PLN[x]).join(', ')];
+ TR.running=true;TR.jobId='j'+Date.now();trRunDraw();
+ extPost({type:'run',jobId:TR.jobId,platforms:plats,prompts:TR.prompts.map(x=>x.query)});
+}
+function trRunEvent(ev){
+ if(!ev||ev.jobId!==TR.jobId)return;
+ if(ev.event==='status'){TR.log.unshift('Asking '+PLN[ev.platform]+': prompt '+(ev.i+1)+' of '+TR.prompts.length)}
+ else if(ev.event==='answer'){TR.answers.push(ev);
+  const t=ev.status==='ok'?('Answer received ('+(ev.citations||[]).length+' sources)'):ev.status==='login'?'Sign in to '+PLN[ev.platform]+' in Chrome, then run again':ev.status==='blocked'?'Blocked by a check page':'No answer';
+  TR.log.unshift(PLN[ev.platform]+' prompt '+(ev.i+1)+': '+t)}
+ else if(ev.event==='error'){TR.log.unshift('Error: '+ev.message)}
+ else if(ev.event==='done'){TR.running=false;trRunFinish()}
+ trRunDraw();
+}
+async function trRunFinish(){
+ const p=TR.p||cur();if(!p)return;
+ const got=TR.answers.filter(a=>a.status==='ok');
+ if(!got.length){TR.log.unshift('No answers came back, so nothing was saved');trRunDraw();return}
+ TR.log.unshift('Reading the answers for brand names...');trRunDraw();
+ const rows=[];
+ for(const a of TR.answers){
+  const q=TR.prompts[a.i];
+  const row={query:q.query,intent:q.intent||'custom',topic:q.topic||'',platform:PLN[a.platform],status:a.status==='ok'?'ok':(a.status==='blocked'?'blocked':'no_answer'),mentions:[],citations:[],sentiment:null,excerpt:''};
+  if(a.status==='ok'){
+   row.excerpt=String(a.text||'').slice(0,150);
+   row.citations=(a.citations||[]).slice(0,10).map(c=>({url:c.url}));
+   let brands=null;
+   try{if(aiOk()){const r=await ask('Read this AI answer. Return JSON only: {"brands":[{"name":"each business or brand named, in the order first named. Leave out directories, review sites, marketplaces and publications","tone":"positive, neutral or negative: how the answer describes it"}]}\n\nANSWER:\n'+String(a.text||'').slice(0,6000));brands=(r&&Array.isArray(r.brands))?r.brands:null}}catch(e){brands=null}
+   if(brands){row.mentions=brands.map(b=>typeof b==='string'?b:(b&&b.name)).filter(Boolean).map(String).slice(0,20);row._tones=brands.map(b=>b&&b.tone)}
+   else{const own=[p.name,p.domain].filter(Boolean).map(x=>String(x).toLowerCase());if(own.some(x=>String(a.text||'').toLowerCase().indexOf(x)>-1))row.mentions=[p.name]}
+  }
+  rows.push(row);
+ }
+ const ctx={company:p.name,domain:p.domain,website:p.website,industry:p.industry,location:p.city,date:today(),aliases:p.aliases||[]};
+ const tmp=enrich({ctx,rows:rows.map(r=>Object.assign({},r))});
+ tmp.rows.forEach((r,i)=>{if(r._named){const idx=r._names.findIndex(n=>n.own);const t=rows[i]._tones&&rows[i]._tones[idx];rows[i].sentiment=['positive','neutral','negative'].indexOf(t)>-1?t:'neutral'}delete rows[i]._tones});
+ const plats=Array.from(new Set(rows.filter(r=>r.status==='ok').map(r=>r.platform)));
+ const a={id:'a'+uid(),projectId:p.id,ts:Date.now(),date:today(),source:'browser',ctx,platforms:plats,queries:TR.prompts.map(x=>({query:x.query,intent:x.intent||'custom',topic:x.topic||''})),rows};
+ if(await put('audit_'+a.id,a)){S.audits.push(a);toast('Browser audit saved');TR.log.unshift('Saved as an audit. See Audit history, or the table below after a refresh.');track('audit',p.domain+' (browser)');route()}
+ else TR.log.unshift('Could not save the audit');
+ trRunDraw();
+}
+
+const VIEWS={tracking:vTracking,blogcheck:vBlogCheck,repurpose:vRepurpose,captions:vCaptions,reels:vReels,home:vHome,checker:vChecker,history:vHistory,competitors:vCompetitors,prompts:vPrompts,fanout:vFanout,llms:vLlms,robots:vRobots,schema:vSchema,hreflang:vHreflang,redirects:vRedirects,titles:vTitles,meta:vMeta,content:vContent,brief:vBrief,contentgap:vContentGap,cluster:vCluster,review:vReview,cwv:vCwv,siteaudit:vSiteAudit,geotag:vGeotag,nap:vNap,outreach:vOutreach,utm:vUtm,reports:vReports,blog:vBlog,glossary:vGlossary,profile:vProfile,admin:vAdmin,
  newproject:()=>{if(!S.editProj&&S.projects.length>=MAXP){toast('You can keep up to 3 projects');location.hash='profile';return}OB.pr=S.editProj?Object.assign({},S.editProj):{};OB.step=2;$('#app').classList.add('hidden');$('#onboard').classList.remove('hidden');drawOb()}};
 async function init(){
  $('#menubtn').onclick=()=>{if(window.innerWidth>820){const c=$('#app').classList.toggle('collapsed');try{localStorage.setItem('seobysaran_side',c?'0':'1')}catch(e){}}else $('#side').classList.toggle('open')};try{if(localStorage.getItem('seobysaran_side')==='0'&&window.innerWidth>820)$('#app').classList.add('collapsed')}catch(e){}
@@ -2199,7 +2778,7 @@ function fbDb(fs){
  const clean=d=>JSON.parse(JSON.stringify(d));
  const doc=p=>{const r=fs.doc(p);return{id:r.id,
   get:async()=>{const s=await r.get();return{exists:s.exists,data:()=>s.data()}},
-  set:async d=>{await r.set(clean(d))},
+  set:async(d,o)=>{if(o&&o.merge)await r.set(clean(d),{merge:true});else await r.set(clean(d))},
   delete:async()=>{await r.delete()}}};
  const collection=p=>{const c=fs.collection(p);return{doc:id=>doc(p+'/'+id),
   get:async()=>{const q=await c.get();return{docs:q.docs.map(s=>({id:s.id,exists:s.exists,data:()=>s.data()}))}}}};
@@ -2346,7 +2925,17 @@ function fbPending(me,db,req){
  });
 }
 /* Team AI key lives in the database: admins set it once, approved people use it. */
-async function fbLoadKey(){try{const d=await readDoc(S.db?S.db.doc('config/ai'):null);if(d&&d.key)window.EFL_TEAMKEY=d.key}catch(e){}}
+async function fbLoadKey(){
+ let d,tries=0;
+ while(tries<4){d=await readDoc(S.db?S.db.doc('config/ai'):null);if(d!==undefined)break;tries++;await new Promise(r=>setTimeout(r,1500*tries))}
+ if(d===undefined){try{toast('Could not load the saved keys. '+fbWhy())}catch(e){}return}
+ if(!d)return;
+ if(d.key)window.EFL_TEAMKEY=d.key;if(d.key2)window.EFL_TEAMKEY2=d.key2;if(d.openai)window.EFL_OPENAIKEY=d.openai;
+ if(d.fetchUrl&&d.fetchTok){window.EFL_FETCH_URL=d.fetchUrl;window.EFL_FETCH_TOK=d.fetchTok}
+ if(d.psi)window.EFL_PSIKEY=d.psi;
+ const h=location.hash.replace('#','');
+ if(/^(siteaudit|pageaudit|cwv|admin|checker|tracking)/.test(h)||!h){try{VIEW_CACHE.clear()}catch(e){}try{route()}catch(e){}}
+}
 const __taDraw=taDraw;
 taDraw=async function(){await __taDraw();const c=$('#ta_card');if(!c||$('#ak_card'))return;
  c.insertAdjacentHTML('afterend',`<div class="card" id="ak_card"><h2>Team AI key</h2><p class="sub">The Gemini key every approved person uses for AI tools. Only approved, signed-in people can read it. Paste a new key here to replace it.</p>
@@ -2355,8 +2944,20 @@ taDraw=async function(){await __taDraw();const c=$('#ta_card');if(!c||$('#ak_car
   const b=$('#ak_go');b.disabled=true;b.innerHTML='<span class="spin"></span> Testing';const old=window.EFL_TEAMKEY;window.EFL_TEAMKEY=k;
   let ok=true,msg='';try{await EFL_WEB.test()}catch(e){if(!(e&&(e.code==='busy'||e.code==='rate_limited'))){ok=false;msg=(e&&e.message)||'The key did not work'}}
   if(!ok){window.EFL_TEAMKEY=old;b.disabled=false;b.textContent='Save and test';$('#ak_st').textContent='✕ '+msg;return}
-  try{await S.db.doc('config/ai').set({key:k,ts:Date.now(),by:S.email})}catch(e){window.EFL_TEAMKEY=old;b.disabled=false;b.textContent='Save and test';$('#ak_st').textContent='✕ Could not save. Check the database rules.';return}
+  try{await S.db.doc('config/ai').set({key:k,ts:Date.now(),by:S.email},{merge:true})}catch(e){window.EFL_TEAMKEY=old;b.disabled=false;b.textContent='Save and test';$('#ak_st').textContent='✕ Could not save. Check the database rules.';return}
   b.disabled=false;b.textContent='Save and test';$('#ak_in').value='';$('#ak_st').textContent='✓ Team key saved and working.';toast('Team AI key saved')};
+};
+/* PageSpeed key: admins save it in the same database record as the Gemini key. */
+const __taDraw2=taDraw;
+taDraw=async function(){await __taDraw2();const a=$('#ak_card');if(!a||$('#ps_card'))return;
+ a.insertAdjacentHTML('afterend',`<div class="card" id="ps_card"><h2>PageSpeed API key</h2><p class="sub">Lets everyone run PageSpeed and Core Web Vitals tests in one click. Only approved, signed-in people can read it. Paste a new key here to replace it.</p>
+ <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><input type="password" id="ps_in" placeholder="AIza..." style="max-width:380px" autocomplete="off"><button class="btn p" id="ps_go">Save and test</button></div><p class="sub" id="ps_st" style="margin-top:6px">${window.EFL_PSIKEY?'✓ A PageSpeed key is saved.':'No PageSpeed key saved yet. People can still test pages by hand.'}</p></div>`);
+ $('#ps_go').onclick=async()=>{const k=$('#ps_in').value.trim();if(!/^AIza[\w-]{30,}$/.test(k)){toast('That does not look like a Google API key');return}
+  const b=$('#ps_go');b.disabled=true;b.innerHTML='<span class="spin"></span> Testing';
+  let ok=true,msg='';try{await psiRun('https://example.com/','desktop',k,['performance'])}catch(e){if(!(e&&e.code==='rate_limited')){ok=false;msg=(e&&e.message)||'The key did not work'}}
+  if(!ok){b.disabled=false;b.textContent='Save and test';$('#ps_st').textContent='✕ '+msg;return}
+  try{await S.db.doc('config/ai').set({psi:k,psiTs:Date.now(),psiBy:S.email},{merge:true})}catch(e){b.disabled=false;b.textContent='Save and test';$('#ps_st').textContent='✕ Could not save. Check the database rules.';return}
+  window.EFL_PSIKEY=k;b.disabled=false;b.textContent='Save and test';$('#ps_in').value='';$('#ps_st').textContent='✓ PageSpeed key saved and working.';toast('PageSpeed key saved')};
 };
 function aiErr(e){
  if(e&&e.code==='no_key')return S.isAdmin?'Add the team AI key in Admin dashboard → Team AI key.':'AI is not set up yet. Ask the admin to add the team AI key.';
@@ -2635,10 +3236,10 @@ function crAnalyse(){
  groupDup(H.filter(p=>!p.canonicalised),p=>p.hash).forEach(g=>g.forEach(p=>add('dupc',p.url,'same text as '+(g.length-1)+' other page'+(g.length>2?'s':''))));
  [...st.imgs.values()].forEach(im=>{if(!im.alts.length)return;const miss=im.alts.filter(a=>a.alt===null||a.alt==='');if(miss.length)add('alt0',im.url,'on '+miss.length+' page'+(miss.length>1?'s':''));
   if(im.alts.some(a=>a.alt&&a.alt.length>100))add('altlong',im.url);if(im.size>102400)add('imgbig',im.url,Math.round(im.size/1024)+' KB');
-  if(im.code&&im.code>=400||im.code===0&&im.error)add('imgbad',im.url,String(im.code||im.error))});
- [...st.ext.values()].forEach(e=>{if(e.code>=400||(e.code===0&&e.error)){const n=(st.inlinks.get(e.url)||[]).length;add('ext4xx',e.url,(e.code||'no response')+' · linked from '+n+' page'+(n===1?'':'s'))}});
+  if((im.code&&im.code>=400||im.code===0&&im.error)&&!paBlocked(im))add('imgbad',im.url,String(im.code||im.error))});
+ [...st.ext.values()].forEach(e=>{if((e.code>=400||(e.code===0&&e.error))&&!(typeof paBlocked==='function'&&paBlocked(e))){const n=(st.inlinks.get(e.url)||[]).length;add('ext4xx',e.url,(e.code||'no response')+' · linked from '+n+' page'+(n===1?'':'s'))}});
  if(st.cfg.mode==='spider'){
-  if(st.httpHome&&!(st.httpHome.code>=300&&st.httpHome.code<400&&/^https:/i.test(st.httpHome.location||'')))add('nohttps',st.origin.replace(/^https:/,'http:')+'/',st.httpHome.code?'returns '+st.httpHome.code:'no response');
+  if(st.httpHome&&!paBlocked(st.httpHome)&&!(st.httpHome.code>=300&&st.httpHome.code<400&&/^https:/i.test(st.httpHome.location||'')))add('nohttps',st.origin.replace(/^https:/,'http:')+'/',st.httpHome.code?'returns '+st.httpHome.code:'no response');
   if(!st.sitemap.size)add('sm0',st.origin+'/sitemap.xml',st.sitemapFiles.map(f=>f.url.replace(st.origin,'')+' → '+(f.code||'error')).join(', '));
   st.sitemap.forEach(u=>{const p=st.pages.get(u);if(p&&(!p.indexable||p.code!==200))add('smbad',u,p.code!==200?String(p.code||p.status):p.reason);if(p&&p.code===200&&!(st.inlinks.get(u)||[]).some(x=>x.from!==u))add('orphan',u)});
   if(st.sitemap.size)I.forEach(p=>{if(!st.sitemap.has(p.url)&&p.code===200)add('smmiss',p.url)});
@@ -2661,17 +3262,17 @@ async function crPack(txt){
  return 'SBSGZ1:'+btoa(b)}
 async function crUnpack(file){
  const head=await file.slice(0,7).text();
- if(head!=='SBSGZ1:')return file.text();
+ if(head!=='SBSGZ1:'&&head!=='EFLGZ1:')return file.text();
  const bin=atob((await file.text()).slice(7));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
 function crImport(txt){
  let o;try{o=JSON.parse(txt)}catch(e){toast('That file is not a crawl file');return false}
- if(!o||o.kind!=='seobysaran-crawl'){toast('That file is not a SEO by Saran crawl file');return false}
+ if(!o||(o.kind!=='seobysaran-crawl'&&o.kind!=='eflot-crawl')){toast('That file is not a crawl file from SEO Studio or the Windows crawler');return false}
  CR.st={cfg:o.cfg,host:o.host,origin:o.origin,t0:o.t0,t1:o.t1,httpHome:o.httpHome,sitemap:new Set(o.sitemap||[]),sitemapFiles:o.sitemapFiles||[],
   pages:new Map((o.pages||[]).map(p=>[p.url,p])),ext:new Map((o.ext||[]).map(e=>[e.url,e])),imgs:new Map((o.imgs||[]).map(i=>[i.url,i])),inlinks:new Map(o.inlinks||[]),
   queue:[],seen:new Set(),procs:new Set(),run:false,done:true,imported:true,log:'Imported crawl from '+new Date(o.t1||o.t0).toLocaleString()};
  CR.tab='issues';CR.filter='';CR.q='';CR.sel=null;CR.selUrl=null;crAnalyse();return true}
-function crImportBox(){return `<div class="crbox"><b>Open a saved crawl</b><p class="sub" style="margin:4px 0 8px">Pick a crawl file you saved earlier.</p><input type="file" id="sa_imp" accept=".json,.seobysaran,application/json"><div id="sa_impst" class="sub" style="margin-top:6px"></div></div>`}
+function crImportBox(){return `<div class="crbox"><b>Open a saved crawl</b><p class="sub" style="margin:4px 0 8px">Pick a crawl file you saved earlier, or the file the Windows crawler saves when you click <b>Send to SEO Studio</b>.</p><input type="file" id="sa_imp" accept=".json,.seobysaran,.eflot,application/json"><div id="sa_impst" class="sub" style="margin-top:6px"></div></div>`}
 function crBindImport(){const f=$('#sa_imp');if(!f)return;f.onchange=async()=>{const file=f.files[0];if(!file)return;
  if(file.size>600e6){toast('File is too large. Crawl fewer pages and send again.');return}
  const stl=$('#sa_impst');if(stl)stl.textContent='Opening '+Math.round(file.size/1048576)+' MB file. Large crawls take a few seconds…';
@@ -2743,11 +3344,11 @@ function crRows(tab){
 }
 function crCSV(cols,rows,name){const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';save(name,new Blob(['﻿'+[cols.map(q).join(',')].concat(rows.map(r=>r.map(q).join(','))).join('\n')],{type:'text/csv'}))}
 function crDraw(){
- const st=CR.st;const m=$('#main');if(!st||(!window.CR_STANDALONE&&location.hash!=='#siteaudit')||!m)return;
+ const st=CR.st;const m=crBox();if(!st||(!window.CR_STANDALONE&&location.hash!=='#siteaudit'&&!(CR.box&&CR.box.isConnected))||!m)return;
  const P=[...st.pages.values()];const sc=(re)=>P.filter(p=>re.test(String(p.code))).length;
  const el=Math.round(((st.t1||Date.now())-st.t0)/1000);
  const pct=st.done?100:Math.min(99,Math.round(100*st.pages.size/Math.max(1,Math.min(st.cfg.max,st.pages.size+st.queue.length))));
- let html=`<div class="card"><div class="row"><h2 style="margin:0">${st.done?'Crawl finished':'Crawling…'}</h2><span class="sp"></span>
+ let html=`<div class="card"><div class="row"><h2 style="margin:0">${st.done?'Crawl finished':'Crawling… <span class="spin"></span>'}</h2><span class="sp"></span>
  ${st.done?'<button class="btn o" id="sa_new">'+(st.imported?'Close report':'New crawl')+'</button>':`<button class="btn o" id="sa_pause">${st.paused?'▶ Resume':'⏸ Pause'}</button><button class="btn o" id="sa_stop">■ Stop</button>`}</div>
  ${st.fatal?`<div class="ad-req" style="margin-top:12px">${esc(st.fatal)}</div>`:''}
  <div style="height:8px;background:#EEE;border-radius:6px;margin:14px 0 8px;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--p,#5B3FD0)"></div></div>
@@ -2782,8 +3383,9 @@ function crDraw(){
  html+='</div>';
  const sy=window.scrollY;m.innerHTML=html;window.scrollTo(0,sy);crBind();
 }
+function crBox(){return (CR.box&&CR.box.isConnected)?CR.box:$('#main')}
 function crBind(){
- const st=CR.st;const m=$('#main');
+ const st=CR.st;const m=crBox();
  const b=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
  b('sa_pause',()=>{st.paused=!st.paused;crDraw()});
  b('sa_stop',()=>{st.run=false;st.procs.forEach(p=>p.kill().catch(()=>{}));st.log='Stopped';});
@@ -3034,7 +3636,7 @@ function vHome(m){
  m.innerHTML=`<section class="studio-intro"><div class="studio-kicker">SEO BY SARAN / WORKSPACE</div><h2>${first?`Welcome back, ${esc(first)}.`:'Your search workspace.'}</h2><p>Explore AI visibility, technical SEO and content tools in one workspace.</p><div class="row"><a class="btn p" href="#checker">Run AI visibility check →</a><a class="btn o" href="#siteaudit">Site audit crawler</a></div></section>
  <div class="studio-stats"><div><small>Active project</small><strong>${esc(p.name||'No project')}</strong></div><div><small>Website</small><strong>${esc((p.website||'').replace(/^https?:\/\//,'')||'Not set')}</strong></div><div><small>AI audits saved</small><strong>${audits}</strong></div></div>
  <section class="studio-section"><div class="studio-kicker">QUICK ACCESS</div><h2>Start with a tool.</h2><div class="studio-grid">${HM_NODES.map(([v,l,ic])=>`<a class="studio-tool" href="#${v}"><span class="studio-icon">${hmIco(ic,24)}</span><h3>${esc(l)}</h3><p>${esc(descriptions[v])}</p><span class="studio-link">Open tool <span aria-hidden="true">↗</span></span></a>`).join('')}</div></section>
- <section class="studio-section"><div class="studio-kicker">TOOL DIRECTORY</div><h2>Explore all tools.</h2><div class="studio-directory">${NAV.map(g=>`<div class="card"><h3>${esc(g.g)}</h3>${g.items.map(([v,l,t])=>`<a href="#${v}">${esc(l)}${t==='soon'?'<small>Coming soon</small>':'<span aria-hidden="true">↗</span>'}</a>`).join('')}</div>`).join('')}</div></section>`;
+ <section class="studio-section"><div class="studio-kicker">TOOL DIRECTORY</div><h2>Explore all tools.</h2><div class="studio-directory">${NAV.map(g=>`<div class="card"><h3>${esc(g.g)}</h3>${g.items.map(([v,l,t])=>`<a href="#${v}">${esc(l)}${t==='soon'?'<small>Coming soon</small>':(t==='ai'?'<span class="tg ai" title="Uses AI. Needs the team AI key.">AI</span>':'')+'<span aria-hidden="true">↗</span>'}</a>`).join('')}</div>`).join('')}</div><p class="sub" style="margin-top:12px">Tools marked <span class="tg ai" style="margin:0 2px">AI</span> use the team AI key.</p></section>`;
 }
 
 
@@ -3046,6 +3648,519 @@ function vHome(m){
  window.scrollTo(0,0);
  window.__startTool();
 })();
+
+/* ===== Tools added from SEO Studio (Dec 2026): Page audit, browser site crawler, fetch helper ===== */
+const CRAWLER_DL='https://github.com/saransenthilkumar2003-ui/SEO-Tools/releases/latest/download/Eflot-Site-Crawler-win.zip';
+function logErr(kind,e,extra){try{console.warn('['+kind+']',(e&&(e.message||e.code))||e,extra||'')}catch(x){}}
+/* ===== Fetch helper: a free Google Apps Script web app that fetches pages for SEO Studio, because a web page cannot read other websites by itself. ===== */
+const FH_CODE=`/* SEO by Saran Studio fetch helper. Paste into script.google.com, then Deploy > New deployment > Web app. */
+const TOKEN = '__TOKEN__';
+const MAX_BODY = 1500000;
+const UA = 'Mozilla/5.0 (compatible; SEObySaranStudio/1.0; +https://seobysaran.in)';
+
+function doGet() { return out({ ok: true, app: 'SEO by Saran Studio fetch helper', v: 1 }); }
+
+function doPost(e) {
+  var req;
+  try { req = JSON.parse(e.postData.contents); } catch (x) { return out({ error: 'bad request' }); }
+  if (!req || req.tok !== TOKEN) return out({ error: 'bad token' });
+  if (req.op === 'ping') return out({ ok: true, v: 1, used: used(0) });
+  var items = (req.items || []).slice(0, 25);
+  if (!items.length) return out({ results: [] });
+  var t0 = Date.now(), results;
+  try {
+    var resps;
+    try { resps = UrlFetchApp.fetchAll(items.map(opt)); }
+    catch (x) {
+      if (quotaErr(x)) return out({ error: 'quota' });
+      resps = items.map(function (it) { try { return UrlFetchApp.fetch(it.u, opt(it)); } catch (y) { if (quotaErr(y)) throw y; return { err: String(y && y.message || y) }; } });
+    }
+    var ms = Date.now() - t0;
+    results = items.map(function (it, i) {
+      var r = resps[i];
+      if (!r || r.err) return { code: 0, error: shortErr(r ? r.err : 'No response') };
+      var p = pack(it, r);
+      if (it.head && (p.code === 405 || p.code === 501 || p.code === 403)) {
+        try { p = pack({ u: it.u, body: false }, UrlFetchApp.fetch(it.u, opt({ u: it.u, body: false }))); } catch (z) {}
+      }
+      p.ms = ms;
+      return p;
+    });
+    used(items.length);
+  } catch (x) {
+    if (quotaErr(x)) return out({ error: 'quota' });
+    return out({ error: String(x && x.message || x).slice(0, 200) });
+  }
+  return out({ results: results, used: used(0) });
+}
+
+function opt(it) {
+  return { url: it.u, method: it.head ? 'head' : 'get', followRedirects: false, muteHttpExceptions: true,
+    headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8' } };
+}
+
+function pack(it, r) {
+  var h = r.getAllHeaders(), H = {};
+  Object.keys(h).forEach(function (k) { var v = h[k]; H[k.toLowerCase()] = Array.isArray(v) ? v.join(', ') : String(v); });
+  var code = r.getResponseCode(), ct = (H['content-type'] || '').toLowerCase();
+  var size = Number(H['content-length'] || 0), body = '';
+  if (!it.head) {
+    var bytes = r.getContent(); size = bytes.length;
+    if (it.body && (!ct || /html|xml|text/.test(ct))) {
+      try { body = r.getContentText(); } catch (x) { body = r.getContentText('UTF-8'); }
+      if (body.length > MAX_BODY) body = body.slice(0, MAX_BODY);
+    }
+  }
+  var keep = {};
+  ['location', 'x-robots-tag', 'strict-transport-security', 'content-type', 'content-length', 'server', 'cache-control', 'link'].forEach(function (k) { if (H[k]) keep[k] = H[k].slice(0, 500); });
+  return { code: code, location: H['location'] || '', ctype: ct, size: size, headers: keep, body: body };
+}
+
+function used(n) {
+  var p = PropertiesService.getScriptProperties();
+  var k = 'n' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
+  var v = Number(p.getProperty(k) || 0) + n;
+  if (n) {
+    p.setProperty(k, String(v));
+    p.getKeys().forEach(function (x) { if (x !== k && /^n\\d{8}$/.test(x)) p.deleteProperty(x); });
+  }
+  return v;
+}
+function quotaErr(x) { return /too many times|quota|Bandwidth/i.test(String(x && x.message || x)); }
+function shortErr(m) {
+  m = String(m || '');
+  if (/DNS|Address unavailable|unknown host/i.test(m)) return 'DNS error: site not found';
+  if (/timeout|timed out/i.test(m)) return 'Timed out';
+  if (/SSL|certificate/i.test(m)) return 'SSL certificate error';
+  return m.slice(0, 160);
+}
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+`;
+/* Built-in fetch helper link. Admins can change the link and the secret code in Admin dashboard → Fetch helper; what they save there is used instead. */
+const FH_DEFAULT_URL='https://script.google.com/macros/s/AKfycby3BP64_vydFDTcfPURn9-Aq8zPHaWGcESx5BnGvV_BiypwSotlrrjD-uMsLhDzX92Q/exec';
+const FH_DEFAULT_TOK='';
+if(!window.EFL_FETCH_URL)window.EFL_FETCH_URL=FH_DEFAULT_URL;
+if(!window.EFL_FETCH_TOK&&FH_DEFAULT_TOK)window.EFL_FETCH_TOK=FH_DEFAULT_TOK;
+function fhReady(){return !!(window.EFL_FETCH_URL&&window.EFL_FETCH_TOK)}
+const FH={q:[],inflight:0,t:null,max:3,used:null};
+async function fhPost(payload,url,tok,ms){
+ const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),ms||200000);
+ try{
+  const r=await fetch(url||window.EFL_FETCH_URL,{method:'POST',body:JSON.stringify(Object.assign({tok:tok||window.EFL_FETCH_TOK},payload)),signal:ctl.signal});
+  const txt=await r.text();let j;
+  try{j=JSON.parse(txt)}catch(e){throw Object.assign(new Error(r.ok?'The fetch helper sent back a web page instead of data. In Apps Script, check "Who has access" is set to Anyone, then deploy again.':'The fetch helper answered with error '+r.status+'.'),{code:'fh_setup'})}
+  if(j.error==='bad token')throw Object.assign(new Error('The fetch helper did not accept the secret code. In Admin dashboard → Fetch helper, copy the helper code again and paste it into Apps Script.'),{code:'fh_setup'});
+  if(j.error==='quota')throw Object.assign(new Error("The fetch helper has reached Google's daily fetch limit. It resets within 24 hours."),{code:'fh_quota'});
+  if(j.error)throw new Error('Fetch helper: '+j.error);
+  if(j.used!=null)FH.used=j.used;
+  return j;
+ }catch(e){
+  if(e&&e.name==='AbortError')throw new Error('The fetch helper took too long to answer. Try again.');
+  if(e instanceof TypeError)throw Object.assign(new Error('Could not reach the fetch helper. Check its link in Admin dashboard, and that access is set to Anyone.'),{code:'fh_setup'});
+  throw e;
+ }finally{clearTimeout(tm)}
+}
+/* Queue single requests and send them to the helper in batches of 10, up to 3 batches at a time. */
+function fhFetch(u,body){return new Promise(res=>{FH.q.push({u,body:!!body,res});if(FH.q.length>=10)fhFlush();else if(!FH.t)FH.t=setTimeout(()=>{FH.t=null;fhFlush()},120)})}
+function fhFlush(){
+ while(FH.q.length&&FH.inflight<FH.max){
+  const batch=FH.q.splice(0,10);FH.inflight++;
+  (async()=>{try{const j=await fhPost({op:'fetch',items:batch.map(b=>({u:b.u,body:b.body,head:!b.body}))});
+    batch.forEach((b,i)=>{const r=(j.results||[])[i]||{error:'No answer'};b.res(Object.assign({url:b.u,code:0,location:'',ttfb:0,ms:0,size:0,ctype:'',headers:{},body:'',error:''},r,{ms:0,ttfb:0}))})}
+   catch(e){batch.forEach(b=>b.res({url:b.u,code:0,location:'',headers:{},body:'',error:e.message,fatal:e.code||'fh'}))}
+   finally{FH.inflight--;if(FH.q.length)fhFlush()}})();
+ }
+}
+
+/* The crawl engine calls crCurl for every request. In the browser it goes through the fetch helper instead of curl. */
+const __crCurlDesk=crCurl;
+crCurl=function(url,body){
+ if(S.desktop&&S.desktop.childProcess)return __crCurlDesk(url,body);
+ if(/example\.invalid/.test(url))return Promise.resolve({url,code:0,error:'skip'});
+ return fhFetch(url,body).then(r=>(!body&&!r.fatal&&(r.code>=400||!r.code))?fhFetch(url,true).then(g=>Object.assign(g,{body:''})):r).then(r=>{
+  if(r.fatal&&CR.st&&!CR.st.fatal&&(r.fatal==='fh_quota'||r.fatal==='fh_setup')){CR.st.fatal=r.error;CR.st.run=false;CR.st.log='Stopped';try{logErr('crawl',{message:r.error})}catch(e){}}
+  return r});
+};
+
+/* ---------- Site audit: crawl in the browser when the fetch helper is set up ---------- */
+function vSiteAuditWeb(m){const p=cur();CR.box=m;
+ if(CR.st){crDraw();return}
+ const winHTML=`<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Big site, or a site that blocks the helper? Use the Windows crawler</summary>
+  <p class="sub" style="margin:10px 0">Eflot Site Crawler fetches pages from your own computer, so it has no page limit and works on sites that block Google's servers.</p>
+  <a class="btn o" href="${CRAWLER_DL}" rel="noopener">⬇ Download Eflot Site Crawler (Windows)</a>
+  <ol class="sub" style="line-height:1.9;padding-left:18px;margin-top:10px"><li>Extract the zip and double-click <b>Eflot Site Crawler.exe</b>. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li><li>Crawl the site, click <b>Send to SEO Studio</b>, then import the file here.</li></ol>${crImportBox()}</details>`;
+ if(!fhReady()){
+  m.innerHTML=`<div class="card"><h2>Site audit crawler</h2><p class="sub">Crawls a whole site like Screaming Frog and scores it 0 to 100: response codes, redirects, titles, meta descriptions, H1 and H2, canonicals, noindex, hreflang, sitemaps, images, duplicate and thin pages, plus a CSV export for every tab.</p>
+  <div class="crbox"><b>Crawling here needs the fetch helper.</b> ${S.isAdmin?'Set it up once in <a href="#admin">Admin dashboard → Fetch helper</a>. It takes about 5 minutes and is free.':'Ask the admin to set up the fetch helper in the Admin dashboard. Until then, use the Windows crawler below.'}</div>
+  ${winHTML.replace('<details','<details open')}${(p&&p.crawls||[]).length?`<div style="margin-top:16px">${crHistHTML(p)}</div>`:''}</div>`;
+  crBindImport();return}
+ m.innerHTML=`<div class="card"><h2>Site audit crawler</h2><p class="sub">Crawls like Screaming Frog, right here in the browser. Spider mode follows links from your start URL. List mode checks only the URLs you paste. You can open other tools while it runs.</p>
+ <div class="row" style="margin:12px 0"><label class="row" style="gap:6px"><input type="radio" name="sa_mode" value="spider" checked> Spider</label><label class="row" style="gap:6px"><input type="radio" name="sa_mode" value="list"> List</label></div>
+ <div id="sa_sp" class="fld"><label>Start URL</label><input type="text" id="sa_url" value="${esc((p.website||'').replace(/\/+$/,'')+'/')}"></div>
+ <div id="sa_ls" class="fld hidden"><label>URLs, one per line (up to 1,000)</label><textarea id="sa_list" class="mono" rows="6" placeholder="https://example.com/page-1&#10;https://example.com/page-2"></textarea></div>
+ <div class="grid g3"><div class="fld"><label>Max URLs</label><select id="sa_max"><option>100</option><option selected>300</option><option>500</option><option>1000</option></select></div>
+ <div class="fld"><label>Speed</label><select id="sa_thr"><option value="5">Gentle (5 at a time)</option><option value="10" selected>Normal (10 at a time)</option><option value="20">Fast (20 at a time)</option></select></div>
+ <div class="fld"><label>Check images and external links</label><select id="sa_res"><option value="0">Off</option><option value="300" selected>Up to 300</option><option value="1000">Up to 1,000</option></select></div></div>
+ <div class="row" style="flex-wrap:wrap;gap:16px;margin:6px 0 14px"><label class="row" style="gap:6px"><input type="checkbox" id="sa_rb" checked> Respect robots.txt</label><label class="row" style="gap:6px"><input type="checkbox" id="sa_sm" checked> Also crawl sitemap URLs</label><label class="row" style="gap:6px"><input type="checkbox" id="sa_sub"> Crawl all subdomains</label><label class="row" style="gap:6px"><input type="checkbox" id="sa_nf"> Follow nofollow links</label></div>
+ <button class="btn p" id="sa_go">▶ Start crawl</button> <span class="sub" id="sa_msg"></span>
+ <p class="sub" style="margin-top:12px;font-size:12.5px">Each page counts toward the team's daily limit of about 20,000 fetches. Response times are not measured here; use PageSpeed and Core Web Vitals for speed.</p>
+ ${winHTML}</div>${(p.crawls||[]).length?`<div class="card">${crHistHTML(p)}</div>`:''}`;
+ $$('[name=sa_mode]',m).forEach(r=>r.onchange=()=>{const l=m.querySelector('[name=sa_mode]:checked').value==='list';m.querySelector('#sa_sp').classList.toggle('hidden',l);m.querySelector('#sa_ls').classList.toggle('hidden',!l)});
+ crBindImport();
+ m.querySelector('#sa_go').onclick=()=>{
+  const mode=m.querySelector('[name=sa_mode]:checked').value;let start='',list=[];
+  if(mode==='spider'){const v=m.querySelector('#sa_url').value.trim();start=crNorm(/^https?:\/\//i.test(v)?v:'https://'+v);if(!start||!crHost(start).includes('.')){toast('Enter a full start URL');return}}
+  else{list=[...new Set(m.querySelector('#sa_list').value.split(/\s+/).map(x=>crNorm(x)).filter(Boolean))].slice(0,1000);if(!list.length){toast('Paste at least one URL');return}}
+  const g=id=>m.querySelector('#'+id);
+  CR.box=m;
+  crStart({mode,start,list,max:Number(g('sa_max').value),threads:Number(g('sa_thr').value),maxRes:Number(g('sa_res').value),checkRes:g('sa_res').value!=='0',robots:g('sa_rb').checked,useSitemap:g('sa_sm').checked,subdomains:g('sa_sub').checked,followNofollow:g('sa_nf').checked,delay:0,web:true})
+   .catch(e=>{if(CR.st){CR.st.fatal=(e&&e.message)||'The crawl stopped.';CR.st.run=false;CR.st.done=true;crDraw()}logErr('crawl',e)});
+ };
+}
+VIEWS.siteaudit=vSiteAuditWeb;
+
+/* ---------- Page audit: one URL, full detail ---------- */
+const PA={busy:false};
+function paPx(t,font){try{const c=paPx.c||(paPx.c=document.createElement('canvas').getContext('2d'));c.font=font;return Math.round(c.measureText(t).width)}catch(e){return t.length*9}}
+function paExtra(html,url){
+ const doc=new DOMParser().parseFromString(html,'text/html');const q=s=>[...doc.querySelectorAll(s)];const txt=e=>(e.textContent||'').replace(/\s+/g,' ').trim();
+ const meta=(attr,n)=>{const m=q('meta['+attr+']').find(x=>x.getAttribute(attr).toLowerCase()===n);return m?(m.getAttribute('content')||'').trim():''};
+ const heads=q('h1,h2,h3,h4,h5,h6').map(h=>({l:Number(h.tagName[1]),t:txt(h).slice(0,200)}));
+ const imgs=q('img').map(i=>({src:crNorm(i.getAttribute('src')||i.getAttribute('data-src')||i.getAttribute('data-lazy-src')||'',url),alt:i.hasAttribute('alt')?(i.getAttribute('alt')||''):null,w:i.getAttribute('width'),h:i.getAttribute('height'),lazy:(i.getAttribute('loading')||'').toLowerCase()==='lazy'||i.hasAttribute('data-src')})).filter(i=>i.src&&!/^data:/.test(i.src));
+ const charset=!!(q('meta[charset]').length||q('meta[http-equiv]').some(m=>/content-type/i.test(m.getAttribute('http-equiv'))));
+ const icon=q('link[rel]').some(l=>/icon/i.test(l.getAttribute('rel')));
+ const og={title:meta('property','og:title'),desc:meta('property','og:description'),image:meta('property','og:image'),type:meta('property','og:type'),url:meta('property','og:url')};
+ const tw={card:meta('name','twitter:card'),title:meta('name','twitter:title'),image:meta('name','twitter:image')};
+ const scripts=q('script[src]').length,styles=q('link[rel~="stylesheet"]').length,iframes=q('iframe').length;
+ const sum=a=>a.reduce((n,v)=>n+v,0);
+ const weight={js:sum(q('script:not([src])').map(e=>(e.textContent||'').length)),css:sum(q('style').map(e=>(e.textContent||'').length))+sum(q('[style]').map(e=>(e.getAttribute('style')||'').length)),svg:sum(q('svg').map(e=>e.outerHTML.length)),b64:(html.match(/data:[a-z]+\/[\w.+-]+;base64,[A-Za-z0-9+\/=]+/g)||[]).reduce((n,v)=>n+v.length,0)};
+ const mixedList=url.startsWith('https:')?[...new Set(q('img[src^="http:"],script[src^="http:"],link[rel=stylesheet][href^="http:"],iframe[src^="http:"]').map(e=>e.getAttribute('src')||e.getAttribute('href')))]:[];
+ q('script,style,noscript,template,svg').forEach(e=>e.remove());const bt=doc.body?txt(doc.body):'';
+ return{heads,imgs,charset,icon,og,tw,scripts,styles,iframes,weight,mixedList,textLen:bt.length,htmlLen:html.length,sample:bt.slice(0,400)};
+}
+async function paFollow(url,log){
+ const chain=[];let u=url;
+ for(let i=0;i<10;i++){
+  log&&log('Fetching '+u);
+  const j=await fhPost({op:'fetch',items:[{u,body:true}]});const r=Object.assign({headers:{}},(j.results||[])[0]||{code:0,error:'No answer'});
+  chain.push({url:u,code:r.code,error:r.error||'',location:r.location||''});
+  if(r.code>=300&&r.code<400&&r.location){const n=crNorm(r.location,u);if(!n||chain.some(c=>c.url===n)){r.loop=true;return{chain,r,final:u}}u=n;continue}
+  return{chain,r,final:u};
+ }
+ return{chain,r:{code:0,error:'More than 10 redirects',headers:{}},final:u};
+}
+/* Sites often refuse quick HEAD checks or block bots, so a failed check is retried as a normal GET, and bot blocks are not counted as broken. */
+const PA_BLOCK=new Set([401,403,429,999]);
+function paBlocked(r){return !!r&&(PA_BLOCK.has(r.code)||(!r.code&&!!r.error&&!/DNS|not found/i.test(r.error)))}
+function paBroken(r){return !!r&&!paBlocked(r)&&(r.code>=400||(!r.code&&!!r.error))}
+async function paCheckUrls(urls,onTick){const out=new Map();let done=0;
+ await Promise.all(urls.map(u=>fhFetch(u,false).then(r=>(r.code>=400||!r.code)&&!r.fatal?fhFetch(u,true).then(g=>Object.assign(g,{body:''})):r).then(r=>{out.set(u,r);done++;onTick&&onTick(done,urls.length)})));return out}
+
+async function paRun(cfg,m){
+ const box=m.querySelector('.pa-out');const btn=m.querySelector('#pa_go');const st=t=>{const e=m.querySelector('.pa-st');if(e)e.textContent=t};
+ btn.disabled=true;btn.innerHTML='<span class="spin"></span> Auditing';box.innerHTML='';
+ const R={url:cfg.url,mode:cfg.mode,ts:Date.now()};
+ try{
+  if(cfg.mode==='paste'){R.final=cfg.url;R.chain=[];R.code=null;R.headers={};R.html=cfg.html}
+  else{
+   st('Fetching the page');const f=await paFollow(cfg.url,st);R.chain=f.chain;R.final=f.final;R.code=f.r.code;R.headers=f.r.headers||{};R.html=f.r.body||'';R.err=f.r.error||'';R.ctype=f.r.ctype||'';R.size=f.r.size||0;R.loop=!!f.r.loop;
+   if(!R.code)throw new Error('The page did not answer: '+(R.err||'no response')+'. Check the URL opens in a browser. Some sites block requests from Google servers.');
+   const origin=new URL(R.final).origin;
+   st('Reading robots.txt');
+   const extras=[fhPost({op:'fetch',items:[{u:origin+'/robots.txt',body:true}]}).then(j=>{const r=(j.results||[])[0]||{};if(r.code===200&&r.body&&!/<html/i.test(r.body))R.robots=robotsCheck(parseRobots(r.body),'googlebot',new URL(R.final).pathname+new URL(R.final).search);else R.robots={none:true,code:r.code}}).catch(()=>{R.robots={none:true}})];
+   if(R.final.startsWith('https:'))extras.push(fhPost({op:'fetch',items:[{u:R.final.replace(/^https:/,'http:'),body:false}]}).then(j=>{const r=(j.results||[])[0]||{};R.httpRedir=r.code>=300&&r.code<400?/^https:/i.test(r.location||''):r.code===200?false:null}).catch(()=>{}));
+   await Promise.all(extras);
+  }
+  if(cfg.psi&&window.EFL_PSIKEY)R.psiP=psiRun(R.final,'mobile',window.EFL_PSIKEY,['performance']).then(j=>{R.psi=j}).catch(e=>{R.psiErr=(e&&e.message)||'PageSpeed failed'});
+  if(R.html){
+   R.p=crParse(R.html,R.final);R.x=paExtra(R.html,R.final);
+   if(cfg.mode!=='paste'&&cfg.links){
+    const host=crHost(R.final);const L=[...new Set(R.p.links.map(l=>l.href))];const intL=L.filter(u=>crBare(crHost(u))===crBare(host)),extL=L.filter(u=>crBare(crHost(u))!==crBare(host));
+    const im=[...new Set(R.x.imgs.map(i=>i.src))].slice(0,80);
+    const todo=[...intL.slice(0,150),...extL.slice(0,100),...im];R.linkCap=intL.length>150||extL.length>100||R.x.imgs.length>80;
+    if(todo.length){st('Checking '+todo.length+' links and images');R.chk=await paCheckUrls(todo,(d,n)=>st('Checking links and images: '+d+' of '+n))}
+   }
+  }
+  if(R.psiP){st('Waiting for PageSpeed (up to a minute)');await R.psiP}
+  R.checks=paChecks(R);R.score=paScore(R.checks);try{paDetails(R,R.checks)}catch(e){console.warn(e)}
+  PA.last=R;paDraw(R,box);st('');
+  const p=cur();if(p){p.pageAudits=(p.pageAudits||[]).concat([{url:R.final||R.url,score:R.score,f:R.checks.filter(c=>c.s==='fail').length,w:R.checks.filter(c=>c.s==='warn').length,ts:R.ts}]).slice(-20);put('proj_'+p.id,p).then(()=>paHist(m)).catch(()=>{})}
+  track('pageaudit',R.final||R.url);
+ }catch(e){st('');box.innerHTML=`<div class="card"><div class="ad-req">${esc((e&&e.message)||'The audit failed.')}</div></div>`;logErr('pageaudit',e,cfg.url)}
+ finally{btn.disabled=false;btn.textContent='Run page audit'}
+}
+
+function paChecks(R){
+ const C=[];const add=(g,n,s,d,fix)=>C.push({g,n,s,d:d||'',fix:fix||''});
+ const p=R.p,x=R.x,paste=R.mode==='paste';const host=R.final?crHost(R.final):'';
+ // Indexing
+ if(!paste){
+  add('Indexing','HTTP status',R.code===200?'ok':R.code>=300&&R.code<400?'warn':'fail',R.code+(R.code===200?' OK':''),R.code===200?'':'The page must return 200 for Google to index it.');
+  const hops=R.chain.length-1;add('Indexing','Redirects',hops===0?'ok':hops===1?'warn':'fail',hops?R.chain.map(c=>c.code).join(' → ')+' ('+hops+' redirect'+(hops>1?'s':'')+')':'No redirects',hops?'Link straight to the final URL'+(hops>1?' and redirect the first URL to it in one hop':'')+'.':'');
+  if(R.loop)add('Indexing','Redirect loop','fail','The URL redirects back to itself.','Fix the redirect rules.');
+  add('Indexing','HTTPS',R.final.startsWith('https:')?'ok':'fail',R.final.startsWith('https:')?'Served over HTTPS':'Served over HTTP','Serve the page over HTTPS and 301 redirect HTTP to HTTPS.');
+  if(R.final.startsWith('https:')&&R.httpRedir!=null)add('Indexing','HTTP redirects to HTTPS',R.httpRedir?'ok':'fail',R.httpRedir?'http:// version redirects to https://':'http:// version does not redirect to https://','Add a 301 redirect from http:// to https://.');
+  if(R.robots)add('Indexing','robots.txt',R.robots.none?'info':R.robots.allowed?'ok':'fail',R.robots.none?'No robots.txt found':R.robots.allowed?'Googlebot is allowed':'Blocked by rule: '+(R.robots.rule?R.robots.rule.type+': '+R.robots.rule.path:''),R.robots.allowed===false?'Remove or change the Disallow rule if this page should rank.':'');
+  if(R.headers['x-robots-tag'])add('Indexing','X-Robots-Tag header',/noindex|none/i.test(R.headers['x-robots-tag'])?'fail':'info',R.headers['x-robots-tag'],/noindex|none/i.test(R.headers['x-robots-tag'])?'The server tells Google not to index this page. Remove the header if it should rank.':'');
+ }
+ if(!p){return C}
+ add('Indexing','Meta robots',/noindex|none/.test(p.robots)?'fail':/nofollow/.test(p.robots)?'warn':'ok',p.robots||'Not set (index, follow)',/noindex|none/.test(p.robots)?'Remove noindex if this page should show in Google.':/nofollow/.test(p.robots)?'Remove nofollow so links on this page pass value.':'');
+ const can=p.canon;add('Indexing','Canonical',!can.length?'warn':can.length>1?'fail':can[0]===R.final?'ok':'warn',!can.length?'Missing':can.length>1?can.length+' canonical tags':can[0]===R.final?'Self-referencing':'Points to '+can[0],!can.length?'Add a self-referencing canonical tag.':can.length>1?'Keep one canonical tag.':can[0]!==R.final?'This page asks Google to index another URL. Check that is intended.':'');
+ // Titles and meta
+ const t=p.titles[0]||'';const tpx=t?paPx(t,'20px Arial'):0;
+ add('Title and meta','Page title',!t?'fail':p.titles.length>1?'fail':(t.length>60||tpx>580||t.length<30)?'warn':'ok',t?`"${t}" · ${t.length} characters · ${tpx}px`:'Missing',!t?'Add a title of 30 to 60 characters with the main keyword.':p.titles.length>1?'Keep one <title> tag.':t.length>60||tpx>580?'Shorten it so Google does not cut it off (about 580px).':t.length<30?'Add the keyword and a benefit to use the space.':'');
+ const d=p.descs[0]||'';const dpx=d?paPx(d,'14px Arial'):0;
+ add('Title and meta','Meta description',!d?'warn':p.descs.length>1?'fail':(d.length>155||d.length<70)?'warn':'ok',d?`${d.length} characters · ${dpx}px`:'Missing',!d?'Write a 120 to 155 character summary with a reason to click.':p.descs.length>1?'Keep one meta description.':d.length>155?'Shorten it so it shows in full.':d.length<70?'Add detail and a call to action.':'');
+ // Headings
+ const h1=p.h1;add('Headings','H1',!h1.length?'fail':h1.length>1?'warn':h1[0].length>70?'warn':'ok',!h1.length?'Missing':h1.length>1?h1.length+' H1 tags':`"${h1[0]}"`,!h1.length?'Add one H1 that says what the page is about.':h1.length>1?'Use one H1 and turn the rest into H2s.':h1[0].length>70?'Shorten the main heading.':'');
+ if(h1[0]&&t&&h1[0].toLowerCase()===t.toLowerCase())add('Headings','H1 same as title','info','The H1 and title are identical','Fine, though varying the wording can cover more search terms.');
+ add('Headings','H2 sections',p.h2.length?'ok':'warn',p.h2.length+' H2 heading'+(p.h2.length===1?'':'s'),p.h2.length?'':'Break the content into sections with H2 headings.');
+ let skip='';for(let i=1;i<x.heads.length;i++){if(x.heads[i].l>x.heads[i-1].l+1){skip='H'+x.heads[i-1].l+' → H'+x.heads[i].l+' at "'+x.heads[i].t.slice(0,50)+'"';break}}
+ add('Headings','Heading order',skip?'warn':'ok',skip||'No skipped levels',skip?'Do not skip levels (for example H2 straight to H4).':'');
+ // Content
+ add('Content','Word count',p.words<200?'warn':'ok',p.words+' words',p.words<200?'Thin content. Add useful detail, or merge with a related page.':'');
+ const ratio=x.htmlLen?Math.round(100*x.textLen/x.htmlLen):0;add('Content','Text to HTML ratio',ratio<10?'info':'ok',ratio+'%',ratio<10?'Heavy code for little text. Remove unused scripts and inline code.':'');
+ if(!paste)add('Content','HTML size',R.size>500000?'warn':'ok',Math.round((R.size||x.htmlLen)/1024)+' KB',R.size>500000?'Remove inline code and unused markup.':'');
+ if(p.refresh)add('Content','Meta refresh','warn','Page uses a meta refresh','Use a 301 redirect instead.');
+ // Links
+ const L=p.links;const intl=L.filter(l=>crBare(crHost(l.href))===crBare(host)),extl=L.filter(l=>crBare(crHost(l.href))!==crBare(host));
+ add('Links','Internal links',intl.length?'ok':'warn',intl.length+' internal, '+extl.length+' external',intl.length?'':'Add links to related pages on your site.');
+ if(R.chk){
+  const bad=a=>a.filter(l=>paBroken(R.chk.get(l.href)));
+  const blk=[...new Set(L.filter(l=>paBlocked(R.chk.get(l.href))).map(l=>l.href))];
+  const red=a=>a.filter(l=>{const r=R.chk.get(l.href);return r&&r.code>=300&&r.code<400});
+  const bi=[...new Set(bad(intl).map(l=>l.href))],be=[...new Set(bad(extl).map(l=>l.href))],ri=[...new Set(red(intl).map(l=>l.href))];
+  add('Links','Broken internal links',bi.length?'fail':'ok',bi.length?bi.length+': '+bi.slice(0,3).join(', '):'None found',bi.length?'Fix or remove these links, or redirect the dead pages.':'');
+  add('Links','Broken external links',be.length?'warn':'ok',be.length?be.length+': '+be.slice(0,3).join(', '):'None found',be.length?'Replace or remove these outbound links.':'');
+  add('Links','Internal links that redirect',ri.length?'warn':'ok',ri.length?ri.length+' link'+(ri.length>1?'s':''):'None',ri.length?'Point these links straight to the final URL.':'');
+  if(blk.length)add('Links','Links that refuse automated checks','info',blk.length+' link'+(blk.length>1?'s':'')+', for example '+blk[0],'These sites (LinkedIn, for example) block bots, so they could not be checked. They are not counted as broken. Open one in your browser if you want to be sure.');
+ }else if(paste)add('Links','Broken links','info','Not checked in paste mode','Use "Fetch the page" mode to check every link.');
+ const vague=L.filter(l=>/^(click here|here|read more|more|learn more|this page|link|view more)$/i.test(l.text));add('Links','Anchor text',vague.length?'warn':'ok',vague.length?vague.length+' vague anchor'+(vague.length>1?'s':'')+' like "'+vague[0].text+'"':'Descriptive',vague.length?'Use words that describe the target page instead of "click here" or "read more".':'');
+ const nfi=intl.filter(l=>l.nofollow).length;if(nfi)add('Links','Internal nofollow links','warn',nfi+' link'+(nfi>1?'s':''),'Remove nofollow from links to your own pages.');
+ // Images
+ const im=x.imgs;const noalt=im.filter(i=>i.alt===null||i.alt==='');const nodim=im.filter(i=>!i.w||!i.h);
+ add('Images','Alt text',!im.length?'info':noalt.length?'warn':'ok',!im.length?'No images':noalt.length?noalt.length+' of '+im.length+' images have no alt text':'All '+im.length+' images have alt text',noalt.length?'Describe each meaningful image in its alt text.':'');
+ if(im.length)add('Images','Width and height set',nodim.length?'warn':'ok',nodim.length?nodim.length+' of '+im.length+' images have no width or height':'All set',nodim.length?'Add width and height to stop the layout jumping (CLS).':'');
+ if(R.chk&&im.length){const big=im.filter(i=>{const r=R.chk.get(i.src);return r&&r.size>102400});const br=im.filter(i=>paBroken(R.chk.get(i.src)));
+  add('Images','Image size',big.length?'warn':'ok',big.length?big.length+' over 100 KB':'All under 100 KB, where the size is known',big.length?'Compress, resize and use WebP.':'');
+  add('Images','Broken images',br.length?'fail':'ok',br.length?br.length+' broken':'None',br.length?'Fix or replace these image URLs.':'')}
+ // Schema and social
+ add('Schema and social','Structured data',p.types.includes('Invalid JSON-LD')?'fail':(p.types.length||p.micro)?'ok':'warn',p.types.length?p.types.join(', '):p.micro?p.micro+' microdata items':'None found',p.types.includes('Invalid JSON-LD')?'The schema code does not parse. Rebuild it in the Schema generator.':(!p.types.length&&!p.micro)?'Add schema such as Organization, Article, Service, FAQ or Breadcrumb. Use the Schema generator.':'');
+ const ogm=['title','desc','image'].filter(k=>!x.og[k]);add('Schema and social','Open Graph tags',ogm.length?'warn':'ok',ogm.length?'Missing og:'+ogm.map(k=>k==='desc'?'description':k).join(', og:'):'Title, description and image set',ogm.length?'Add these so links look good on LinkedIn, Facebook and WhatsApp.':'');
+ add('Schema and social','Twitter card',x.tw.card?'ok':'info',x.tw.card||'Not set',x.tw.card?'':'Optional: add twitter:card (summary_large_image).');
+ // Mobile and technical
+ add('Mobile and technical','Viewport',p.viewport?'ok':'fail',p.viewport?'Set':'Missing',p.viewport?'':'Add <meta name="viewport" content="width=device-width, initial-scale=1">.');
+ add('Mobile and technical','HTML lang',p.lang?'ok':'warn',p.lang||'Missing',p.lang?'':'Add lang="en" (or the right language) to the <html> tag.');
+ add('Mobile and technical','Charset',x.charset?'ok':'warn',x.charset?'Set':'Missing',x.charset?'':'Add <meta charset="utf-8"> near the top of <head>.');
+ add('Mobile and technical','Mixed content',p.mixed?'fail':'ok',p.mixed?p.mixed+' HTTP resource'+(p.mixed>1?'s':'')+' on an HTTPS page':'None',p.mixed?'Load every image, script and style over HTTPS.':'');
+ if(!paste&&R.final.startsWith('https:'))add('Mobile and technical','HSTS header',R.headers['strict-transport-security']?'ok':'info',R.headers['strict-transport-security']?'Set':'Not set',R.headers['strict-transport-security']?'':'Optional: add a Strict-Transport-Security header.');
+ add('Mobile and technical','Favicon',x.icon?'ok':'info',x.icon?'Set':'Not found in the HTML',x.icon?'':'Add a favicon link tag so Google can show your logo in results.');
+ if(p.hreflang.length)add('Mobile and technical','Hreflang',p.hreflang.some(h=>h.href===R.final)?'ok':'warn',p.hreflang.map(h=>h.lang).join(', '),p.hreflang.some(h=>h.href===R.final)?'':'Each page must list itself in its hreflang set.');
+ // Speed
+ if(R.psi){const lh=R.psi.lighthouseResult||{};const sc=Math.round(((lh.categories||{}).performance||{}).score*100);const a=lh.audits||{};const v=k=>a[k]&&a[k].displayValue||'';
+  add('Speed (PageSpeed, mobile)','Performance score',sc>=90?'ok':sc>=50?'warn':'fail',sc+' / 100 · LCP '+v('largest-contentful-paint')+' · CLS '+v('cumulative-layout-shift')+' · TBT '+v('total-blocking-time'),sc<90?'Open PageSpeed and Core Web Vitals for the full list of fixes.':'')}
+ else if(R.psiErr)add('Speed (PageSpeed, mobile)','Performance score','info','Not checked: '+R.psiErr,'');
+ return C;
+}
+function paScore(C){let s=100;C.forEach(c=>{if(c.s==='fail')s-=9;else if(c.s==='warn')s-=3});return Math.max(0,Math.round(s))}
+
+function paDraw(R,box){
+ const C=R.checks;const n=k=>C.filter(c=>c.s===k).length;const p=R.p,x=R.x;
+ const ico={ok:'<span class="pill ok">Pass</span>',warn:'<span class="pill warn">Warning</span>',fail:'<span class="pill bad">Fix</span>',info:'<span class="pill grey">Info</span>'};
+ const top=C.filter(c=>c.s==='fail').concat(C.filter(c=>c.s==='warn')).slice(0,8);
+ const groups=[...new Set(C.map(c=>c.g))];
+ const tiles=[['Status',R.code==null?'Pasted':R.code],['Words',p?p.words:'–'],['Internal links',p?p.links.filter(l=>crBare(crHost(l.href))===crBare(crHost(R.final))).length:'–'],['External links',p?p.links.filter(l=>crBare(crHost(l.href))!==crBare(crHost(R.final))).length:'–'],['Images',x?x.imgs.length:'–'],['Schema types',p?p.types.length:'–']];
+ const linkRows=p?[...new Map(p.links.map(l=>[l.href,l])).values()].map(l=>{const r=R.chk&&R.chk.get(l.href);return[l.href,crBare(crHost(l.href))===crBare(crHost(R.final))?'Internal':'External',r?(paBlocked(r)?'Blocked by site'+(r.code?' ('+r.code+')':''):(r.code||('Error: '+(r.error||'')))):'Not checked',r&&r.location?crNorm(r.location,l.href)||r.location:'',l.text,l.nofollow?'nofollow':'']}):[];
+ const imgRows=x?x.imgs.map(i=>{const r=R.chk&&R.chk.get(i.src);return[i.src,r?(paBlocked(r)?'Blocked by site'+(r.code?' ('+r.code+')':''):(r.code||'Error')):'Not checked',r&&r.size?Math.round(r.size/1024)+' KB':'',i.alt===null?'(no alt attribute)':i.alt===''?'(empty)':i.alt,i.w&&i.h?i.w+'×'+i.h:'Not set',i.lazy?'Yes':'']}):[];
+ PA.rows={links:linkRows,imgs:imgRows};
+ const tbl=(cols,rows,lim)=>`<div class="tw" style="max-height:520px;overflow:auto"><table class="t"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,lim||400).map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' class="mono" style="word-break:break-all"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${rows.length>(lim||400)?`<p class="sub">Showing ${lim||400} of ${rows.length}. Export for all.</p>`:''}`;
+ const tabs=[['checks','All checks'],['heads','Headings'],['links','Links ('+linkRows.length+')'],['imgs','Images ('+imgRows.length+')'],['social','Schema and social'],['http','Redirects and headers']];
+ box.innerHTML=`<div class="card"><div class="row" style="gap:22px;align-items:center;flex-wrap:wrap"><div style="text-align:center"><div style="font-size:44px;font-weight:800;color:${R.score>=80?'var(--ok)':R.score>=50?'var(--warn)':'var(--bad)'}">${R.score}</div><div class="sub">Page score / 100</div></div>
+ <div style="flex:1;min-width:220px"><div class="mono" style="word-break:break-all;font-weight:600">${esc(R.final||R.url)}</div>${R.final&&R.final!==R.url?`<div class="sub">Requested ${esc(R.url)}</div>`:''}
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><span class="pill bad">${n('fail')} to fix</span><span class="pill warn">${n('warn')} warnings</span><span class="pill ok">${n('ok')} passed</span>${R.mode==='paste'?'<span class="pill grey">Pasted source</span>':''}</div></div>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn o" data-pax="checks">⬇ Checks CSV</button>${linkRows.length?'<button class="btn o" data-pax="links">⬇ Links CSV</button>':''}</div></div>
+ <div class="tiles" style="margin-top:14px">${tiles.map(t=>`<div class="tile"><div class="sub">${t[0]}</div><b style="font-size:22px">${esc(String(t[1]))}</b></div>`).join('')}</div>
+ ${R.linkCap?'<p class="sub" style="margin-top:8px">This page has a lot of links, so the first 150 internal links, 100 external links and 80 images were checked.</p>':''}</div>
+ ${top.length?`<div class="card"><h3>Fix these first</h3><div class="tw"><table class="t"><tbody>${paRowsHTML(top,ico,'t')}</tbody></table></div></div>`:'<div class="card"><h3>Nothing to fix</h3><p class="sub">Every check passed.</p></div>'}
+ <div class="card"><div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">${tabs.map((t,i)=>`<button class="btn ${i?'o':'p'} sm" data-pat="${t[0]}">${esc(t[1])}</button>`).join('')}</div>
+ <div data-pap="checks">${groups.map(g=>`<h3 style="margin-top:10px">${esc(g)}</h3><div class="tw"><table class="t"><tbody>${paRowsHTML(C.filter(c=>c.g===g),ico,'g'+groups.indexOf(g)+'_')}</tbody></table></div>`).join('')}</div>
+ <div data-pap="heads" hidden>${x&&x.heads.length?`<div style="line-height:1.9">${x.heads.map(h=>`<div style="padding-left:${(h.l-1)*22}px"><span class="pill ${h.l===1?'p':'grey'}" style="min-width:34px;text-align:center">H${h.l}</span> ${esc(h.t)||'<i class="sub">(empty)</i>'}</div>`).join('')}</div>`:'<p class="sub">No headings found.</p>'}</div>
+ <div data-pap="links" hidden>${tbl(['URL','Type','Status','Redirects to','Anchor text','Rel'],linkRows)}</div>
+ <div data-pap="imgs" hidden>${tbl(['Image','Status','Size','Alt text','Width × height','Lazy'],imgRows,200)}</div>
+ <div data-pap="social" hidden>${x?tbl(['Tag','Value'],[['Schema types',p.types.join(', ')||'None'],['og:title',x.og.title],['og:description',x.og.desc],['og:image',x.og.image],['og:type',x.og.type],['og:url',x.og.url],['twitter:card',x.tw.card],['twitter:title',x.tw.title],['twitter:image',x.tw.image],['Canonical',p.canon.join(', ')],['Meta robots',p.robots||'(not set)'],['Hreflang',p.hreflang.map(h=>h.lang+' → '+h.href).join('\n')],['Scripts / stylesheets / iframes',x.scripts+' / '+x.styles+' / '+x.iframes]].map(r=>[r[0],r[1]||'(not set)'])):''}</div>
+ <div data-pap="http" hidden>${R.chain&&R.chain.length?tbl(['URL','Status','Location'],R.chain.map(c=>[c.url,c.code||c.error,c.location])):'<p class="sub">Not available for pasted source.</p>'}${R.headers&&Object.keys(R.headers).length?`<h3 style="margin-top:12px">Response headers</h3>${tbl(['Header','Value'],Object.entries(R.headers))}`:''}</div></div>`;
+ const host=crBare(crHost(R.final||R.url)).replace(/\W+/g,'-');
+ $$('[data-pad]',box).forEach(tr=>tr.onclick=()=>{const d=box.querySelector('[data-padb="'+tr.dataset.pad+'"]');if(!d)return;d.hidden=!d.hidden;const m=tr.querySelector('.pa-more');if(m)m.textContent=m.textContent.replace(/^[▸▾]/,d.hidden?'▸':'▾')});
+ $$('[data-pat]',box).forEach(b=>b.onclick=()=>{$$('[data-pat]',box).forEach(x=>{x.classList.toggle('p',x===b);x.classList.toggle('o',x!==b)});$$('[data-pap]',box).forEach(pn=>pn.hidden=pn.dataset.pap!==b.dataset.pat)});
+ $$('[data-pax]',box).forEach(b=>b.onclick=()=>{if(b.dataset.pax==='checks')crCSV(['Group','Check','Result','Detail','How to fix','Why it matters','Steps','Affected items'],C.map(c=>[c.g,c.n,{ok:'Pass',warn:'Warning',fail:'Fix',info:'Info'}[c.s],c.found||c.d,c.fix,c.why||'',(c.steps||[]).map((x,i)=>(i+1)+'. '+x).join('\n'),c.items?c.items.rows.map(r=>r.join(' | ')).join('\n'):'']),'page-audit_'+host+'_'+today()+'.csv');
+  else crCSV(['URL','Type','Status','Redirects to','Anchor text','Rel'],linkRows,'page-audit_'+host+'_links_'+today()+'.csv')});
+}
+function paHist(m){const p=cur();const el=m.querySelector('.pa-hist');if(!el)return;const h=(p&&p.pageAudits||[]).slice().reverse();
+ el.innerHTML=h.length?`<div class="card"><h3>Past page audits</h3><div class="tw"><table class="t"><thead><tr><th>Date</th><th>URL</th><th>Score</th><th>To fix</th><th>Warnings</th><th></th></tr></thead><tbody>${h.map(a=>`<tr><td>${esc(new Date(a.ts).toLocaleString())}</td><td class="mono" style="word-break:break-all">${esc(a.url)}</td><td><span class="pill ${a.score>=80?'ok':a.score>=50?'warn':'bad'}">${a.score}</span></td><td>${a.f}</td><td>${a.w}</td><td><button class="btn o sm" data-par="${esc(a.url)}">Run again</button></td></tr>`).join('')}</tbody></table></div></div>`:'';
+ $$('[data-par]',el).forEach(b=>b.onclick=()=>{const i=m.querySelector('#pa_url');i.value=b.dataset.par;m.querySelector('#pa_go').click();window.scrollTo(0,0)})}
+function vPageAudit(m){const p=cur();const ready=fhReady();
+ m.innerHTML=`<div class="card"><h2>Page audit</h2><p class="sub">Audits one URL like Screaming Frog's page view: status and redirects, title and meta description, headings, canonical and robots, word count, every link and image checked, schema, Open Graph and mobile basics. It scores the page 0 to 100 and lists what to fix first.</p>
+ <div class="row" style="margin:12px 0;gap:16px;flex-wrap:wrap"><label class="row" style="gap:6px"><input type="radio" name="pa_mode" value="fetch" ${ready?'checked':'disabled'}> Fetch the page</label><label class="row" style="gap:6px"><input type="radio" name="pa_mode" value="paste" ${ready?'':'checked'}> Paste page source</label></div>
+ ${ready?'':`<div class="crbox" style="margin-bottom:12px"><b>Fetching pages needs the fetch helper.</b> ${S.isAdmin?'Set it up once in <a href="#admin">Admin dashboard → Fetch helper</a> (about 5 minutes, free).':'Ask the admin to set it up in the Admin dashboard.'} Until then, paste the page source: open the page, press <b>Ctrl+U</b>, then <b>Ctrl+A</b> and <b>Ctrl+C</b>, and paste below.</div>`}
+ <div class="fld"><label>Page URL</label><input type="text" id="pa_url" value="${esc(p&&p.website?p.website:'')}" placeholder="https://example.com/page"></div>
+ <div class="fld pa-src ${ready?'hidden':''}"><label>Page source (HTML)</label><textarea id="pa_html" class="mono" rows="6" placeholder="<!DOCTYPE html>…"></textarea></div>
+ <div class="row pa-opt ${ready?'':'hidden'}" style="gap:16px;flex-wrap:wrap;margin:4px 0 14px"><label class="row" style="gap:6px"><input type="checkbox" id="pa_links" checked> Check every link and image</label><label class="row" style="gap:6px"><input type="checkbox" id="pa_psi" ${window.EFL_PSIKEY?'checked':'disabled'}> Add PageSpeed score (mobile, about a minute)</label></div>
+ <div class="row" style="gap:10px"><button class="btn p" id="pa_go">Run page audit</button><span class="sub pa-st"></span></div></div>
+ <div class="pa-out"></div><div class="pa-hist"></div>`;
+ const sync=()=>{const paste=m.querySelector('[name=pa_mode]:checked').value==='paste';m.querySelector('.pa-src').classList.toggle('hidden',!paste);m.querySelector('.pa-opt').classList.toggle('hidden',paste)};
+ $$('[name=pa_mode]',m).forEach(r=>r.onchange=sync);
+ m.querySelector('#pa_go').onclick=()=>{
+  const mode=m.querySelector('[name=pa_mode]:checked').value;let u=m.querySelector('#pa_url').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;const url=crNorm(u);
+  if(!url||!crHost(url).includes('.')){toast('Enter the full page URL');return}
+  if(mode==='paste'){const html=m.querySelector('#pa_html').value;if(html.length<50||!/<[a-z!]/i.test(html)){toast('Paste the page source first');return}paRun({mode,url,html},m);return}
+  paRun({mode,url,links:m.querySelector('#pa_links').checked,psi:m.querySelector('#pa_psi').checked},m)};
+ paHist(m);
+}
+VIEWS.pageaudit=vPageAudit;
+
+/* ---------- Admin: fetch helper set-up ---------- */
+function fhNewTok(){const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')}
+const __taDrawFh=taDraw;
+taDraw=async function(){await __taDrawFh();const a=$('#bk_card')||$('#ps_card')||$('#ak_card');if(!a)return;$$('#fh_card').forEach(x=>x.remove());
+ const tok0=window.EFL_FETCH_TOK||'';const on=fhReady();const builtIn=(window.EFL_FETCH_URL||'')===FH_DEFAULT_URL;
+ const tokNow=()=>{const i=$('#fh_tok');let v=i?i.value.trim():'';if(!v){try{v=localStorage.getItem('seobysaran_fh_draft')||''}catch(e){}if(!v){v=fhNewTok();try{localStorage.setItem('seobysaran_fh_draft',v)}catch(e){}}if(i)i.value=v}return v};
+ const codeNow=()=>FH_CODE.replace('__TOKEN__',tokNow());
+ a.insertAdjacentHTML('afterend',`<div class="card" id="fh_card"><div class="row"><h2>Fetch helper</h2><span class="pill ${on?'ok':window.EFL_FETCH_URL?'warn':'grey'}" id="fh_pill">${on?'Connected':window.EFL_FETCH_URL?'Needs secret code':'Not set up'}</span></div>
+ <p class="sub">A free Google Apps Script web app that fetches pages for <b>Page audit</b> and <b>Site audit crawler</b>, so they run here with nothing to download. Google allows about 20,000 fetches a day on a Gmail account and about 100,000 on a Google Workspace account, shared by the whole team.</p>
+ <details ${on?'':'open'} style="margin:10px 0"><summary style="cursor:pointer;font-weight:600">Set-up steps (about 5 minutes)</summary><ol class="sub" style="line-height:1.9;padding-left:18px;margin-top:8px">
+ <li>Click <b>Copy helper code</b> below. It already has your team's secret code in it.</li>
+ <li>Go to <a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a>, click <b>New project</b>, delete what is there and paste the code. Name it <b>SEO by Saran fetch helper</b> and click Save.</li>
+ <li>Click <b>Deploy → New deployment</b>. Click the gear next to "Select type" and choose <b>Web app</b>.</li>
+ <li>Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>, then click <b>Deploy</b>. Click <b>Authorize access</b>, pick your Google account, then <b>Advanced → Go to SEO by Saran fetch helper → Allow</b>.</li>
+ <li>Copy the <b>Web app URL</b> (it ends in /exec), paste it below and click <b>Save and test</b>.</li></ol>
+ <p class="sub">Already deployed? Keep the link below and paste the <b>secret code</b> from your Apps Script. It is the text between the quotes on the line <code>const TOKEN = '...';</code> near the top.</p>
+ <p class="sub">If "Anyone" is not in the list, your company Google account blocks public web apps. Use a personal Gmail account for this step instead.</p></details>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn o" id="fh_copy">Copy helper code</button><button class="btn q sm" id="fh_show">Show code</button></div>
+ <pre id="fh_code" class="mono" hidden style="max-height:260px;overflow:auto;background:#F6F5FB;padding:10px;border-radius:8px;font-size:11.5px;white-space:pre-wrap;margin-top:8px"></pre>
+ <div class="fld" style="margin-top:14px"><label>Web app URL ${builtIn?'<span class="pill grey">Built-in link</span>':'<span class="pill blue">Saved by admin</span>'}</label><input type="text" id="fh_url" placeholder="https://script.google.com/macros/s/.../exec" style="max-width:640px" value="${esc(window.EFL_FETCH_URL||'')}"></div>
+ <div class="fld"><label>Secret code (TOKEN in the Apps Script)</label><div class="row" style="gap:8px;flex-wrap:wrap"><input type="text" id="fh_tok" class="mono" autocomplete="off" placeholder="Paste the TOKEN from your Apps Script" style="max-width:420px" value="${esc(tok0)}"><button class="btn p" id="fh_go">Save and test</button><button class="btn d sm" id="fh_rm"${builtIn&&!tok0?' style="display:none"':''}>Reset to built-in link</button></div>
+ <p class="sub" id="fh_st" style="margin:6px 0 0">${on?'✓ Connected.':window.EFL_FETCH_URL?'Add the secret code, then click Save and test.':'Not connected yet.'}</p></div></div>`);
+ $('#fh_copy').onclick=()=>{const c=codeNow();$('#fh_code').textContent=c;copy(c)};
+ $('#fh_show').onclick=()=>{const c=$('#fh_code');c.textContent=codeNow();c.hidden=!c.hidden;$('#fh_show').textContent=c.hidden?'Show code':'Hide code'};
+ $('#fh_tok').oninput=()=>{if(!$('#fh_code').hidden)$('#fh_code').textContent=codeNow()};
+ const ping=async(url,t)=>{const j=await fhPost({op:'ping'},url,t,30000);return j};
+ if(on)ping().then(j=>{const s=$('#fh_st');if(s)s.textContent='✓ Connected. About '+(j.used||0).toLocaleString()+' fetches used today.'}).catch(e=>{const s=$('#fh_st');if(s)s.textContent='✕ '+e.message;const pl=$('#fh_pill');if(pl){pl.className='pill bad';pl.textContent='Not working'}});
+ $('#fh_go').onclick=async()=>{const url=$('#fh_url').value.trim();
+  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec$/.test(url)){toast('Paste the Web app URL. It starts with https://script.google.com and ends in /exec');return}
+  const tok=$('#fh_tok').value.trim();if(tok.length<8){toast('Paste the secret code (TOKEN) from your Apps Script');return}
+  const b=$('#fh_go');b.disabled=true;b.innerHTML='<span class="spin"></span> Testing';
+  try{await ping(url,tok)}catch(e){b.disabled=false;b.textContent='Save and test';$('#fh_st').textContent='✕ '+e.message;return}
+  try{await S.db.doc('config/ai').set({fetchUrl:url,fetchTok:tok,fetchTs:Date.now(),fetchBy:S.email},{merge:true})}catch(e){b.disabled=false;b.textContent='Save and test';$('#fh_st').textContent='✕ Could not save. Check the database rules.';return}
+  window.EFL_FETCH_URL=url;window.EFL_FETCH_TOK=tok;try{localStorage.removeItem('seobysaran_fh_draft')}catch(e){}
+  ['siteaudit','pageaudit'].forEach(k=>{try{VIEW_CACHE.delete(k+'|'+(S.curId||''))}catch(e){}});
+  b.disabled=false;b.textContent='Save and test';$('#fh_st').textContent='✓ Saved and working. Page audit and Site audit crawler now fetch pages here.';$('#fh_rm').style.display='';$('#fh_tok').value=tok;const pl=$('#fh_pill');pl.className='pill ok';pl.textContent='Connected';toast('Fetch helper connected')};
+ $('#fh_rm').onclick=()=>modal('Go back to the built-in link?','This clears the link and secret code saved here. The app goes back to the built-in fetch helper link'+(FH_DEFAULT_TOK?'':', which needs its secret code before Page audit and Site audit crawler can fetch pages')+'. Your Apps Script project stays in your Google account.','Reset',async()=>{
+  try{await S.db.doc('config/ai').set({fetchUrl:'',fetchTok:''},{merge:true})}catch(e){toast('Could not reset. Check the database rules.');return}
+  window.EFL_FETCH_URL=FH_DEFAULT_URL;window.EFL_FETCH_TOK=FH_DEFAULT_TOK;['siteaudit','pageaudit'].forEach(k=>{try{VIEW_CACHE.delete(k+'|'+(S.curId||''))}catch(e){}});toast('Back to the built-in link');taDraw()},true);
+};
+
+/* ---------- Page audit: detailed explanation for every check (what was found, where, why it matters, how to fix) ---------- */
+const PA_WHY={
+ 'HTTP status':['Google only indexes pages that answer with 200 OK. Any other code means the page is redirected, missing or broken for Google.',['Open the URL in a browser and check it loads.','If the page moved, 301 redirect the old URL to the new one and update links.','If it shows 404 or 5xx, restore the page or ask the developer to check the server.']],
+ 'Redirects':['Every redirect adds a delay for visitors and wastes Google crawl time. Chains of 2 or more hops can lose ranking signals.',['Update internal links and the sitemap to use the final URL shown above.','If there are 2 or more hops, change the first redirect so it goes straight to the final URL.']],
+ 'Redirect loop':['The page keeps sending the browser back to itself, so it never loads for visitors or Google.',['Ask the developer to check the redirect rules (.htaccess, Nginx or the CMS redirect plugin).','Remove the rule that sends the URL back to an earlier step.']],
+ 'HTTPS':['Google uses HTTPS as a ranking signal and browsers show "Not secure" on HTTP pages.',['Install an SSL certificate (most hosts give one free).','301 redirect every http:// URL to https://.']],
+ 'HTTP redirects to HTTPS':['If the http:// version also loads, Google can see two copies of the page and visitors can land on the insecure one.',['Add a site-wide 301 redirect from http:// to https:// on the server or in Cloudflare (Always Use HTTPS).','Test by opening the http:// address: the bar should switch to https://.']],
+ 'robots.txt':['If robots.txt blocks Googlebot, Google cannot read the page and it will not rank well.',['Open /robots.txt on the site.','Remove or narrow the Disallow rule shown above if this page should rank.','Re-test in the Robots.txt and AI bot tester.']],
+ 'X-Robots-Tag header':['This server header can tell Google not to index the page, even when the HTML looks fine.',['Ask the developer to remove noindex from the X-Robots-Tag header for this URL.']],
+ 'Meta robots':['A noindex tag removes the page from Google. A nofollow tag stops link value passing through the page.',['In the CMS or SEO plugin, set this page to Index and Follow.','Check the page source no longer contains noindex or nofollow.']],
+ 'Canonical':['The canonical tag tells Google which URL is the main version. A missing or wrong canonical can split ranking signals or hide the page.',['Add <link rel="canonical" href="(this page URL)"> in the <head>.','If it points to another page on purpose (a duplicate), leave it. If not, change it to this URL.','Keep only one canonical tag.']],
+ 'Page title':['The title is the blue headline in Google results and one of the strongest on-page ranking signals. Google cuts titles wider than about 580 pixels.',['Put the main keyword near the start.','Keep it about 50 to 60 characters (under 580px).','Make it unique to this page and add a reason to click.']],
+ 'Meta description':['The meta description is the grey text under the title in Google. It does not change rankings directly, but a clear one gets more clicks. Google cuts it after about 155 characters (about 920px).',['Rewrite it to 120 to 155 characters.','Put the keyword and the main benefit in the first 120 characters.','End with a call to action, such as "Book a free demo".']],
+ 'H1':['The H1 is the main heading readers and Google see first. One clear H1 tells Google what the page is about.',['Keep one H1 with the main keyword.','Change any extra H1s to H2.','Keep it under about 70 characters.']],
+ 'H1 same as title':['Using the same words for the title and H1 is fine, but different wording lets the page cover more search terms.',['Optional: keep the keyword in both but vary the rest of the wording.']],
+ 'H2 sections':['H2 headings split the page into sections. Google uses them to understand the topics on the page and to pick passages for featured snippets and AI answers.',['Add an H2 for each main section of the content.','Use questions people search for as some H2s.']],
+ 'Heading order':['Headings should go down one level at a time (H1 → H2 → H3). Skipping a level, such as H2 straight to H4, breaks the page outline for Google and for screen readers. It usually happens when a heading tag is picked for its size, not its place in the outline.',['Find each heading listed above.','Change the heading tag to the suggested level (the CMS heading dropdown, or the HTML tag).','If you only wanted smaller text, keep the right heading level and change the font size with CSS instead.']],
+ 'Word count':['Pages with very little text give Google and AI tools little to understand or quote, and are often seen as thin content.',['Add useful detail: what, who it is for, how it works, prices or FAQs.','Or merge this page with a related page and 301 redirect it.']],
+ 'Text to HTML ratio':['A very low ratio means the page is mostly code. Heavy code slows the page and buries the content.',['Remove unused scripts, page-builder markup and inline styles.','See the HTML size breakdown for where the weight is.']],
+ 'HTML size':['Large HTML takes longer to download and parse, which slows First Contentful Paint and LCP, especially on mobile.',['Look at the breakdown above to see what makes the page heavy.','Move inline scripts and styles into cached external files.','Replace inline SVG and base64 images with normal image files.','Remove unused sections, sliders and page-builder code.']],
+ 'Meta refresh':['Meta refresh redirects are slow and Google treats them as weaker than a 301.',['Replace the meta refresh with a 301 redirect on the server.']],
+ 'Internal links':['Internal links help Google find pages and pass ranking value between them.',['Add links to 3 to 5 related pages with descriptive anchor text.']],
+ 'Broken internal links':['Links to missing pages waste crawl budget, lose link value and frustrate visitors.',['Find each link above (the anchor text shows where it is on the page).','Change it to a live URL, or remove it.','If the target page moved, add a 301 redirect from the old URL.']],
+ 'Broken external links':['Links to dead outside pages look neglected to visitors and Google.',['Replace each link above with a live page, or remove it.']],
+ 'Internal links that redirect':['Each redirect adds a delay and wastes crawl budget. Linking straight to the final URL is faster.',['Change each link above to point straight to the "Redirects to" URL.']],
+ 'Links that refuse automated checks':['These sites block bots (LinkedIn always does), so they could not be tested. They are not counted as broken.',['Open a few in your browser if you want to be sure they work.']],
+ 'Anchor text':['Anchor text tells Google what the linked page is about. "Click here" or "Read more" tells it nothing.',['Rewrite each anchor above to describe the target page, for example "data science course fees".']],
+ 'Internal nofollow links':['Nofollow on links to your own pages stops link value flowing through your site.',['Remove rel="nofollow" from the internal links above.']],
+ 'Alt text':['Alt text describes images for Google Images, AI tools and screen readers. Missing alt text loses image search traffic and fails accessibility.',['Add a short description to each image above (what it shows, with a keyword where natural).','For purely decorative images, use an empty alt (alt="").']],
+ 'Width and height set':['Images without width and height make the layout jump while the page loads. This hurts Cumulative Layout Shift (CLS), a Core Web Vitals metric.',['Add width and height attributes to each image above (the real pixel size of the image file).','In WordPress, re-insert the image or use a plugin that adds missing dimensions.']],
+ 'Image size':['Large images are the most common cause of slow Largest Contentful Paint (LCP).',['Compress each image above (TinyPNG or Squoosh).','Resize it to the largest size it is shown at.','Convert to WebP.']],
+ 'Broken images':['Broken images show empty boxes to visitors and lose image search traffic.',['Fix the image URL or re-upload the image.','Remove the image if it is no longer needed.']],
+ 'Structured data':['Schema helps Google and AI tools understand the page and can earn rich results (stars, FAQs, breadcrumbs).',['Pick the schema that fits: Organization, Course, Service, Article, FAQPage or BreadcrumbList.','Build it in the Schema generator and paste it into the page <head>.','Test it in Google\'s Rich Results Test.']],
+ 'Open Graph tags':['Open Graph tags control the title, text and image shown when the page is shared on LinkedIn, Facebook and WhatsApp.',['Add the missing tags above to the page <head> (most SEO plugins have a Social tab).','Use an image of 1200 × 630 pixels.']],
+ 'Twitter card':['The Twitter card tag controls how the page looks when shared on X.',['Add <meta name="twitter:card" content="summary_large_image">.']],
+ 'Viewport':['Without a viewport tag the page shows as a tiny desktop page on phones, which fails Google\'s mobile checks.',['Add <meta name="viewport" content="width=device-width, initial-scale=1"> to the <head>.']],
+ 'HTML lang':['The lang attribute tells Google and screen readers the page language.',['Add lang="en" (or the right language) to the <html> tag.']],
+ 'Charset':['Without a charset, some characters (₹, quotes, accents) can show as garbled symbols.',['Add <meta charset="utf-8"> as the first tag in <head>.']],
+ 'Mixed content':['HTTP files on an HTTPS page are blocked or show a "Not secure" warning.',['Change each URL above from http:// to https://.','If the file is not available over HTTPS, host it on your own site.']],
+ 'HSTS header':['HSTS tells browsers to always use HTTPS, which is safer and skips a redirect.',['Optional: add a Strict-Transport-Security header on the server or in Cloudflare.']],
+ 'Favicon':['Google shows the favicon next to your result. Without one it shows a plain globe.',['Add <link rel="icon" href="/favicon.png"> with a square image of at least 48 × 48 pixels.']],
+ 'Hreflang':['Hreflang tells Google which language or country version to show. Each page must list itself.',['Add a self-referencing hreflang tag for this page.']],
+ 'Performance score':['PageSpeed shows how fast the page loads on a mid-range phone. Slow pages lose visitors and Core Web Vitals is a ranking signal.',['Open PageSpeed and Core Web Vitals in SEO Studio for the full list of fixes.','Start with image size, unused JavaScript and server response time.']]
+};
+function paDetails(R,C){
+ const p=R.p,x=R.x;if(!p)return;const host=crBare(crHost(R.final||R.url));
+ const isInt=u=>crBare(crHost(u))===host;
+ const anchors=u=>[...new Set(p.links.filter(l=>l.href===u).map(l=>l.text||'(no text)'))].join(' | ');
+ const st=u=>{const r=R.chk&&R.chk.get(u);return r?(r.code||r.error||'No response'):''};
+ C.forEach(c=>{
+  const w=PA_WHY[c.n];if(w){c.why=w[0];c.steps=w[1]}
+  const T=(cols,rows)=>{if(rows.length)c.items={cols,rows}};
+  switch(c.n){
+   case 'Redirects':case 'HTTP status':if(R.chain&&R.chain.length>1)T(['Step','URL','Status','Goes to'],R.chain.map((h,i)=>[i+1,h.url,h.code||h.error,h.location?crNorm(h.location,h.url)||h.location:'']));break;
+   case 'robots.txt':if(R.robots&&R.robots.rule)c.found='Matching rule for '+(R.robots.group||'*')+': '+R.robots.rule.type+': '+R.robots.rule.path;break;
+   case 'Canonical':T(['Canonical URL','Same as this page?'],p.canon.map(u=>[u,u===R.final?'Yes':'No']));break;
+   case 'Page title':{const t=p.titles[0]||'';if(t){const px=paPx(t,'20px Arial');let cut=t;while(cut.length&&paPx(cut+'…','20px Arial')>580)cut=cut.slice(0,-1);
+     c.found='Full title: "'+t+'"\nLength: '+t.length+' characters, about '+px+'px (limit about 580px).'+(cut.length<t.length?'\nGoogle would likely show: "'+cut.trim()+'…"':'')}
+    if(p.titles.length>1)T(['Title tag'],p.titles.map(x=>[x]));break}
+   case 'Meta description':{const d=p.descs[0]||'';if(d){let cut=d;while(cut.length&&paPx(cut+' ...','14px Arial')>920)cut=cut.slice(0,-1);
+     c.found='Full description: "'+d+'"\nLength: '+d.length+' characters, about '+paPx(d,'14px Arial')+'px (limit about 155 characters / 920px).'+(cut.length<d.length?'\nGoogle would likely show: "'+cut.trim()+' ..."\nCut-off text: "'+d.slice(cut.length).trim()+'"':'')}
+    if(p.descs.length>1)T(['Meta description tag'],p.descs.map(x=>[x]));break}
+   case 'H1':T(['#','H1 text','Characters'],p.h1.map((h,i)=>[i+1,h,h.length]));break;
+   case 'H2 sections':T(['#','H2 text'],p.h2.slice(0,50).map((h,i)=>[i+1,h]));break;
+   case 'Heading order':{const rows=[];let last=null;x.heads.forEach((h,i)=>{if(last&&h.l>last.l+1)rows.push(['H'+last.l+': '+last.t,'H'+h.l+': '+h.t,'Change to H'+(last.l+1)]);last=h});
+    T(['Heading before it','Heading that skips a level','Fix'],rows);if(rows.length)c.found=rows.length+' heading'+(rows.length>1?'s skip':' skips')+' a level. Each row shows the heading just before the skip, so you can find it on the page.';break}
+   case 'Word count':c.found=p.words+' words of visible text. Most pages that rank for competitive terms have 500 or more. Start of the text: "'+(x.sample||'').slice(0,200)+'…"';break;
+   case 'HTML size':case 'Text to HTML ratio':{const kb=n=>Math.round(n/1024)+' KB';const b=x.weight||{};
+    T(['Part of the page','Size','Share'],[['Inline JavaScript (code inside script tags)',kb(b.js||0),Math.round(100*(b.js||0)/x.htmlLen)+'%'],['Inline CSS (style tags and style attributes)',kb(b.css||0),Math.round(100*(b.css||0)/x.htmlLen)+'%'],['Inline SVG icons',kb(b.svg||0),Math.round(100*(b.svg||0)/x.htmlLen)+'%'],['Base64 images (data:)',kb(b.b64||0),Math.round(100*(b.b64||0)/x.htmlLen)+'%'],['Visible text',kb(x.textLen),Math.round(100*x.textLen/x.htmlLen)+'%'],['Everything else (tags, attributes, JSON)',kb(Math.max(0,x.htmlLen-(b.js||0)-(b.css||0)-(b.svg||0)-(b.b64||0)-x.textLen)),'']]);
+    c.found='HTML: '+kb(x.htmlLen)+'. External files: '+x.scripts+' scripts, '+x.styles+' stylesheets, '+x.iframes+' iframes.';break}
+   case 'Internal links':T(['URL','Anchor text'],[...new Set(p.links.filter(l=>isInt(l.href)).map(l=>l.href))].slice(0,300).map(u=>[u,anchors(u)]));break;
+   case 'Broken internal links':T(['Broken URL','Status','Anchor text (where it is on the page)'],[...new Set(p.links.filter(l=>isInt(l.href)&&paBroken(R.chk&&R.chk.get(l.href))).map(l=>l.href))].map(u=>[u,st(u),anchors(u)]));break;
+   case 'Broken external links':T(['Broken URL','Status','Anchor text (where it is on the page)'],[...new Set(p.links.filter(l=>!isInt(l.href)&&paBroken(R.chk&&R.chk.get(l.href))).map(l=>l.href))].map(u=>[u,st(u),anchors(u)]));break;
+   case 'Internal links that redirect':T(['Link URL','Redirects to','Anchor text'],[...new Set(p.links.filter(l=>{const r=R.chk&&R.chk.get(l.href);return isInt(l.href)&&r&&r.code>=300&&r.code<400}).map(l=>l.href))].map(u=>{const r=R.chk.get(u);return[u,(crNorm(r.location||'',u)||r.location||'')+' ('+r.code+')',anchors(u)]}));break;
+   case 'Links that refuse automated checks':T(['URL','Answer','Anchor text'],[...new Set(p.links.filter(l=>paBlocked(R.chk&&R.chk.get(l.href))).map(l=>l.href))].map(u=>[u,st(u),anchors(u)]));break;
+   case 'Anchor text':T(['Anchor text','Links to'],p.links.filter(l=>/^(click here|here|read more|more|learn more|this page|link|view more)$/i.test(l.text)).map(l=>[l.text,l.href]));break;
+   case 'Internal nofollow links':T(['URL','Anchor text'],p.links.filter(l=>l.nofollow&&isInt(l.href)).map(l=>[l.href,l.text]));break;
+   case 'Alt text':T(['Image','Alt'],x.imgs.filter(i=>i.alt===null||i.alt==='').map(i=>[i.src,i.alt===null?'No alt attribute':'Empty alt=""']));break;
+   case 'Width and height set':T(['Image','Alt text','Width','Height'],x.imgs.filter(i=>!i.w||!i.h).map(i=>[i.src,i.alt||'',i.w||'Missing',i.h||'Missing']));break;
+   case 'Image size':T(['Image','Size','Alt text'],x.imgs.filter(i=>{const r=R.chk&&R.chk.get(i.src);return r&&r.size>102400}).map(i=>[i.src,Math.round(R.chk.get(i.src).size/1024)+' KB',i.alt||'']).sort((a,b)=>parseInt(b[1])-parseInt(a[1])));break;
+   case 'Broken images':T(['Image','Status','Alt text'],x.imgs.filter(i=>paBroken(R.chk&&R.chk.get(i.src))).map(i=>[i.src,st(i.src),i.alt||'']));break;
+   case 'Structured data':T(['Schema type'],p.types.map(t=>[t]));break;
+   case 'Open Graph tags':{const miss=[];if(!x.og.title)miss.push('<meta property="og:title" content="'+(p.titles[0]||'Page title')+'">');if(!x.og.desc)miss.push('<meta property="og:description" content="'+(p.descs[0]||'Short summary')+'">');if(!x.og.image)miss.push('<meta property="og:image" content="https://'+host+'/path-to-1200x630-image.jpg">');if(miss.length)c.code=miss.join('\n');break}
+   case 'Mixed content':T(['HTTP resource'],(x.mixedList||[]).map(u=>[u]));break;
+   case 'Viewport':if(c.s!=='ok')c.code='<meta name="viewport" content="width=device-width, initial-scale=1">';break;
+   case 'Charset':if(c.s!=='ok')c.code='<meta charset="utf-8">';break;
+   case 'HTML lang':if(c.s!=='ok')c.code='<html lang="en">';break;
+   case 'Hreflang':T(['Language','URL'],p.hreflang.map(h=>[h.lang,h.href]));break;
+   case 'Performance score':{const a=((R.psi||{}).lighthouseResult||{}).audits||{};const op=Object.values(a).filter(z=>z&&z.details&&z.details.type==='opportunity'&&z.numericValue>100).sort((m,n)=>n.numericValue-m.numericValue).slice(0,8);
+    T(['Opportunity','Possible saving'],op.map(z=>[z.title,(z.numericValue/1000).toFixed(1)+' s']));break}
+  }
+ });
+}
+function paRowsHTML(list,ico,pre){return list.map((c,i)=>{const has=c.s!=='ok'&&(c.why||c.items||c.found||c.code)||(c.items&&c.s==='ok');const id=pre+i;
+ return `<tr${has?` data-pad="${id}" style="cursor:pointer"`:''}><td style="width:90px">${ico[c.s]}</td><td style="width:210px"><b>${esc(c.n)}</b>${has?`<br><span class="pa-more" style="font-size:12px;color:var(--p,#5B3FD0)">▸ ${c.s==='ok'?'Show list':'Details and how to fix'}${c.items?' ('+c.items.rows.length+')':''}</span>`:''}</td><td style="word-break:break-word">${esc(c.d)}${c.fix&&c.s!=='ok'?`<br><span class="sub">${esc(c.fix)}</span>`:''}</td></tr>`+
+ (has?`<tr data-padb="${id}" hidden><td colspan="3" style="background:#F8F7FD;padding:14px 16px">${paDetailHTML(c)}</td></tr>`:'')}).join('')}
+function paDetailHTML(c){
+ return `${c.found?`<p style="margin:0 0 10px;white-space:pre-wrap"><b>What we found</b><br>${esc(c.found)}</p>`:''}
+ ${c.items?`<div class="tw" style="max-height:340px;overflow:auto;margin-bottom:10px;background:#fff"><table class="t"><thead><tr>${c.items.cols.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.items.rows.slice(0,300).map(r=>`<tr>${r.map(v=>`<td style="word-break:break-word">${esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${c.items.rows.length>300?`<p class="sub">Showing 300 of ${c.items.rows.length}. Use Checks CSV for all.</p>`:''}`:''}
+ ${c.why&&c.s!=='ok'?`<p style="margin:0 0 8px"><b>Why it matters</b><br>${esc(c.why)}</p>`:''}
+ ${c.steps&&c.s!=='ok'?`<b>How to fix</b><ol style="margin:4px 0 8px;padding-left:20px;line-height:1.7">${c.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}
+ ${c.code?`<b>Code to add</b><pre class="mono" style="white-space:pre-wrap;background:#fff;border:1px solid #E6E3F3;border-radius:8px;padding:8px;font-size:12px;margin-top:4px">${esc(c.code)}</pre>`:''}`}
 </script>
 <script>
 (function(){const input=document.getElementById('toolFilter'),menu=document.getElementById('menu'),side=document.getElementById('side'),toggle=document.getElementById('menubtn');
