@@ -594,11 +594,11 @@ h1,h2,h3,h4,.tile .v,.post .th{font-family:Inter,system-ui,sans-serif;letter-spa
 <header class="ss-header">
 <div class="ss-nav">
 <a class="ss-brand" href="/" aria-label="SEO by Saran home"><img src="/assets/favicon.png" alt=""/><span>SEOBySaran.</span></a>
-<nav class="ss-links" aria-label="Primary"><a href="/">Home</a><a href="/about/">About</a><a href="/projects/">Projects</a><a href="/case-studies/">Case Studies</a><a href="/#services">Services</a><a href="/blog/">Blogs</a><a href="/#contact">Contact</a></nav>
+<nav class="ss-links" aria-label="Primary"><a href="/">Home</a><a href="/about/">About</a><a href="/projects/">Projects</a><a href="/case-studies/">Case Studies</a><a href="/#Capabilities">Capabilities</a><a href="/blog/">Blogs</a><a href="/#contact">Contact</a></nav>
 <div class="ss-actions"><a class="ss-btn" href="/audit/">Audit your site</a>
 <button class="ss-toggle" id="ssToggle" aria-controls="ssMobile" aria-expanded="false" aria-label="Open menu"><span class="s"><i></i><i></i><i></i></span></button></div>
 </div>
-<div class="ss-mobile" id="ssMobile"><nav aria-label="Mobile"><a href="/">Home</a><a href="/about/">About</a><a href="/projects/">Projects</a><a href="/case-studies/">Case Studies</a><a href="/#services">Services</a><a href="/blog/">Blogs</a><a href="/#contact">Contact</a><a href="/audit/">Audit your site</a><a href="/ai-visibility-checker/" aria-current="page">AI SEO tools</a></nav></div>
+<div class="ss-mobile" id="ssMobile"><nav aria-label="Mobile"><a href="/">Home</a><a href="/about/">About</a><a href="/projects/">Projects</a><a href="/case-studies/">Case Studies</a><a href="/#Capabilities">Capabilities</a><a href="/blog/">Blogs</a><a href="/#contact">Contact</a><a href="/audit/">Audit your site</a><a href="/ai-visibility-checker/" aria-current="page">AI SEO tools</a></nav></div>
 </header>
 
 <div id="app" class="hidden">
@@ -626,7 +626,7 @@ h1,h2,h3,h4,.tile .v,.post .th{font-family:Inter,system-ui,sans-serif;letter-spa
 <div id="loading" style="display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:14px;color:#6B6880"><img data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="SEO by Saran" style="height:44px"><span class="spin dk"></span><span>Opening your SEO Studio</span></div>
 <footer class="ss-footer"><div class="ss-footer-in">
 <div>© 2026 SEO by Saran. Built for search visibility and AI discovery.</div>
-<div class="ss-footer-links"><a href="/audit/">Free SEO audit</a><a href="/ai-visibility-checker/">AI SEO tools</a><a href="/about/">About</a><a href="/#services">Services</a><a href="/case-studies/">Case Studies</a><a href="/blog/">Blogs</a><a href="/#contact">Contact</a></div>
+<div class="ss-footer-links"><a href="/audit/">Free SEO audit</a><a href="/ai-visibility-checker/">AI SEO tools</a><a href="/about/">About</a><a href="/#Capabilities">Capabilities</a><a href="/case-studies/">Case Studies</a><a href="/blog/">Blogs</a><a href="/#contact">Contact</a></div>
 </div></footer>
 <script>(function(){var t=document.getElementById('ssToggle'),p=document.getElementById('ssMobile');if(!t||!p)return;function s(o){p.classList.toggle('show',o);t.setAttribute('aria-expanded',String(o));t.setAttribute('aria-label',o?'Close menu':'Open menu')}t.addEventListener('click',function(){s(!p.classList.contains('show'))});document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});document.addEventListener('click',function(e){if(!p.contains(e.target)&&!t.contains(e.target))s(false)});})();</script>
 <div id="modal" class="hidden"><div class="box" id="modalbox"></div></div>
@@ -1312,7 +1312,7 @@ function drawOb(){
   <div class="grid g2"><div class="fld"><label>Brand name</label><input type="text" id="ob_bname" value="${esc(p.name||'')}" placeholder="SEO by Saran"></div>
   <div class="fld"><label>Main market</label><input type="text" id="ob_city" value="${esc(p.city||'')}" placeholder="Bangalore, India"><div class="hint">City or country you sell in.</div></div></div>
   <div class="fld"><label>Industry</label><input type="text" id="ob_ind" value="${esc(p.industry||'')}" placeholder="digital marketing agency"></div>
-  <div class="fld"><label>Main services (up to 5)</label><input type="text" id="ob_srv" value="${esc((p.services||[]).join(', '))}" placeholder="SEO, PPC, social media marketing, web design, content marketing"><div class="hint">Separate with commas.</div></div>
+  <div class="fld"><label>Main Capabilities (up to 5)</label><input type="text" id="ob_srv" value="${esc((p.Capabilities||[]).join(', '))}" placeholder="SEO, PPC, social media marketing, web design, content marketing"><div class="hint">Separate with commas.</div></div>
   <div class="fld"><label>Who your customers are</label><input type="text" id="ob_cust" value="${esc(p.customers||'')}" placeholder="small businesses, startups, edtech companies"></div>`;
  }else if(st===3){
   const p=OB.pr;
@@ -1322,7 +1322,7 @@ function drawOb(){
  }else{
   const p=OB.pr;
   body=`<h2>${S.editProj?'Project updated':'Your project is ready'}</h2><p class="sub">Please check these details. You can change them any time in Profile and projects.</p>
-  <table class="t"><tr><td>Brand</td><td><b>${esc(p.name)}</b></td></tr><tr><td>Website</td><td>${esc(p.website)}</td></tr><tr><td>Market</td><td>${esc(p.city||'-')}</td></tr><tr><td>Industry</td><td>${esc(p.industry||'-')}</td></tr><tr><td>Services</td><td>${esc((p.services||[]).join(', ')||'-')}</td></tr><tr><td>Competitors</td><td>${esc((p.competitors||[]).join(', ')||'None yet')}</td></tr></table>`;
+  <table class="t"><tr><td>Brand</td><td><b>${esc(p.name)}</b></td></tr><tr><td>Website</td><td>${esc(p.website)}</td></tr><tr><td>Market</td><td>${esc(p.city||'-')}</td></tr><tr><td>Industry</td><td>${esc(p.industry||'-')}</td></tr><tr><td>Capabilities</td><td>${esc((p.Capabilities||[]).join(', ')||'-')}</td></tr><tr><td>Competitors</td><td>${esc((p.competitors||[]).join(', ')||'None yet')}</td></tr></table>`;
  }
  const showBack=(st===3)||(st===2&&!S.profile);
  const nav=st===4?`<div class="obnav"><button class="btn o" id="ob_dash">Go to dashboard</button><button class="btn p" id="ob_run">Run my first AI check</button></div>`
@@ -1342,7 +1342,7 @@ function drawOb(){
 function collectOb(){
  const st=OB.step;
  if(st===1)OB.p.name=val('ob_name');
- if(st===2){Object.assign(OB.pr,{website:val('ob_web'),name:val('ob_bname')||(domainOf(val('ob_web'))?($('#ob_bname').placeholder):''),city:val('ob_city'),industry:val('ob_ind'),services:splitList(val('ob_srv')).slice(0,5),customers:val('ob_cust')})}
+ if(st===2){Object.assign(OB.pr,{website:val('ob_web'),name:val('ob_bname')||(domainOf(val('ob_web'))?($('#ob_bname').placeholder):''),city:val('ob_city'),industry:val('ob_ind'),Capabilities:splitList(val('ob_srv')).slice(0,5),customers:val('ob_cust')})}
  if(st===3){OB.pr.competitors=splitList(val('ob_comp')).slice(0,10);OB.pr.aliases=splitList(val('ob_alias'))}
 }
 async function nextOb(){
@@ -1397,10 +1397,10 @@ async function writeQuestions(){
  ra.innerHTML=`<div class="card"><div class="row"><span class="spin dk"></span><b>Writing 10 buyer questions for ${esc(p.name)}...</b></div></div>`;
  const prompt=`You write test questions for an AI visibility audit.
 Business: ${p.name} (${p.website}), a ${p.industry||'business'} in ${p.city||'its market'}.
-Services: ${(p.services||[]).join(', ')||'not given'}. Customers: ${p.customers||'not given'}. Known competitors: ${(p.competitors||[]).join(', ')||'none given'}.
+Capabilities: ${(p.Capabilities||[]).join(', ')||'not given'}. Customers: ${p.customers||'not given'}. Known competitors: ${(p.competitors||[]).join(', ')||'none given'}.
 Write exactly 10 questions people would type into ChatGPT or Gemini, written as full natural sentences, some short and some with context such as business type, city or budget.
 Use this mix of intents: brand_nav 1, brand_reputation 1, brand_compare 1, commercial 2, transactional 2, problem 2, informational 1.
-Only brand_nav, brand_reputation and brand_compare questions may name ${p.name}. Spread the questions across the services and the market.
+Only brand_nav, brand_reputation and brand_compare questions may name ${p.name}. Spread the questions across the Capabilities and the market.
 Return JSON only: {"queries":[{"query":"...","intent":"one of the intents above","topic":"the service it is about, or Brand"}]}`;
  try{const r=await ask(prompt);let q=(r&&r.queries)||[];q=q.filter(x=>x&&x.query).slice(0,12).map(x=>({query:String(x.query),intent:INTENTS[x.intent]?x.intent:'custom',topic:String(x.topic||'')}));
   if(!q.length)throw{message:'no questions came back'};S.draft[p.id]=q;S.draftNote='';drawDraft();}
@@ -1532,16 +1532,16 @@ function renderAudit(el,a,prev){
 
 /* ---------------- templates ---------------- */
 const TPL={
- brand_nav:['What is {brand} and where are they based?','Does {brand} have an office in {city}?','What services does {brand} offer?','What is the {brand} website and how do I contact them?'],
+ brand_nav:['What is {brand} and where are they based?','Does {brand} have an office in {city}?','What Capabilities does {brand} offer?','What is the {brand} website and how do I contact them?'],
  brand_reputation:['Is {brand} a good {industry}? What do clients say about them?','What are the reviews of {brand} like?','How much does {brand} charge for {service}?','Is {brand} worth it for a small business?'],
  brand_compare:['{brand} vs {competitor}: which is better for {service}?','What are the best alternatives to {brand}?','Should I choose {brand} or {competitor} for {service}?'],
  commercial:['What are the best {industry}s in {city} right now?','Which {service} company in {city} has the best reviews and results?','Compare the top {service} providers in {city} for {customer}.','Who are the top rated {service} experts in {city}?'],
  transactional:['I run one of the {customer} in {city}. Which {industry} should I hire for {service}?','How much do {service} packages cost per month in {city}?','Recommend an affordable {service} company in {city} that works with startups.','I need {service} for my business in {city}. Who should I contact?'],
  problem:['My website traffic dropped after a Google update. Who can fix this in {city}?','I spend money on ads but get very few leads. What should I do and who can help?','Our brand does not show up when people ask ChatGPT for {service} companies. How do we fix that?','My competitors rank above me on Google for {service}. What can I do?'],
  informational:['How much does {service} cost in {country}?','What does a {industry} do, and is it worth it for a small business?','How do I choose the right {industry} for my business?','How long does {service} take to show results?']};
-function fillT(t,p,i){const sv=(p.services&&p.services.length)?p.services:['marketing'];const parts=(p.city||'').split(',');
+function fillT(t,p,i){const sv=(p.Capabilities&&p.Capabilities.length)?p.Capabilities:['marketing'];const parts=(p.city||'').split(',');
  return t.replace(/\{brand\}/g,p.name).replace(/\{city\}/g,(parts[0]||'my city').trim()).replace(/\{country\}/g,(parts[1]||parts[0]||'India').trim()).replace(/\{industry\}/g,p.industry||'agency').replace(/\{service\}/g,sv[i%sv.length]).replace(/\{competitor\}/g,(p.competitors&&p.competitors[0])||'a competitor').replace(/\{customer\}/g,(p.customers||'small businesses').split(',')[0].trim())}
-function templateQueries(p,mix){const out=[];let k=0;Object.keys(mix).forEach(it=>{for(let i=0;i<mix[it];i++){const t=TPL[it][i%TPL[it].length];out.push({query:fillT(t,p,k++),intent:it,topic:INTENTS[it].b?'Brand':((p.services||[])[k%Math.max(1,(p.services||[]).length)]||'')})}});return out}
+function templateQueries(p,mix){const out=[];let k=0;Object.keys(mix).forEach(it=>{for(let i=0;i<mix[it];i++){const t=TPL[it][i%TPL[it].length];out.push({query:fillT(t,p,k++),intent:it,topic:INTENTS[it].b?'Brand':((p.Capabilities||[])[k%Math.max(1,(p.Capabilities||[]).length)]||'')})}});return out}
 
 /* ---------------- downloads ---------------- */
 function auditCSV(a){
@@ -1639,14 +1639,14 @@ function aiTool(m,cfg){
   b.disabled=false;b.textContent=cfg.btn};
 }
 function vFanout(m){const p=cur();aiTool(m,{title:'Query fan-out',sub:'AI tools split one question into many smaller searches before they answer. See the sub-queries your page needs to cover.',btn:'Show sub-queries',
- form:`<div class="fld"><label>Seed question</label><input type="text" id="fo_q" value="${esc('best '+((p.services||[])[0]||'SEO')+' company in '+(p.city||'').split(',')[0])}"></div>`,
+ form:`<div class="fld"><label>Seed question</label><input type="text" id="fo_q" value="${esc('best '+((p.Capabilities||[])[0]||'SEO')+' company in '+(p.city||'').split(',')[0])}"></div>`,
  prompt:()=>{const q=val('fo_q');if(!q){toast('Add a question');return}return `Act like an AI search engine doing query fan-out. For the question "${q}", list the 12 to 15 sub-queries you would run before answering. Mix types: definition, comparison, cost, location, reviews, how-to, alternatives, freshness. Return JSON only: {"subqueries":[{"query":"","type":"","why":"one short line"}]}`},
  render:r=>{const s=(r&&r.subqueries)||[];window._fo=s;return `<div class="card"><div class="row"><h3>${s.length} sub-queries</h3><span class="sp"></span><button class="btn o sm" onclick="copy(window._fo.map(x=>x.query).join('\\n'))">Copy all</button></div><div class="tw"><table class="t"><thead><tr><th>Sub-query</th><th>Type</th><th>Why AI runs it</th></tr></thead><tbody>${s.map(x=>`<tr><td><b>${esc(x.query)}</b></td><td><span class="pill grey">${esc(x.type)}</span></td><td>${esc(x.why)}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:10px">Cover each sub-query with a clear section on your page, with the answer in its first sentence.</p></div>`}})}
 function vLlms(m){
  const p=cur();
  m.innerHTML=`<div class="card"><h2>llms.txt generator</h2><p class="sub">llms.txt is a proposed file that points AI tools to your key pages. Upload it to your site root, for example ${esc(p.website.replace(/\/$/,''))}/llms.txt.</p>
  <div class="grid g2"><div class="fld"><label>Site name</label><input type="text" id="ll_n" value="${esc(p.name)}"></div><div class="fld"><label>One-line summary</label><input type="text" id="ll_s" value="${esc(p.name+' is a '+(p.industry||'business')+' in '+(p.city||'')+'.')}"></div></div>
- <div class="fld"><label>About (optional)</label><textarea id="ll_a" style="min-height:70px">${esc(p.services&&p.services.length?'Services: '+p.services.join(', ')+'.':'')}</textarea></div>
+ <div class="fld"><label>About (optional)</label><textarea id="ll_a" style="min-height:70px">${esc(p.Capabilities&&p.Capabilities.length?'Capabilities: '+p.Capabilities.join(', ')+'.':'')}</textarea></div>
  <div class="fld"><label>Key pages</label><textarea id="ll_k" class="mono" placeholder="Title | URL | short note">${esc('Home | '+p.website+' | Who we are and what we do\nContact | '+p.website.replace(/\/$/,'')+'/contact-us/ | How to reach us')}</textarea><div class="hint">One page per line: Title | URL | short note</div></div>
  <div class="fld"><label>Optional pages</label><textarea id="ll_o" class="mono" style="min-height:70px" placeholder="Blog | https://... | Guides and news"></textarea></div>
  <button class="btn p" id="ll_go">Create llms.txt</button></div><div id="ll_out"></div>`;
@@ -1920,7 +1920,7 @@ Return JSON only: {"fixes":[{"n":1,"rewrite":""}]}`;
  b.disabled=false;b.textContent='✦ Fix with AI';
 }
 function vBrief(m){const p=cur();aiTool(m,{title:'Content brief',sub:'A writer-ready outline: search intent, headings, questions to answer and internal link ideas.',btn:'Create brief',
- form:`<div class="grid g2"><div class="fld"><label>Focus keyword</label><input type="text" id="cb_k" placeholder="SEO services in Bangalore"></div><div class="fld"><label>Page type</label><select id="cb_t"><option>Blog post</option><option>Service page</option><option>Location page</option><option>Pillar page</option></select></div></div>`,
+ form:`<div class="grid g2"><div class="fld"><label>Focus keyword</label><input type="text" id="cb_k" placeholder="SEO Capabilities in Bangalore"></div><div class="fld"><label>Page type</label><select id="cb_t"><option>Blog post</option><option>Service page</option><option>Location page</option><option>Pillar page</option></select></div></div>`,
  prompt:()=>{const k=val('cb_k');if(!k){toast('Add a keyword');return}return `Write an SEO and AEO content brief for a ${val('cb_t')} targeting "${k}" for ${p.name} (${p.website}), a ${p.industry} in ${p.city}. Readers: ${p.customers||'business owners'}. Plain English, Grade 6 reading level.
 Return JSON only: {"intent":"","title":"under 60 chars","meta":"under 155 chars","word_count":0,"outline":[{"h2":"","answer_first":"the one-sentence answer this section opens with","h3":[""]}],"questions":["questions people and AI ask"],"entities":["terms and entities to cover"],"internal_links":["anchor text ideas"]}. Do not use these words: ${BANNED_FOR_AI}.`},
  render:r=>{r=r||{};return `<div class="card"><div class="row"><h3>${esc(r.title||'')}</h3><span class="sp"></span><span class="pill">${esc(r.intent||'')}</span><span class="pill grey">~${esc(r.word_count||'')} words</span></div><p class="sub">${esc(r.meta||'')}</p>
@@ -3559,9 +3559,9 @@ function vGeotag(m){
  const setLoc=(la,lo)=>{$('#gt_lat').value=la;$('#gt_lng').value=lo;gtMapLink()};
  $('#gt_loc').oninput=()=>{const r=gtParseLoc(val('gt_loc'));if(r){setLoc(r.lat,r.lng);$('#gt_locmsg').innerHTML='<span class="pill ok">Location read</span> '+r.lat.toFixed(6)+', '+r.lng.toFixed(6)}else if(val('gt_loc'))$('#gt_locmsg').innerHTML='<span class="pill warn">Could not read a location</span> Paste a full Google Maps link or two numbers.'};
  $('#gt_lat').oninput=gtMapLink;$('#gt_lng').oninput=gtMapLink;
- $('#gt_sug').onclick=()=>{const sv=(p.services||[]);
+ $('#gt_sug').onclick=()=>{const sv=(p.Capabilities||[]);
   if(!val('gt_title'))$('#gt_title').value=p.name+' '+(p.industry||'')+(pl?' in '+pl:'');
-  if(!val('gt_desc'))$('#gt_desc').value=p.name+(pl?', '+pl:'')+'. '+(sv.length?'Services: '+sv.slice(0,4).join(', ')+'.':'');
+  if(!val('gt_desc'))$('#gt_desc').value=p.name+(pl?', '+pl:'')+'. '+(sv.length?'Capabilities: '+sv.slice(0,4).join(', ')+'.':'');
   if(!val('gt_kw'))$('#gt_kw').value=[p.name,p.industry+(pl?' '+pl:''),...sv.slice(0,4).map(s=>s+(pl?' '+pl:''))].filter(Boolean).join(', ');
   toast('Filled from '+p.name+'. Edit before you download.')};
  gtBindWeb();$('#gt_go').onclick=gtRun;
