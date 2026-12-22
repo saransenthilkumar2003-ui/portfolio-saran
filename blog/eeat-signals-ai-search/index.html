@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>E-E-A-T in SEO: Why Trust Matters More Than Ever in the AI Search Era | SEOBySaran</title>
+  <title>E-E-A-T in SEO: Why Trust Matters More Than Ever in the AI Search Era | SEObySaran</title>
   <meta name="description" content="Why E-E-A-T matters in AI-powered search, and how to demonstrate real experience, expertise, authority and trust through practical content." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Saran Senthilkumar" />
@@ -60,6 +60,35 @@
         "publisher": { "@id": "https://seobysaran.in/#person" },
         "articleSection": "SEO & AI search",
         "inLanguage": "en-IN"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is E-E-A-T a Google ranking factor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Google does not use it as a single ranking factor. Its systems use many signals to identify helpful and reliable content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AI-written content show E-E-A-T?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. AI can assist with writing. Review the facts, add real examples and take responsibility for the published content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does adding an author bio improve E-E-A-T?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An accurate author bio can help readers understand who wrote the article. It cannot replace reliable information or first-hand evidence."
+            }
+          }
+        ]
       }
     ]
   }
@@ -507,6 +536,46 @@
     }
     .prose tbody tr:last-child td { border-bottom: 0; }
 
+    /* FAQ Accordions */
+    .prose details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      background: #fff;
+      transition: border-color 0.15s ease;
+    }
+    .prose details[open] {
+      border-color: #d0c7e0;
+      background: #fdfcff;
+    }
+    .prose summary {
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .prose summary::-webkit-details-marker { display: none; }
+    .prose summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 500;
+      line-height: 1;
+    }
+    .prose details[open] summary::after { content: "–"; }
+    .prose details p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 10px 0 0;
+      line-height: 1.65;
+    }
+
     /* Author Box */
     .author-box {
       margin-top: 48px;
@@ -951,19 +1020,20 @@
             </div>
           </section>
 
-          <section id="faq-ranking">
-            <h2>Is E-E-A-T a Google ranking factor?</h2>
-            <p>No. Google does not use it as a single ranking factor. Its systems use many signals to identify helpful and reliable content.</p>
-          </section>
-
-          <section id="faq-ai">
-            <h2>Can AI-written content show E-E-A-T?</h2>
-            <p>Yes. AI can assist with writing. Review the facts, add real examples and take responsibility for the published content.</p>
-          </section>
-
-          <section id="faq-author">
-            <h2>Does adding an author bio improve E-E-A-T?</h2>
-            <p>An accurate author bio can help readers understand who wrote the article. It cannot replace reliable information or first-hand evidence.</p>
+          <section id="faqs">
+            <h2>Frequently Asked Questions</h2>
+            <details>
+              <summary>Is E-E-A-T a Google ranking factor?</summary>
+              <p>No. Google does not use it as a single ranking factor. Its systems use many signals to identify helpful and reliable content.</p>
+            </details>
+            <details>
+              <summary>Can AI-written content show E-E-A-T?</summary>
+              <p>Yes. AI can assist with writing. Review the facts, add real examples and take responsibility for the published content.</p>
+            </details>
+            <details>
+              <summary>Does adding an author bio improve E-E-A-T?</summary>
+              <p>An accurate author bio can help readers understand who wrote the article. It cannot replace reliable information or first-hand evidence.</p>
+            </details>
           </section>
 
           <section id="final-thoughts">
@@ -1013,9 +1083,7 @@
               <li><a href="#indexing">Does weak E-E-A-T cause crawled but not indexed?</a></li>
               <li><a href="#framework">How do I check content before publishing?</a></li>
               <li><a href="#business">How can businesses show E-E-A-T on their websites?</a></li>
-              <li><a href="#faq-ranking">Is E-E-A-T a Google ranking factor?</a></li>
-              <li><a href="#faq-ai">Can AI-written content show E-E-A-T?</a></li>
-              <li><a href="#faq-author">Does adding an author bio improve E-E-A-T?</a></li>
+              <li><a href="#faqs">FAQs</a></li>
               <li><a href="#final-thoughts">Give readers a reason to choose your content</a></li>
               <li><a href="#references">References</a></li>
             </ol>
