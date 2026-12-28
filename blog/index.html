@@ -24,106 +24,132 @@
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://seobysaran.in/#person",
-        "name": "Saran Senthilkumar",
-        "url": "https://seobysaran.in/about/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://seobysaran.in/#person",
+      "name": "Saran Senthilkumar",
+      "url": "https://seobysaran.in/about/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://seobysaran.in/#website",
+      "url": "https://seobysaran.in/",
+      "name": "SEO by Saran",
+      "publisher": {
+        "@id": "https://seobysaran.in/#person"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://seobysaran.in/#website",
-        "url": "https://seobysaran.in/",
-        "name": "SEO by Saran",
-        "publisher": { "@id": "https://seobysaran.in/#person" },
-        "inLanguage": "en-IN"
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://seobysaran.in/blog/#webpage",
+      "url": "https://seobysaran.in/blog/",
+      "name": "SEO insights and articles",
+      "description": "Practical articles on SEO, AI search, content strategy and technical SEO by Saran Senthilkumar.",
+      "isPartOf": {
+        "@id": "https://seobysaran.in/#website"
       },
-      {
-        "@type": "CollectionPage",
-        "@id": "https://seobysaran.in/blog/#webpage",
-        "url": "https://seobysaran.in/blog/",
-        "name": "SEO insights and articles",
-        "description": "Practical articles on SEO, AI search, content strategy and technical SEO by Saran Senthilkumar.",
-        "isPartOf": { "@id": "https://seobysaran.in/#website" },
-        "author": { "@id": "https://seobysaran.in/#person" },
-        "breadcrumb": { "@id": "https://seobysaran.in/blog/#breadcrumb" },
-        "mainEntity": { "@id": "https://seobysaran.in/blog/#articles" },
-        "inLanguage": "en-IN"
+      "author": {
+        "@id": "https://seobysaran.in/#person"
       },
-      {
-        "@type": "ItemList",
-        "@id": "https://seobysaran.in/blog/#articles",
-        "numberOfItems": 9,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Crawled – Currently Not Indexed: How to Find and Fix the Problem",
-            "url": "https://seobysaran.in/blog/crawled-currently-not-indexed/index.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Google Search Year in Review 2026: Major SEO Updates and What Comes Next",
-            "url": "https://seobysaran.in/blog/google-search-year-review-2026/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "E-E-A-T in SEO: Why Trust Matters More Than Ever in the AI Search Era",
-            "url": "https://seobysaran.in/blog/eeat-signals-ai-search/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Blogs, FAQs or Comparisons? The Format Isn’t the Real Problem",
-            "url": "https://seobysaran.in/blog/blogs-faqs-comparisons/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "The Hidden Trick of Google Search Console",
-            "url": "https://seobysaran.in/blog/google-search-console-content-opportunities/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "name": "Topic Clusters and Topical Authority: A Better Way to Plan Content?",
-            "url": "https://seobysaran.in/blog/topic-clusters-content-funnel/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 7,
-            "name": "Internal Linking: Do You Know Which Pages to Connect?",
-            "url": "https://seobysaran.in/blog/internal-linking-strategy/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 8,
-            "name": "TOFU, MOFU, BOFU: Is Your Content Bringing Customers Closer?",
-            "url": "https://seobysaran.in/blog/tofu-mofu-bofu-content/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 9,
-            "name": "We Have a Website and Post Content. So Why Do We Need SEO?",
-            "url": "https://seobysaran.in/blog/why-businesses-need-seo/"
-          }
-        ]
+      "breadcrumb": {
+        "@id": "https://seobysaran.in/blog/#breadcrumb"
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://seobysaran.in/blog/#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://seobysaran.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://seobysaran.in/blog/" }
-        ]
-      }
-    ]
-  }
+      "mainEntity": {
+        "@id": "https://seobysaran.in/blog/#articles"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://seobysaran.in/blog/#articles",
+      "numberOfItems": 10,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "How I Used Google Search Console Regex to Find Hidden SEO Opportunities",
+          "url": "https://seobysaran.in/blog/google-search-console-regex-seo-opportunities/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Crawled – Currently Not Indexed: How to Find and Fix the Problem",
+          "url": "https://seobysaran.in/blog/crawled-currently-not-indexed/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Google Search Year in Review 2026: Major SEO Updates and What Comes Next",
+          "url": "https://seobysaran.in/blog/google-search-year-review-2026/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "E-E-A-T in SEO: Why Trust Matters More Than Ever in the AI Search Era",
+          "url": "https://seobysaran.in/blog/eeat-signals-ai-search/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Blogs, FAQs or Comparisons? The Format Isn’t the Real Problem",
+          "url": "https://seobysaran.in/blog/blogs-faqs-comparisons/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "The Hidden Trick of Google Search Console",
+          "url": "https://seobysaran.in/blog/google-search-console-content-opportunities/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Topic Clusters and Topical Authority: A Better Way to Plan Content?",
+          "url": "https://seobysaran.in/blog/topic-clusters-content-funnel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Internal Linking: Do You Know Which Pages to Connect?",
+          "url": "https://seobysaran.in/blog/internal-linking-strategy/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "TOFU, MOFU, BOFU: Is Your Content Bringing Customers Closer?",
+          "url": "https://seobysaran.in/blog/tofu-mofu-bofu-content/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "We Have a Website and Post Content. So Why Do We Need SEO?",
+          "url": "https://seobysaran.in/blog/why-businesses-need-seo/"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://seobysaran.in/blog/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://seobysaran.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://seobysaran.in/blog/"
+        }
+      ]
+    }
+  ]
+}
   </script>
   <style>
     :root {
@@ -226,7 +252,7 @@
     .grid-card .meta-row { margin-bottom: 10px; gap: 10px; }
     .grid-title { font-size: 18px; font-weight: 700; line-height: 1.32; letter-spacing: -.02em; margin-bottom: 8px; }
     .grid-card .card-desc { font-size: 14px; line-height: 1.55; margin-bottom: 14px; flex: 1; }
-    .grid-card[hidden] { display: none !important; }
+    .grid-card[hidden], .featured-card[hidden] { display: none !important; }
     #empty { padding: 32px 0; color: var(--ink-meta); text-align: center; }
 
     .cta-band { margin-top: 72px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 32px; text-align: center; }
@@ -299,25 +325,25 @@
         <div class="search-wrap">
           <label for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search articles</label>
           <input id="search" type="search" placeholder="Search by topic or keyword" />
-          <span id="count" aria-live="polite">9 articles</span>
+          <span id="count" aria-live="polite">10 articles</span>
         </div>
       </div>
 
       <!-- Featured Lead Story -->
-      <a href="https://seobysaran.in/blog/crawled-currently-not-indexed/index.html" class="featured-card">
+      <a href="https://seobysaran.in/blog/google-search-console-regex-seo-opportunities/" class="featured-card" data-category="SEO research">
         <div class="thumb-wrap">
-          <img src="/blog/images/crawled-currently-not-indexed.webp" alt="Crawled, Not Indexed? Don't just add more words" width="855" height="455" />
+          <img src="/blog/images/google-search-console-regex-seo-opportunities.webp" alt="SEO specialist analysing conversational search queries using a regex filter on an illustrative search dashboard" width="855" height="455" fetchpriority="high" />
         </div>
         <div>
           <div class="meta-row">
-            <span class="cat-badge">Technical SEO</span>
-            <span class="date-label">December 21, 2026</span>
+            <span class="cat-badge">SEO research</span>
+            <span class="date-label">December 28, 2026</span>
           </div>
-          <h1 class="featured-title">Crawled – Currently Not Indexed: How to Find and Fix the Problem</h1>
-          <p class="card-desc">Learn how to diagnose Search Console indexing exclusions, separate thin intent from internal linking issues, and run a bulk audit before rewriting a single page.</p>
+          <h1 class="featured-title">How I Used Google Search Console Regex to Find Hidden SEO Opportunities</h1>
+          <p class="card-desc">See how I used a simple regex filter to uncover longer search queries, identify content gaps and find opportunities for SEO and AI search.</p>
           <div class="tag-row">
-            <span class="tag">Indexing</span>
-            <span class="tag">Search Console</span>
+            <span class="tag">GSC Regex</span>
+            <span class="tag">Content gaps</span>
           </div>
         </div>
       </a>
@@ -328,6 +354,22 @@
 
       <!-- 3-Column Blog Index Grid -->
       <section class="grid-3" id="articles">
+        <a href="https://seobysaran.in/blog/crawled-currently-not-indexed/index.html" class="grid-card" data-category="Technical SEO">
+          <div class="thumb-wrap">
+            <img src="/blog/images/crawled-currently-not-indexed.webp" alt="Crawled, Not Indexed? Don't just add more words" width="855" height="455" loading="lazy" />
+          </div>
+            <div class="meta-row">
+              <span class="cat-badge">Technical SEO</span>
+              <span class="date-label">December 21, 2026</span>
+            </div>
+            <h3 class="grid-title">Crawled – Currently Not Indexed: How to Find and Fix the Problem</h3>
+            <p class="card-desc">Learn how to diagnose Search Console indexing exclusions, separate thin intent from internal linking issues, and run a bulk audit before rewriting a single page.</p>
+            <div class="tag-row">
+              <span class="tag">Indexing</span>
+              <span class="tag">Search Console</span>
+            </div>
+        </a>
+
         <a href="https://seobysaran.in/blog/google-search-year-review-2026/" class="grid-card" data-category="SEO research">
           <div class="thumb-wrap light-bg">
             <img src="/blog/images/google-search-year-review-2026-cover.webp" alt="Search and AI infographic" width="1200" height="675" loading="lazy" />
@@ -510,7 +552,7 @@
         c.hidden = !(matchCat && matchText);
         if (!c.hidden) n++;
       });
-      const featuredMatch = (activeFilter === 'all' || activeFilter === 'Technical SEO') && (!q || featured.textContent.toLowerCase().includes(q));
+      const featuredMatch = (activeFilter === 'all' || activeFilter === featured.dataset.category) && (!q || featured.textContent.toLowerCase().includes(q));
       featured.hidden = !featuredMatch;
       const total = n + (featuredMatch ? 1 : 0);
       empty.hidden = total !== 0;
