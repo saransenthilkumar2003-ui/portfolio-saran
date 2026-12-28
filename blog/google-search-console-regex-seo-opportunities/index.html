@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google Search Console Regex for SEO Opportunities | SEOBySaran</title>
+  <meta name="description" content="Learn how I used Google Search Console regex to find long-tail queries, discover content gaps and identify opportunities for SEO and AI search." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Saran Senthilkumar" />
+  <link href="https://seobysaran.in/blog/google-search-console-regex-seo-opportunities/" rel="canonical" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="SEOBySaran" />
+  <meta property="og:title" content="Google Search Console Regex for SEO Opportunities" />
+  <meta property="og:description" content="Learn how I used Google Search Console regex to find long-tail queries, discover content gaps and identify opportunities for SEO and AI search." />
+  <meta property="og:url" content="https://seobysaran.in/blog/google-search-console-regex-seo-opportunities/" />
+  <meta property="og:image" content="https://seobysaran.in/blog/images/google-search-console-regex-seo-opportunities.webp" />
+  <meta property="og:image:width" content="855" />
+  <meta property="og:image:height" content="455" />
+  <meta property="og:image:alt" content="SEO specialist analysing conversational search queries on an illustrative search performance dashboard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://seobysaran.in/blog/images/google-search-console-regex-seo-opportunities.webp" />
+  <meta name="twitter:title" content="Google Search Console Regex for SEO Opportunities" />
+  <meta name="twitter:description" content="Learn how I used Google Search Console regex to find long-tail queries, discover content gaps and identify opportunities for SEO and AI search." />
+  <link href="https://seobysaran.in/assets/favicon.png" rel="icon" type="image/png" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #ffffff;
+      --paper-2: #faf9fc;
+      --ink: #141318;
+      --muted: #505050;
+      --muted-light: #6f6979;
+      --line: #e9e9e9;
+      --brand: #171717;
+      --accent: #6a43d0;
+      --accent-soft: #f1ecff;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; height: auto; }
+    button { font: inherit; }
+
+    /* Accessibility */
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 100;
+    }
+    .skip:focus { left: 16px; top: 16px; border-radius: 8px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Container */
+    .container, .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { background: #f5f5f5; }
+    .btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .btn.primary:hover { background: #2c2a35; }
+    .btn.small { min-height: 36px; padding: 0 16px; font-size: 12px; }
+
+    /* ================= NAVBAR (SEOBySaran Homepage) ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .nav-shell {
+      width: min(1440px, calc(100% - 64px));
+      height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.055em;
+      white-space: nowrap;
+    }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .brand span i { font-style: normal; color: inherit; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a { color: #3c3747; }
+    .nav-links a:hover, .nav-links a[aria-current="true"] {
+      color: #111;
+      font-weight: 600;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .menu-toggle .stack { display: grid; gap: 4px; }
+    .menu-toggle .stack span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #141318;
+      border-radius: 999px;
+    }
+    .mobile-panel {
+      display: none;
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 76px;
+      max-height: calc(100dvh - 90px);
+      overflow: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(36, 20, 77, 0.1);
+      padding: 16px;
+      z-index: 40;
+    }
+    .mobile-panel.show { display: block; }
+    .mobile-panel nav { display: grid; gap: 4px; }
+    .mobile-panel a {
+      padding: 12px 10px;
+      border-bottom: 1px solid #f2eff7;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .mobile-panel a:last-child { border-bottom: 0; }
+
+    /* ================= BLOG HEADER / HERO ================= */
+    .crumb {
+      font-size: 13px;
+      color: var(--muted-light);
+      padding: 28px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .crumb a { color: var(--muted); }
+    .crumb a:hover { color: var(--ink); text-decoration: underline; }
+    .crumb span[aria-current="page"] { color: var(--ink); font-weight: 500; }
+
+    .hero {
+      max-width: 820px;
+      margin-bottom: 32px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.8vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin: 0 0 16px;
+      color: #111;
+    }
+    .hero .lead {
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex: none;
+    }
+    .meta a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Circular Share Bar */
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .share-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6f6979;
+      margin-right: 4px;
+    }
+    .share-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .share-list a,
+    .share-list button {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #e6e1ee;
+      background: #ffffff;
+      color: #1c1726;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .share-list a:hover,
+    .share-list button:hover {
+      border-color: #6a43d0;
+      background: #faf8ff;
+      color: #6a43d0;
+      transform: translateY(-1px);
+    }
+    .share-list svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      display: block;
+    }
+    .share-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6a43d0;
+      margin-left: 4px;
+    }
+
+    /* ================= TWO-COLUMN ARTICLE LAYOUT ================= */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 48px;
+      align-items: start;
+      padding-bottom: 64px;
+    }
+
+    /* Cover Image */
+    .article-cover {
+      margin: 0 0 32px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #141318;
+    }
+    .article-cover img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= PROSE / TYPOGRAPHY ================= */
+    .prose {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #24212b;
+      min-width: 0;
+    }
+    .prose .intro {
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--ink);
+      font-weight: 500;
+      margin-top: 0;
+    }
+    .prose section {
+      scroll-margin-top: 96px;
+      margin-top: 40px;
+    }
+    .prose h2 {
+      font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #111;
+      margin: 44px 0 14px;
+      padding-top: 6px;
+    }
+    .prose h3 {
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #111;
+      margin: 28px 0 10px;
+    }
+    .prose h4 {
+      font-size: 16px;
+      line-height: 1.35;
+      color: #111;
+      margin: 22px 0 8px;
+    }
+    .prose p { margin: 0 0 16px; }
+    .prose a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .prose a:hover { opacity: 0.8; }
+    .prose ol, .prose ul {
+      margin: 14px 0 22px;
+      padding-left: 22px;
+    }
+    .prose li { margin-bottom: 8px; }
+    .prose strong { color: #111; }
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f4f1fa;
+      color: #3d2480;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Highlight / Callout Box */
+    .callout {
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--paper-2);
+      border-left: 4px solid var(--accent);
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 22px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+    .prose th {
+      background: #f5f2fa;
+      color: #2b2438;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e6e0f0;
+    }
+    .prose td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f0edf4;
+      vertical-align: top;
+      color: #332f3d;
+    }
+    .prose tbody tr:last-child td { border-bottom: 0; }
+
+    /* FAQ Accordions */
+    .prose details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      background: #fff;
+      transition: border-color 0.15s ease;
+    }
+    .prose details[open] {
+      border-color: #d0c7e0;
+      background: #fdfcff;
+    }
+    .prose summary {
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .prose summary::-webkit-details-marker { display: none; }
+    .prose summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 500;
+      line-height: 1;
+    }
+    .prose details[open] summary::after { content: "–"; }
+    .prose details p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 10px 0 0;
+      line-height: 1.65;
+    }
+
+    /* Author Box */
+    .author-box {
+      margin-top: 48px;
+      padding: 24px;
+      border-radius: 16px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .author-box .avatar { width: 64px; height: 64px; }
+    .author-box strong { display: block; font-size: 16px; margin-bottom: 4px; color: #111; }
+    .author-box p { font-size: 14px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
+    .author-box a { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .author-box a:hover { text-decoration: underline; }
+
+    /* ================= SIDEBAR (STICKY TOC + DARK CTA) ================= */
+    .side {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 18px;
+    }
+    .side .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .side h2 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #111;
+      margin: 0 0 14px;
+    }
+    .side ol {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .side ol a {
+      color: var(--muted);
+      transition: color 0.12s ease;
+    }
+    .side ol a:hover, .side ol a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Dark Side CTA Card */
+    .side .side-cta {
+      background: #141318;
+      border-color: #141318;
+      color: #fff;
+      padding: 24px;
+    }
+    .side .side-cta h2 {
+      color: #fff;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .side .side-cta p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0 0 16px;
+      line-height: 1.55;
+    }
+    .side .side-cta .btn {
+      width: 100%;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .side .side-cta .btn:hover { background: #5a35ba; }
+
+    /* ================= FOOTER (SEOBySaran Homepage) ================= */
+    .footer {
+      padding: 28px 0 48px;
+      color: var(--muted-light);
+      font-size: 14px;
+      border-top: 1px solid #f0f0f0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 1100px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+      .nav-shell { width: calc(100% - 40px); }
+    }
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .side {
+        position: static;
+        order: -1;
+      }
+    }
+    @media (max-width: 720px) {
+      .nav-shell { height: 64px; gap: 10px; width: calc(100% - 32px); }
+      .brand { font-size: 20px; }
+      .brand img { width: 22px; height: 22px; }
+      .nav-actions .btn { padding: 0 12px; min-height: 34px; }
+      .menu-toggle { width: 40px; height: 40px; }
+      .mobile-panel { top: 64px; }
+      .author-box { flex-direction: column; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .nav-actions .btn { font-size: 11px; padding: 0 10px; }
+      .brand { font-size: 18px; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How I Used Google Search Console Regex to Find Hidden SEO Opportunities", "description": "Learn how I used Google Search Console regex to find long-tail queries, discover content gaps and identify opportunities for SEO and AI search.", "author": {"@type": "Person", "name": "Saran Senthilkumar", "url": "https://seobysaran.in/about/"}, "publisher": {"@type": "Organization", "name": "SEOBySaran", "url": "https://seobysaran.in/"}, "datePublished": "2026-12-28", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://seobysaran.in/blog/google-search-console-regex-seo-opportunities/"}, "inLanguage": "en-IN", "articleSection": "SEO Experiments", "wordCount": 1604, "image": {"@type": "ImageObject", "url": "https://seobysaran.in/blog/images/google-search-console-regex-seo-opportunities.webp", "width": 855, "height": 455}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Navbar (SEOBySaran Homepage Style) -->
+  <header class="site-header">
+    <div class="nav-shell">
+      <a aria-label="SEO by Saran home" class="brand" href="https://seobysaran.in/">
+        <img alt="" src="https://seobysaran.in/assets/favicon.png" />
+        <span>SEOBySaran<i>.</i></span>
+      </a>
+      <nav aria-label="Primary" class="nav-links">
+        <a href="https://seobysaran.in/">Home</a>
+        <a href="https://seobysaran.in/about/">About</a>
+        <a href="https://seobysaran.in/projects/">Projects</a>
+        <a href="https://seobysaran.in/case-studies/">Case Studies</a>
+        <a href="https://seobysaran.in/#Capabilities">Capabilities</a>
+        <a aria-current="true" href="https://seobysaran.in/blog/">Blogs</a>
+        <a href="https://seobysaran.in/#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn small primary" href="https://seobysaran.in/audit/">Audit your site</a>
+        <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button">
+          <span class="stack"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-panel" id="mobileMenu">
+      <nav aria-label="Mobile">
+        <a href="https://seobysaran.in/">Home</a>
+        <a href="https://seobysaran.in/about/">About</a>
+        <a href="https://seobysaran.in/projects/">Projects</a>
+        <a href="https://seobysaran.in/case-studies/">Case Studies</a>
+        <a href="https://seobysaran.in/#Capabilities">Capabilities</a>
+        <a href="https://seobysaran.in/blog/">Blogs</a>
+        <a href="https://seobysaran.in/#contact">Contact</a>
+        <a href="https://seobysaran.in/audit/">Audit your site</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Blog Content -->
+  <main class="wrap" id="main">
+    <nav aria-label="Breadcrumb" class="crumb">
+      <a href="https://seobysaran.in/">Home</a> /
+      <a href="https://seobysaran.in/blog/">Blog</a> /
+      <span aria-current="page">Google Search Console Regex</span>
+    </nav>
+
+    <article>
+      <header class="hero">
+        <span class="tag">SEO Experiments · The Hidden Trick – Part 2</span>
+        <h1>How I Used Google Search Console Regex to Find Hidden SEO Opportunities</h1>
+        <p class="lead">Learn how I used Google Search Console regex to find long-tail queries, discover content gaps and identify opportunities for SEO and AI search.</p>
+        <div class="meta">
+          <img alt="Saran Senthilkumar" class="avatar" height="40" src="https://seobysaran.in/blog/images/saran%20senthilkumar.png" width="40" />
+          <span>By <a href="https://seobysaran.in/about">Saran Senthilkumar</a></span>
+          <span>Published <time datetime="2026-12-28">28 Dec 2026</time></span>
+          <span>7 min read</span>
+        </div>
+
+        <!-- Circular Share Icon Bar -->
+        <div class="share-bar" data-title="How I Used Google Search Console Regex to Find Hidden SEO Opportunities">
+          <span class="share-label">Share</span>
+          <ul class="share-list">
+            <li>
+              <a aria-label="Share on LinkedIn" data-network="linkedin" href="#" rel="noopener" target="_blank" title="Share on LinkedIn">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a aria-label="Share on X" data-network="x" href="#" rel="noopener" target="_blank" title="Share on X">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.58z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a aria-label="Share on Facebook" data-network="facebook" href="#" rel="noopener" target="_blank" title="Share on Facebook">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.5V2h-3.4C10.3 2 9.6 4.8 9.6 6.6v1.9H7.5V12h2.1v10H14V12h3l.4-3.5z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a aria-label="Share on WhatsApp" data-network="whatsapp" href="#" rel="noopener" target="_blank" title="Share on WhatsApp">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7s1.8 2.8 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+              </a>
+            </li>
+            <li>
+              <button aria-label="Copy link" class="share-copy" title="Copy link" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19.5a4 4 0 0 1-2.8-6.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2 2 0 0 0 2.8 2.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a4 4 0 0 1-2.8 1.2zm6.4-6.4a1 1 0 0 1-.7-1.7l2.1-2.1a2 2 0 0 0-2.8-2.8l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a4 4 0 0 1 5.6 5.6l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg>
+              </button>
+            </li>
+            <li>
+              <button aria-label="More ways to share" class="share-native" title="More ways to share" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>
+              </button>
+            </li>
+          </ul>
+          <span aria-live="polite" class="share-status" role="status"></span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="prose">
+          <figure class="article-cover">
+            <img src="https://seobysaran.in/blog/images/google-search-console-regex-seo-opportunities.webp" width="855" height="455" fetchpriority="high" alt="SEO specialist analysing conversational search queries on an illustrative search performance dashboard" />
+          </figure>
+<p class="intro">Google Search Console can reveal content opportunities through the search queries your website already appears for. A simple regex filter helps you find longer, more detailed questions within that data.</p>
+<p>In my previous article, <a href="https://seobysaran.in/blog/google-search-console-content-opportunities/">The Hidden Trick of Google Search Console</a>, I explained how to use Search Console and Claude to find opportunities within existing content.</p>
+<p>This time, I wanted to answer a different question: what can longer, conversational searches tell us about customer intent and missing content?</p>
+<p>I tested a regex filter during my SEO research. The experiment revealed useful patterns that changed how I approach content planning. Here is the method, what I discovered and how you can repeat it on your website.</p>
+<section id="what-is-regex">
+<h2>What is regex in Google Search Console?</h2>
+<p>Regex, short for regular expression, is a pattern used to find matching text. Google Search Console lets you use patterns to filter search queries and page URLs.</p>
+<p>For this experiment, I used this expression:</p>
+<div class="callout"><p><code>^(\S+\s+){7,}\S+$</code></p><p>It matches typical queries containing eight or more whitespace-separated words. It gives you a starting point for studying detailed questions and conversational search patterns.</p></div>
+<h3>How does the eight-word regex work?</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Regex component</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>^</code></td><td>Start of the query</td></tr>
+<tr><td><code>\S+</code></td><td>One or more non-whitespace characters</td></tr>
+<tr><td><code>\s+</code></td><td>One or more whitespace characters</td></tr>
+<tr><td><code>{7,}</code></td><td>Repeat the previous group at least seven times</td></tr>
+<tr><td><code>\S+</code></td><td>Match the final word</td></tr>
+<tr><td><code>$</code></td><td>End of the query</td></tr>
+</tbody></table></div>
+<p>You can change the repetition count to study different query lengths:</p>
+<ul><li>Five or more words: <code>^(\S+\s+){4,}\S+$</code></li><li>Eight or more words: <code>^(\S+\s+){7,}\S+$</code></li><li>Ten or more words: <code>^(\S+\s+){9,}\S+$</code></li></ul>
+<p>Eight words was my starting point, not a universal SEO threshold. Shorter searches can reveal useful opportunities too.</p>
+</section>
+<section id="how-to-use-regex">
+<h2>How to find long-tail queries in Google Search Console</h2>
+<ol><li>Open <a href="https://search.google.com/search-console/">Google Search Console</a> and select your website.</li><li>Go to Performance and open Search results.</li><li>Choose a date range.</li><li>Add a Query filter.</li><li>Select Custom (regex), then Matches regex.</li><li>Paste <code>^(\S+\s+){7,}\S+$</code> and click Apply.</li></ol>
+<p>Your report will show matching queries with their available clicks, impressions, click-through rate (CTR) and average position. Export the results to Google Sheets or Excel for analysis.</p>
+<p>See Google's <a href="https://support.google.com/webmasters/answer/17011165?hl=en">guide to advanced Search Console filtering</a> for more details.</p>
+</section>
+<section id="research-methodology">
+<h2>How I conducted my SEO experiment</h2>
+<p>Applying the filter was only the first step. I wanted to find questions worth answering rather than collect another keyword list.</p>
+<ol><li><strong>Filter:</strong> Isolate searches containing eight or more words.</li><li><strong>Group:</strong> Organise similar queries by topic, problem and intent.</li><li><strong>Review:</strong> Study impressions, clicks, CTR and average position.</li><li><strong>Audit:</strong> Compare questions with relevant published content.</li><li><strong>Validate:</strong> Review search results and check whether the topic fits the website.</li><li><strong>Decide:</strong> Recommend creating content, updating a page or investigating further.</li></ol>
+<p>This process helped me separate potential content gaps from unnecessary article ideas.</p>
+</section>
+<section id="research-findings">
+<h2>What I discovered through this experiment</h2>
+<h3>1. Good average positions do not guarantee clicks</h3>
+<p>I found longer queries with average positions within the top ten but no recorded clicks.</p>
+<p>Possible explanations include a mismatch with search intent, unclear titles, answers already present in search results or ranking changes.</p>
+<p>Average position is not a fixed rank. Before changing a page, check the query, landing page and current search results together.</p>
+<h3>2. Longer queries reveal more customer context</h3>
+<p>Short keywords identify a topic. Longer searches can explain the problem behind it.</p>
+<div class="table-wrap"><table><caption>Illustrative examples of traditional and conversational searches</caption><thead><tr><th scope="col">Traditional keyword</th><th scope="col">Conversational query</th></tr></thead><tbody>
+<tr><td>Local SEO</td><td>How can a small business improve local search rankings?</td></tr><tr><td>Google Ads</td><td>Why am I getting clicks but no leads from Google Ads?</td></tr><tr><td>AI visibility</td><td>How can I measure my brand visibility across different AI platforms?</td></tr><tr><td>Content marketing</td><td>How do I find content gaps without creating duplicate blogs?</td></tr></tbody></table></div>
+<p>These details can guide article headings, service page sections, FAQs and examples.</p>
+<h3>3. Not every opportunity needs a new blog</h3>
+<p>Several questions I initially considered new content opportunities were related to published articles. A separate blog could create unnecessary overlap.</p>
+<p>A better approach was to review the existing pages and find missing explanations. A local SEO guide, for example, might need a section on tracking local rankings rather than another general guide.</p>
+<div class="callout"><p><strong>My recommendation:</strong> Check existing content before adding another URL.</p></div>
+<h3>4. Conversational queries can support AI search research</h3>
+<p>Some searches I reviewed resembled detailed questions people might ask an AI assistant. They helped me identify topics for further AI search research.</p>
+<p>Use relevant questions to build a prompt list for ChatGPT, Gemini, Perplexity and other AI platforms. Google Search Console does not tell you whether those exact questions were submitted to independent assistants.</p>
+<h3>5. High impressions need context</h3>
+<p>I noticed repeated and nearly identical query patterns. High impressions alone were not enough to confirm strong demand.</p>
+<p>Repeated searches or other activity can affect the data. I look for clear relevance, an unanswered customer problem, supporting evidence and a useful answer the website can provide before recommending new content.</p>
+</section>
+<section id="content-gap-framework">
+<h2>How do you decide whether to create or update content?</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">What you discover</th><th scope="col">Recommended action</th></tr></thead><tbody>
+<tr><td>A page already answers the question</td><td>Review search performance</td></tr><tr><td>A page misses an important answer</td><td>Update the existing page</td></tr><tr><td>No relevant page exists</td><td>Research a new article</td></tr><tr><td>Several pages cover the same intent</td><td>Review content overlap</td></tr><tr><td>Search demand is uncertain</td><td>Investigate further</td></tr><tr><td>The query is irrelevant</td><td>Exclude it</td></tr></tbody></table></div>
+<h3>An example of content gap analysis</h3>
+<p>Suppose your website has an e-commerce SEO guide and the filter reveals this question: <strong>How can I improve product page visibility without paid advertising?</strong></p>
+<p>Check whether the guide explains product titles, descriptions, internal links and structured data. If those answers are missing, a practical section might solve the problem. A separate article may make sense if the question requires a detailed guide with a different search intent.</p>
+<p>The decision should come from the content review, not the keyword alone.</p>
+</section>
+<section id="ai-analysis">
+<h2>How can Claude or ChatGPT help analyse regex data?</h2>
+<p>An AI assistant can help organise approved, non-confidential query exports by topic and intent. Here is a prompt you can use:</p>
+<div class="callout"><p>Act as an SEO content researcher. Review the supplied Google Search Console queries and existing website URLs.</p><p>Group queries by topic and search intent. Identify missing answers and existing content that could be improved. Flag repetitive or irrelevant patterns. Recommend whether to create, update, investigate or exclude each opportunity.</p><p>Do not invent search volumes, rankings or traffic estimates. Explain the evidence behind each recommendation.</p></div>
+<p>Review every recommendation manually before making website changes. Remove confidential information before sharing data with any AI tool.</p>
+</section>
+<section id="aeo-geo">
+<h2>Can Google Search Console regex help with AEO and GEO?</h2>
+<p>Yes, as a research method for Answer Engine Optimisation (AEO) and Generative Engine Optimisation (GEO).</p>
+<p>Longer questions can help you understand the answer a reader expects. Use these insights to create direct answers, comparison guides, step-by-step instructions, practical examples and useful FAQs.</p>
+<p>Google's <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">AI search optimisation guide</a> explains the role of useful content and technical SEO in generative search.</p>
+<p>My approach is to solve the reader's problem first. Clear, accurate content may become a useful source for AI responses. No regex filter or content format guarantees a citation.</p>
+</section>
+<section id="measure-results">
+<h2>How can you measure the results?</h2>
+<p>After publishing or updating content, record the page URL, target query group, changes and publication date.</p>
+<ul><li>Track clicks, impressions, CTR and average position.</li><li>Review relevant leads or conversions where tracking is available.</li><li>Compare equivalent periods, such as 28 days before and after the change.</li><li>Account for seasonality, other website changes and ranking fluctuations.</li></ul>
+<p>For AI visibility, test a fixed list of relevant prompts regularly. Record brand mentions, citations and accuracy separately from Google Search performance.</p>
+</section>
+<section id="limitations">
+<h2>What are the limitations of this regex technique?</h2>
+<ul><li><strong>Long queries are not automatically AI prompts.</strong> The filter measures query length, not platform or intent.</li><li><strong>Search Console omits some queries.</strong> Privacy protections and reporting limits affect exports.</li><li><strong>Filtered CTR is not site-wide CTR.</strong> It applies only to the selected conditions.</li><li><strong>Average position is an aggregate.</strong> It is not a fixed rank.</li><li><strong>Eight words is an analytical choice.</strong> Shorter searches can be valuable too.</li><li><strong>AI citations cannot be predicted from this filter.</strong> It provides research ideas, not guaranteed outcomes.</li></ul>
+<p>Read Google's <a href="https://support.google.com/webmasters/answer/17011259">Search Console reporting documentation</a> for more information about query data limitations.</p>
+</section>
+<section id="takeaway">
+<h2>My takeaway from this SEO experiment</h2>
+<p>This experiment added another layer to my content research: understanding how people express their problems through longer questions.</p>
+<p>The biggest opportunity is not always a new keyword or another blog. Sometimes, it is a missing answer on a page you already have.</p>
+<div class="callout"><p><strong>My repeatable SEO research framework</strong></p><p>Filter → Group → Validate → Audit → Optimise → Measure</p></div>
+<p>Try the regex on your website. Review the questions, check your existing content and decide what would make it more useful.</p>
+<p><a href="https://seobysaran.in/projects/">Explore my SEO projects and professional work</a> for more practical SEO research.</p>
+</section>
+<section id="faqs">
+<h2>Frequently asked questions</h2>
+<details><summary>What regex finds long-tail keywords in Search Console?</summary><p>Use <code>^(\S+\s+){7,}\S+$</code> for queries with eight or more whitespace-separated words. Change the repetition count to study shorter or longer queries.</p></details>
+<details><summary>Does regex improve Google rankings?</summary><p>No. Regex is a filtering method. It helps identify opportunities that may guide useful SEO improvements.</p></details>
+<details><summary>Can I find ChatGPT search queries using Google Search Console?</summary><p>No. Search Console does not report ChatGPT prompts. You can use Google search questions as ideas for separate AI visibility research.</p></details>
+<details><summary>How often should I perform this research?</summary><p>I recommend a monthly review, with more frequent checks for websites receiving substantial search activity.</p></details>
+<details><summary>Should every long-tail keyword have its own blog?</summary><p>No. Group questions with similar intent and improve relevant existing pages. Create a new article when it serves a distinct need.</p></details>
+</section>
+<p><em>Research disclosure: This article shares qualitative observations from professional SEO research. Confidential metrics are omitted. Sample queries are illustrative. Post-implementation traffic or ranking improvements have not been established by this experiment.</em></p>
+
+          <aside class="author-box">
+            <img alt="Saran Senthilkumar" class="avatar" height="64" src="https://seobysaran.in/blog/images/saran%20senthilkumar.png" width="64" />
+            <div>
+              <strong>Written by Saran Senthilkumar</strong>
+              <p>Saran Senthilkumar is an SEO professional with hands-on experience in technical SEO, content strategy, website audits and organic search growth. He works on SEO strategies, search performance analysis, and AI search optimisation. Through SEObySaran, he shares practical SEO insights, real-world experiences and actionable guides to help businesses improve their online visibility.</p>
+              <a href="https://seobysaran.in/about">View author profile →</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Sticky Sidebar -->
+        <aside class="side">
+          <nav aria-label="On this page" class="panel">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#what-is-regex">What is regex in Google Search Console?</a></li>
+              <li><a href="#how-to-use-regex">How to find long-tail queries in Google Search Console</a></li>
+              <li><a href="#research-methodology">How I conducted my SEO experiment</a></li>
+              <li><a href="#research-findings">What I discovered through this experiment</a></li>
+              <li><a href="#content-gap-framework">How do you decide whether to create or update content?</a></li>
+              <li><a href="#ai-analysis">How can Claude or ChatGPT help analyse regex data?</a></li>
+              <li><a href="#aeo-geo">Can Google Search Console regex help with AEO and GEO?</a></li>
+              <li><a href="#measure-results">How can you measure the results?</a></li>
+              <li><a href="#limitations">What are the limitations of this regex technique?</a></li>
+              <li><a href="#takeaway">My takeaway from this SEO experiment</a></li>
+              <li><a href="#faqs">Frequently asked questions</a></li>
+            </ol>
+          </nav>
+
+          <div class="panel side-cta">
+            <h2>Find your next SEO opportunity</h2>
+            <p>Check your website for technical SEO issues and content improvement opportunities.</p>
+            <a class="btn" href="https://seobysaran.in/audit/">Audit your site</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer (SEOBySaran Homepage Style) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 SEOBySaran (seobysaran.in) · SEO by Saran, Bengaluru</div>
+      <div class="footer-links">
+        <a href="https://seobysaran.in/about/">About</a>
+        <a href="https://seobysaran.in/#Capabilities">Capabilities</a>
+        <a href="https://seobysaran.in/case-studies/">Case Studies</a>
+        <a href="https://seobysaran.in/blog/">Blogs</a>
+        <a href="https://seobysaran.in/#contact">Contact</a>
+        <a href="https://seobysaran.in/audit/">Free SEO audit</a>
+        <a href="https://seobysaran.in/ai-visibility-checker/">AI SEO tools</a>
+        <a href="https://seobysaran.in/projects/">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+      // Mobile menu toggle
+      const toggle = $('.menu-toggle');
+      const panel = $('#mobileMenu');
+      function setMenu(open) {
+        panel.classList.toggle('show', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      if (toggle && panel) {
+        toggle.addEventListener('click', () => setMenu(!panel.classList.contains('show')));
+        panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && panel.classList.contains('show')) {
+            setMenu(false);
+            toggle.focus();
+          }
+        });
+        document.addEventListener('click', e => {
+          if (!panel.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+        });
+      }
+
+      // Circular Share Bar
+      $$('.share-bar').forEach(bar => {
+        const url = window.location.href;
+        const title = bar.dataset.title || document.title;
+        const encUrl = encodeURIComponent(url);
+        const encTitle = encodeURIComponent(title);
+        const status = bar.querySelector('.share-status');
+
+        const links = {
+          linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`,
+          x: `https://twitter.com/intent/tweet?url=${encUrl}&text=${encTitle}`,
+          facebook: `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`,
+          whatsapp: `https://wa.me/?text=${encTitle}%20${encUrl}`
+        };
+
+        Object.entries(links).forEach(([net, href]) => {
+          const a = bar.querySelector(`[data-network="${net}"]`);
+          if (a) a.href = href;
+        });
+
+        const copyBtn = bar.querySelector('.share-copy');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(url);
+              status.textContent = 'Link copied';
+            } catch {
+              status.textContent = 'Copy failed';
+            }
+            setTimeout(() => { status.textContent = ''; }, 2500);
+          });
+        }
+
+        const nativeBtn = bar.querySelector('.share-native');
+        if (nativeBtn) {
+          nativeBtn.addEventListener('click', () => {
+            if (navigator.share) {
+              navigator.share({ title, url }).catch(() => {});
+            } else {
+              copyBtn?.click();
+            }
+          });
+        }
+      });
+
+      // Sticky TOC active scroll highlight
+      const toc = $$('.side nav a[href^="#"]'), secs = toc.map(a => $(a.getAttribute('href'))).filter(Boolean);
+      function act() {
+        let cur = secs[0];
+        for (const x of secs) {
+          if (x.getBoundingClientRect().top < 140) cur = x;
+        }
+        toc.forEach(a => a.classList.toggle('active', a.hash === '#' + (cur && cur.id)));
+      }
+      addEventListener('scroll', act, { passive: true });
+      act();
+    })();
+  </script>
+</body>
+</html>
