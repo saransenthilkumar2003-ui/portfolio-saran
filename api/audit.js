@@ -1,31 +1,26 @@
-const AUDIT_NOTICE_VERSION = "audit-v2";
-
-function detectModeAndLimit(rawInput) {
-  const trimmed = rawInput.trim();
-  const parsed = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
-  const noSlash = parsed.pathname.replace(/\/+$/, "");
-  const isDomain = noSlash === "" && !parsed.search && !parsed.hash;
-  return {
-    mode: isDomain ? "domain_crawl" : "single_page",
-    limit: isDomain ? 30 : 1,
-    normalizedUrl: parsed.toString(),
-  };
-}
-
-async function submitAudit({ url, email, permission }) {
-  const { limit, normalizedUrl } = detectModeAndLimit(url);
-  const res = await fetch("/api/audit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      url: normalizedUrl,
-      email,
-      permission: Boolean(permission),
-      noticeVersion: AUDIT_NOTICE_VERSION,
-      limit,
-    }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Audit failed");
-  return data;
+import {runAudit} from '../lib/engine.js';
+import {parsePublicUrl} from '../lib/public-fetch.js';
+import {validEmail,saveAudit} from '../lib/audit-store.js';
+// Local per-instance guard. Configure distributed rate limiting at the deployment edge too.
+let active=0;
+const quota=new Map(),WINDOW=60000;
+function allow(ip){const now=Date.now();for(const [k,v] of quota)if(v.until<=now)quota.delete(k);const key=String(ip||'unknown').slice(0,120);const entry=quota.get(key)||{count:0,until:now+WINDOW};if(entry.count>=3||quota.size>=2000&&!quota.has(key))return false;entry.count++;quota.set(key,entry);return true}
+export const config={maxDuration:60};
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','no-store');
+ if(req.method!=='POST')return res.status(405).json({error:'POST required'});
+ if(req.headers['content-type']&&!String(req.headers['content-type']).includes('application/json'))return res.status(415).json({error:'JSON required'});
+ let body=req.body;
+ try{if(typeof body==='string'){if(body.length>4000)return res.status(413).json({error:'Request too large'});body=JSON.parse(body)}}catch{return res.status(400).json({error:'Invalid JSON'})}
+ if(!body||typeof body!=='object'||body.permission!==true||body.noticeVersion!=='audit-v2'||!validEmail(body.email))return res.status(400).json({error:'Valid email, website permission and current privacy notice agreement are required.'});
+ let url;try{url=parsePublicUrl(body.url)}catch(e){return res.status(400).json({error:e.message})}
+ if(![1,5,10,15].includes(Number(body.limit)))return res.status(400).json({error:'Choose a supported limit (1, 5, 10 or 15).'});
+ const ip=(Array.isArray(req.headers['x-vercel-forwarded-for'])?req.headers['x-vercel-forwarded-for'][0]:req.headers['x-vercel-forwarded-for'])?.split(',')[0]?.trim()||req.socket?.remoteAddress;
+ if(active>=2||!allow(ip)){res.setHeader('Retry-After','60');return res.status(429).json({error:'Audit capacity reached. Try again shortly.'})}
+ active++;
+ try{
+  const report=await runAudit(url.href,{limit:Number(body.limit)});
+  let saved={saved:false,leadSaved:false};try{saved=await saveAudit(report,{email:body.email,contactConsent:body.contactConsent===true})}catch{ /* audit is still available even if storage is unavailable */ }
+  return res.status(200).json({...report,...saved});
+ }catch(e){return res.status(500).json({error:'Audit could not finish. Try a smaller crawl or contact Saran.'})}finally{active--}
 }
