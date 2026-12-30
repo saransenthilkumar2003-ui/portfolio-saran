@@ -1,6 +1,7 @@
 import {runAudit} from '../lib/engine.js';
 import {parsePublicUrl} from '../lib/public-fetch.js';
-import {validEmail,validName,saveAudit} from '../lib/audit-store.js';
+import {validEmail,validName,saveAudit,database} from '../lib/audit-store.js';
+import {pageSpeedKey,runPageSpeed} from '../lib/pagespeed.js';
 // Local per-instance guard. Configure distributed rate limiting at the deployment edge too.
 let active=0;
 const quota=new Map(),WINDOW=60000;
@@ -19,7 +20,9 @@ export default async function handler(req,res){
  if(active>=2||!allow(ip)){res.setHeader('Retry-After','60');return res.status(429).json({error:'Audit capacity reached. Try again shortly.'})}
  active++;
  try{
-  const report=await runAudit(url.href,{limit:Number(body.limit)});
+  // Google tests the first page while the crawl runs. If it is slow or unavailable, the audit continues without it.
+  const lighthouse=(async()=>{const key=await pageSpeedKey(database());return runPageSpeed(url.href,'mobile',key,{timeout:50000})})().catch(()=>null);
+  const report=await runAudit(url.href,{limit:Number(body.limit),lighthouse});
   let saved={saved:false,leadSaved:false};try{saved=await saveAudit(report,{name:body.name,email:body.email,newsletterOptIn:body.newsletterOptIn===true})}catch{ /* audit is still available even if storage is unavailable */ }
   return res.status(200).json({...report,...saved});
  }catch(e){return res.status(500).json({error:'Audit could not finish. Try again later or contact Saran.'})}finally{active--}
