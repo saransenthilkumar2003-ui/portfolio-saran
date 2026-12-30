@@ -18,7 +18,39 @@ test('request handler refuses invalid or unauthorized inputs without fetching',a
  function res(){return {setHeader(){},statusCode:0,status(n){this.statusCode=n;return this},json(body){this.body=body;return this}}}
  for(const [method,body,status] of [
   ['GET',{},405],['POST',{url:'https://example.com',email:'x@example.com',limit:1},400],
-  ['POST',{url:'http://127.0.0.1',email:'x@example.com',limit:1,permission:true,noticeVersion:'audit-v2'},400],
-  ['POST',{url:'https://example.com',email:'x@example.com',limit:150,permission:true,noticeVersion:'audit-v2'},400]
+  ['POST',{url:'http://127.0.0.1',name:'Test Visitor',email:'x@example.com',limit:15,permission:true,noticeVersion:'audit-v5'},400],
+  ['POST',{url:'https://example.com',name:'Test Visitor',email:'x@example.com',limit:150,permission:true,noticeVersion:'audit-v5'},400]
  ]){const r=res();await handler({method,body,headers:{'content-type':'application/json'}},r);assert.equal(r.statusCode,status)}
+});
+
+test('name validation rejects missing, whitespace, oversized and control character names',async()=>{const {validName}=await import('../lib/audit-store.js');for(const n of [undefined,'','   ','a'.repeat(101),'a\nb'])assert.equal(validName(n),false);assert.equal(validName('Saran Senthilkumar'),true)});
+
+test('recent audit public projection contains no personal data or private identifier',async()=>{
+ const {publicAuditSummary,auditRating,validShareRequest}=await import('../lib/audit-store.js');
+ const now=Date.now(),data={domain:'example.com',score:85,checked:2,createdAt:{toMillis:()=>now},expiresAt:{toMillis:()=>now+1000},email:'hidden@example.com',name:'Private',shareTokenHash:'private'};
+ assert.deepEqual(Object.keys(publicAuditSummary(data,now)).sort(),['checked','date','domain','rating','score']);
+ assert.equal(publicAuditSummary({...data,score:null},now),null);
+ assert.equal(publicAuditSummary({...data,expiresAt:{toMillis:()=>now-1}},now),null);
+ assert.equal(auditRating(70),'Good');assert.equal(auditRating(85),'Excellent');assert.equal(auditRating(68),'Fair');
+ const body={auditId:'12345678-1234-4123-8123-123456789012',shareToken:'a'.repeat(64),action:'publish',noticeVersion:'share-v1',consent:true};
+ assert.equal(validShareRequest(body),true);assert.equal(validShareRequest({...body,consent:false}),false);
+ assert.equal(validShareRequest({...body,shareToken:'invalid'}),false);
+ assert.equal(validShareRequest({...body,action:'remove',consent:false}),true);
+});
+
+test('preview endpoint refuses private addresses without fetching',async()=>{
+ const {default:handler}=await import('../api/preview.js');
+ for(const url of ['http://127.0.0.1','http://192.168.0.1','http://example.local','https://example.com:8080']){
+  const r={setHeader(){},status(n){this.statusCode=n;return this},json(x){this.body=x;return this}};
+  await handler({method:'POST',headers:{'content-type':'application/json'},body:{url,permission:true}},r);assert.equal(r.statusCode,400);
+ }
+});
+
+test('page metrics are actual HTML observations, not fabricated browser measurements',async()=>{
+ const r=await runAudit(origin,{limit:5,fetcher:fixture});
+ const signals=r.pages[0].pageSignals;
+ assert.equal(signals.images,1);assert.equal(signals.internalLinks,1);assert.equal(signals.externalLinks,0);
+ assert.equal(signals.headingGroups.h1.count,1);assert.equal(signals.headingGroups.h1.text[0],'Example');
+ assert.equal(signals.social['og:title'],'');assert.ok(signals.htmlBytes>signals.textBytes);
+ assert.equal(r.ruleResults.find(x=>x.id==='SEO-072').status,'not_measured');
 });
