@@ -13,7 +13,7 @@ export default async function handler(req,res){
  if(req.headers['content-type']&&!String(req.headers['content-type']).includes('application/json'))return res.status(415).json({error:'JSON required'});
  let body=req.body;
  try{if(typeof body==='string'){if(body.length>4000)return res.status(413).json({error:'Request too large'});body=JSON.parse(body)}}catch{return res.status(400).json({error:'Invalid JSON'})}
- if(!body||typeof body!=='object'||body.permission!==true||body.noticeVersion!=='audit-v5'||!validName(body.name)||!validEmail(body.email))return res.status(400).json({error:'Valid name, email, website permission and current privacy notice agreement are required.'});
+ if(!body||typeof body!=='object'||body.permission!==true||!['audit-v5','audit-v6'].includes(body.noticeVersion)||!validName(body.name)||!validEmail(body.email))return res.status(400).json({error:'Valid name, email, website permission and current privacy notice agreement are required.'});
  let url;try{url=parsePublicUrl(body.url)}catch(e){return res.status(400).json({error:e.message})}
  if(Number(body.limit)!==15)return res.status(400).json({error:'The audit uses a fixed maximum of 15 pages.'});
  const ip=(Array.isArray(req.headers['x-vercel-forwarded-for'])?req.headers['x-vercel-forwarded-for'][0]:req.headers['x-vercel-forwarded-for'])?.split(',')[0]?.trim()||req.socket?.remoteAddress;
@@ -23,7 +23,7 @@ export default async function handler(req,res){
   // Google tests the first page while the crawl runs. If it is slow or unavailable, the audit continues without it.
   const lighthouse=(async()=>{const key=await pageSpeedKey(database());return runPageSpeed(url.href,'mobile',key,{timeout:50000})})().catch(()=>null);
   const report=await runAudit(url.href,{limit:Number(body.limit),lighthouse});
-  let saved={saved:false,leadSaved:false};try{saved=await saveAudit(report,{name:body.name,email:body.email,newsletterOptIn:body.newsletterOptIn===true})}catch{ /* audit is still available even if storage is unavailable */ }
+  let saved={saved:false,leadSaved:false};try{saved=await saveAudit(report,{name:body.name,email:body.email,newsletterOptIn:body.newsletterOptIn===true,noticeVersion:body.noticeVersion})}catch{ /* audit is still available even if storage is unavailable */ }
   return res.status(200).json({...report,...saved});
  }catch(e){return res.status(500).json({error:'Audit could not finish. Try again later or contact Saran.'})}finally{active--}
 }
