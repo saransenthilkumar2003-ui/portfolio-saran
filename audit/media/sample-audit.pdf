@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 15 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R] >>
+<< /Type /Pages /Count 16 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R] >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -15,7 +15,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 5235 >>
+<< /Length 5198 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
@@ -30,10 +30,10 @@ stream
 0.33 0.20 0.52 rg 50 628 199.5 5 re f
 0.13 0.10 0.18 rg BT /F2 11 Tf 300 670 Td (HTML pages analysed: 2) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 300 652 Td (URLs attempted: 2) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 300 636 Td (Issue occurrences: 9) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 300 619 Td (Measured scoring rules: 57) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 300 636 Td (Issue occurrences: 17) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 300 619 Td (Measured scoring rules: 86) Tj ET
 0.38 0.34 0.44 rg BT /F1 10 Tf 40 582 Td (Custom checklist score based on applicable measured rules, not a Google ranking score.) Tj ET
-0.38 0.34 0.44 rg BT /F1 10 Tf 40 567 Td (Browser metrics and Lighthouse are not measured.) Tj ET
+0.38 0.34 0.44 rg BT /F1 10 Tf 40 567 Td (The mobile speed test of the first page is included when it finished in time.) Tj ET
 0.95 0.92 0.98 rg 38 534 519 27 re f
 0.33 0.20 0.52 rg BT /F2 13 Tf 47 543 Td (AUDIT CATEGORY SCORES) Tj ET
 0.95 0.92 0.98 rg 38 483 255 39 re f
@@ -48,32 +48,32 @@ stream
 0.33 0.20 0.52 rg 309 488 237 3 re f
 0.95 0.92 0.98 rg 38 439 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 46 465 Td (Technical SEO) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 46 451 Td (100/100 | 3/10 measured - limited data) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 46 451 Td (100/100 | 6/10 measured) Tj ET
 0.86 0.81 0.92 rg 46 444 237 3 re f
 0.33 0.20 0.52 rg 46 444 237 3 re f
 0.95 0.92 0.98 rg 301 439 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 309 465 Td (Content optimization) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 309 451 Td (100/100 | 3/12 measured - limited data) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 309 451 Td (92/100 | 6/12 measured) Tj ET
 0.86 0.81 0.92 rg 309 444 237 3 re f
-0.33 0.20 0.52 rg 309 444 237 3 re f
+0.33 0.20 0.52 rg 309 444 218.04 3 re f
 0.95 0.92 0.98 rg 38 395 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 46 421 Td (Links & navigation) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 46 407 Td (100/100 | 6/10 measured) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 46 407 Td (93/100 | 7/10 measured) Tj ET
 0.86 0.81 0.92 rg 46 400 237 3 re f
-0.33 0.20 0.52 rg 46 400 237 3 re f
+0.33 0.20 0.52 rg 46 400 220.41 3 re f
 0.95 0.92 0.98 rg 301 395 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 309 421 Td (Image optimization) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 309 407 Td (25/100 | 2/10 measured - limited data) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 309 407 Td (65/100 | 10/10 measured) Tj ET
 0.86 0.81 0.92 rg 309 400 237 3 re f
-0.33 0.20 0.52 rg 309 400 59.25 3 re f
+0.33 0.20 0.52 rg 309 400 154.05 3 re f
 0.95 0.92 0.98 rg 38 351 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 46 377 Td (Performance & Core Web Vitals) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 46 363 Td (100/100 | 1/14 measured - limited data) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 46 363 Td (90/100 | 5/14 measured - limited data) Tj ET
 0.86 0.81 0.92 rg 46 356 237 3 re f
-0.33 0.20 0.52 rg 46 356 237 3 re f
+0.33 0.20 0.52 rg 46 356 213.3 3 re f
 0.95 0.92 0.98 rg 301 351 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 309 377 Td (Mobile optimization) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 309 363 Td (100/100 | 1/8 measured - limited data) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 309 363 Td (100/100 | 6/8 measured) Tj ET
 0.86 0.81 0.92 rg 309 356 237 3 re f
 0.33 0.20 0.52 rg 309 356 237 3 re f
 0.95 0.92 0.98 rg 38 307 255 39 re f
@@ -82,12 +82,12 @@ stream
 0.86 0.81 0.92 rg 46 312 237 3 re f
 0.95 0.92 0.98 rg 301 307 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 309 333 Td (Website security) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 309 319 Td (100/100 | 2/8 measured - limited data) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 309 319 Td (100/100 | 4/8 measured) Tj ET
 0.86 0.81 0.92 rg 309 312 237 3 re f
 0.33 0.20 0.52 rg 309 312 237 3 re f
 0.95 0.92 0.98 rg 38 263 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 46 289 Td (Accessibility) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 46 275 Td (100/100 | 5/8 measured) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 46 275 Td (100/100 | 7/8 measured) Tj ET
 0.86 0.81 0.92 rg 46 268 237 3 re f
 0.33 0.20 0.52 rg 46 268 237 3 re f
 0.95 0.92 0.98 rg 301 263 255 39 re f
@@ -106,18 +106,18 @@ stream
 0.33 0.20 0.52 rg 309 224 208.56 3 re f
 0.95 0.92 0.98 rg 38 175 255 39 re f
 0.33 0.20 0.52 rg BT /F2 10 Tf 46 201 Td (Site-wide SEO) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 46 187 Td (79/100 | 7/10 measured) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 46 187 Td (88/100 | 8/10 measured) Tj ET
 0.86 0.81 0.92 rg 46 180 237 3 re f
-0.33 0.20 0.52 rg 46 180 187.23 3 re f
-0.38 0.34 0.44 rg BT /F1 10 Tf 40 165 Td (Coverage: 31 advisory | 54 not measured | 8 not applicable) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 1 of 15) Tj ET
+0.33 0.20 0.52 rg 46 180 208.56 3 re f
+0.38 0.34 0.44 rg BT /F1 10 Tf 40 165 Td (Coverage: 42 advisory | 12 not measured | 10 not applicable) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 1 of 16) Tj ET
 endstream
 endobj
 7 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 3313 >>
+<< /Length 3157 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
@@ -125,115 +125,164 @@ stream
 0.95 0.92 0.98 rg 38 732 519 27 re f
 0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (PRIMARY PAGE METRICS) Tj ET
 0.13 0.10 0.18 rg BT /F2 10 Tf 40 715 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (Internal links: 2 | External links: 1 | Images: 1 | Script elements: 0) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Static words: 37 | HTML size: 1.0 KB | Main text: 0.3 KB) Tj ET
-0.38 0.34 0.44 rg BT /F1 10 Tf 40 670 Td (Counts are static HTML occurrences; asset/link response status is not measured.) Tj ET
-0.95 0.92 0.98 rg 38 637 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 646 Td (HEADING STRUCTURE) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 620 Td (H1 - 1 headings) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 604 Td (Example services) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 589 Td (H2 - 1 headings) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 573 Td (Our services) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 558 Td (H3 - 1 headings) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 542 Td (Plan your project) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 527 Td (H4 - 0 headings) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 511 Td (H5 - 0 headings) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 495 Td (H6 - 0 headings) Tj ET
-0.95 0.92 0.98 rg 38 461 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 470 Td (SOCIAL METADATA) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 444 Td (og:title) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 429 Td (Example services) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 414 Td (og:description) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 399 Td (A controlled example of a website with structured headings and metadata.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 384 Td (og:image) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 369 Td (Not declared) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 354 Td (og:url) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 339 Td (https://example.com/) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 324 Td (og:type) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 309 Td (website) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 294 Td (og:site_name) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 279 Td (Not declared) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 264 Td (twitter:card) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 249 Td (summary) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 234 Td (twitter:site) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 219 Td (Not declared) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 204 Td (twitter:title) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (Internal links: 1 | External links: 1 | Images: 1 | Script elements: 0) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Static words: 127 | HTML size: 1.5 KB | Main text: 0.7 KB) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Reading score: 95/100 | 5th grade level | 12.6 words per sentence | Target: 60-70) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 655 Td (\(8th-9th grade\)) Tj ET
+0.38 0.34 0.44 rg BT /F1 10 Tf 40 640 Td (Counts are static HTML occurrences; asset/link response status is not measured.) Tj ET
+0.95 0.92 0.98 rg 38 607 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 616 Td (HEADING STRUCTURE) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 590 Td (H1 - 1 headings) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 574 Td (Example services) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 559 Td (H2 - 1 headings) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 543 Td (Our services) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 528 Td (H3 - 1 headings) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 512 Td (Plan your project) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 497 Td (H4 - 0 headings) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 481 Td (H5 - 0 headings) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 465 Td (H6 - 0 headings) Tj ET
+0.95 0.92 0.98 rg 38 431 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 440 Td (SOCIAL METADATA) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 414 Td (og:title) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 399 Td (Example services) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 384 Td (og:description) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 369 Td (A controlled example of a website with structured headings and metadata.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 354 Td (og:image) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 339 Td (Not declared) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 324 Td (og:url) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 309 Td (https://example.com/) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 294 Td (og:type) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 279 Td (website) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 264 Td (og:site_name) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 249 Td (Not declared) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 234 Td (twitter:card) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 219 Td (summary) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 204 Td (twitter:site) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 189 Td (Not declared) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 174 Td (twitter:description) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 174 Td (twitter:title) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 159 Td (Not declared) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 144 Td (twitter:image) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 144 Td (twitter:description) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 129 Td (Not declared) Tj ET
-0.95 0.92 0.98 rg 38 96 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 105 Td (LIGHTHOUSE / BROWSER PERFORMANCE) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 79 Td (Performance, Accessibility, Best practices, SEO: Not measured. This version uses) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 64 Td (static HTML and does not perform a rendered-browser audit.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 2 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 114 Td (twitter:image) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 99 Td (Not declared) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 2 of 16) Tj ET
 endstream
 endobj
 9 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 3801 >>
+<< /Length 3609 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
 0.95 0.92 0.98 rg 38 732 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (PRIORITISED AUDIT FINDINGS) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 715 Td (Medium | Missing alt attributes) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 699 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Evidence: 1 images missing alt attributes.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Recommended action: Use descriptive alt for informative images, empty alt for) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 655 Td (decorative ones.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 633 Td (Medium | Missing alt attributes) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 617 Td (https://example.com/service) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 603 Td (Evidence: 1 images missing alt attributes.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 588 Td (Recommended action: Use descriptive alt for informative images, empty alt for) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 573 Td (decorative ones.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 551 Td (Low | Missing dimensions) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 535 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 521 Td (Evidence: 1 images lack explicit width or height attributes; CSS may provide sizing.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 506 Td (Recommended action: Reserve layout space for images.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 484 Td (Low | Open Graph image validity) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 468 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 454 Td (Evidence: Missing og:image; asset response not tested.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 439 Td (Recommended action: Provide a valid public social preview image.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 417 Td (Low | Missing dimensions) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 401 Td (https://example.com/service) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 387 Td (Evidence: 1 images lack explicit width or height attributes; CSS may provide sizing.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 372 Td (Recommended action: Reserve layout space for images.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 350 Td (Low | Open Graph image validity) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 334 Td (https://example.com/service) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 320 Td (Evidence: Missing og:image; asset response not tested.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 305 Td (Recommended action: Provide a valid public social preview image.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 283 Td (Low | Duplicate titles) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 267 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 253 Td (Evidence: 1 duplicate title values in sampled URLs.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 238 Td (Recommended action: Make relevant page metadata unique.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 216 Td (Low | Duplicate descriptions) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 200 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 186 Td (Evidence: 1 duplicate description values in sampled URLs.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 171 Td (Recommended action: Make relevant page metadata unique.) Tj ET
-0.33 0.20 0.52 rg BT /F2 11 Tf 40 149 Td (Low | Near-duplicate content) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 133 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 119 Td (Evidence: 1 exact repeated substantial text bodies in sample.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 104 Td (Recommended action: Review canonicalization or content differentiation.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 3 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (PAGE SPEED AND LIGHTHOUSE) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 715 Td (No speed test was finished when this report was downloaded.) Tj ET
+0.95 0.92 0.98 rg 38 682 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 691 Td (PRIORITISED AUDIT FINDINGS) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 665 Td (Medium | Missing alt attributes) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 649 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (Evidence: 1 images missing alt attributes.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (Recommended action: Use descriptive alt for informative images, empty alt for) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 605 Td (decorative ones.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 583 Td (Low | Oversized image files) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 567 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 553 Td (Evidence: 1 of 1 images are over 100 KB.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 538 Td (Recommended action: Resize and compress these images, and use WebP.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 516 Td (Low | Compression opportunities) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 500 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 486 Td (Evidence: 1 of 1 photos could be compressed more.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 471 Td (Recommended action: Save these images again at about 80% quality.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 449 Td (Low | Modern image format opportunities) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 433 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 419 Td (Evidence: 1 of 1 images use an older format.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 404 Td (Recommended action: Convert these images to WebP or AVIF.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 382 Td (Low | Responsive image sizing) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 366 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 352 Td (Evidence: 1 wide images come in one size only.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 337 Td (Recommended action: Add srcset with smaller versions, so phones do not download the) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 322 Td (full-size image.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 300 Td (Low | Missing dimensions) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 284 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 270 Td (Evidence: 1 images lack explicit width or height attributes; CSS may provide sizing.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 255 Td (Recommended action: Reserve layout space for images.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 233 Td (Low | Open Graph image validity) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 217 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 203 Td (Evidence: Missing og:image; asset response not tested.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 188 Td (Recommended action: Provide a valid public social preview image.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 166 Td (Low | Broken external links) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 150 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 136 Td (Evidence: 1 broken of 1 external links checked.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 121 Td (Recommended action: Update or remove links that no longer work.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 3 of 16) Tj ET
 endstream
 endobj
 11 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
 endobj
 12 0 obj
-<< /Length 3710 >>
+<< /Length 3903 >>
+stream
+0.33 0.20 0.52 rg 0 773 595 69 re f
+1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
+1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 750 Td (Low | Static resource caching) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 734 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Evidence: 1 of 2 files are not kept in the browser for at least 1 hour.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 705 Td (Recommended action: Set Cache-Control with a long max-age for images, CSS and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 690 Td (JavaScript files.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 668 Td (Low | Readability) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 652 Td (https://example.com/service) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 638 Td (Evidence: Reading score 0 \(Professional level, extremely difficult\). Average sentence:) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 623 Td (13 words.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 608 Td (Recommended action: Long words are the main cause. Replace them with everyday words) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 593 Td (where the meaning stays the same.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 571 Td (Low | Modern image format opportunities) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 555 Td (https://example.com/service) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 541 Td (Evidence: 1 of 1 images use an older format.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 526 Td (Recommended action: Convert these images to WebP or AVIF.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 504 Td (Low | Missing dimensions) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 488 Td (https://example.com/service) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 474 Td (Evidence: 1 images lack explicit width or height attributes; CSS may provide sizing.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 459 Td (Recommended action: Reserve layout space for images.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 437 Td (Low | Open Graph image validity) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 421 Td (https://example.com/service) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 407 Td (Evidence: Missing og:image; asset response not tested.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 392 Td (Recommended action: Provide a valid public social preview image.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 370 Td (Low | Broken external links) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 354 Td (https://example.com/service) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 340 Td (Evidence: 1 broken of 1 external links checked.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 325 Td (Recommended action: Update or remove links that no longer work.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 303 Td (Low | Static resource caching) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 287 Td (https://example.com/service) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 273 Td (Evidence: 1 of 2 files are not kept in the browser for at least 1 hour.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 258 Td (Recommended action: Set Cache-Control with a long max-age for images, CSS and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 243 Td (JavaScript files.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 221 Td (Low | Duplicate titles) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 205 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 191 Td (Evidence: 1 duplicate title values in sampled URLs.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 176 Td (Recommended action: Make relevant page metadata unique.) Tj ET
+0.33 0.20 0.52 rg BT /F2 11 Tf 40 154 Td (Low | Duplicate descriptions) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 138 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 124 Td (Evidence: 1 duplicate description values in sampled URLs.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 109 Td (Recommended action: Make relevant page metadata unique.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 4 of 16) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 3711 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
 0.95 0.92 0.98 rg 38 732 519 27 re f
 0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (ALL 150 RULE OUTCOMES) Tj ET
-0.38 0.34 0.44 rg BT /F1 10 Tf 40 715 Td (Measured: 57 | Advisory: 31 | Not measured: 54 | Not applicable: 8) Tj ET
+0.38 0.34 0.44 rg BT /F1 10 Tf 40 715 Td (Measured: 86 | Advisory: 42 | Not measured: 12 | Not applicable: 10) Tj ET
 0.95 0.92 0.98 rg 38 682 519 27 re f
 0.33 0.20 0.52 rg BT /F2 13 Tf 47 691 Td (Crawlability & indexability) Tj ET
 0.33 0.20 0.52 rg BT /F2 10 Tf 40 665 Td (SEO-001 | URL accessibility | Passed) Tj ET
@@ -271,14 +320,14 @@ stream
 0.33 0.20 0.52 rg BT /F2 10 Tf 40 110 Td (SEO-016 | Soft 404 indicators | Advisory) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 95 Td (No short-text flag in the fetched HTML.) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 80 Td (Recommended action: Verify the actual rendered page and intended page purpose.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 4 of 15) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 5 of 16) Tj ET
 endstream
 endobj
-13 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
 endobj
-14 0 obj
-<< /Length 3693 >>
+16 0 obj
+<< /Length 3663 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
@@ -312,552 +361,555 @@ stream
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 310 Td (0 increasing heading-level skips.) Tj ET
 0.33 0.20 0.52 rg BT /F2 10 Tf 40 290 Td (SEO-027 | Empty headings | Passed) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 275 Td (0 empty headings.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 255 Td (SEO-028 | Title and page topic alignment | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 240 Td (Topic alignment needs semantic or human review.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 225 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 255 Td (SEO-028 | Title and page topic alignment | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 240 Td (2 of 2 main title words also appear in the page text.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 225 Td (Recommended action: Make sure the title describes what the page really covers.) Tj ET
 0.95 0.92 0.98 rg 38 187 519 27 re f
 0.33 0.20 0.52 rg BT /F2 13 Tf 47 196 Td (Technical SEO) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 170 Td (SEO-029 | HTTPS redirection | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 155 Td (HTTP-to-HTTPS counterpart not fetched.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 140 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 120 Td (SEO-030 | WWW consistency | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 105 Td (WWW counterpart not fetched.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 90 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 5 of 15) Tj ET
-endstream
-endobj
-15 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
-endobj
-16 0 obj
-<< /Length 4233 >>
-stream
-0.33 0.20 0.52 rg 0 773 595 69 re f
-1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
-1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-031 | Redirect chains | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (0 observed redirects.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 715 Td (SEO-032 | Redirect loops | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (No loop in the observed redirect chain.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 680 Td (SEO-033 | URL readability | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 665 Td (/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (Recommended action: Prefer understandable, stable URL structures where possible.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 630 Td (SEO-034 | Document type and character encoding | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 615 Td (Doctype found; charset declaration found) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 595 Td (SEO-035 | HTML and HTTP canonical conflicts | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 580 Td (No competing header and HTML canonical declarations.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 565 Td (Recommended action: No action required for this page type.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 545 Td (SEO-036 | Important content missing from initial HTML | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 530 Td (No browser render to compare initial content.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 515 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 495 Td (SEO-037 | JavaScript rendering errors | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 480 Td (No browser console measurement.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 465 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 445 Td (SEO-038 | Hreflang validity | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 430 Td (No hreflang annotations found.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 415 Td (Recommended action: No action required for this page type.) Tj ET
-0.95 0.92 0.98 rg 38 377 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 386 Td (Content optimization) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 360 Td (SEO-039 | Main content availability | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 345 Td (37 static main-text words.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 325 Td (SEO-040 | Insufficient main content | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 310 Td (37 static words; no universal minimum.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 295 Td (Recommended action: Review the page purpose and rendered content.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 275 Td (SEO-041 | Placeholder content | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 260 Td (Common placeholder search in visible HTML.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 240 Td (SEO-042 | Repeated content blocks | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 225 Td (0 repeated substantial paragraph strings in main/article content.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 205 Td (SEO-043 | Excessive keyword repetition | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 190 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 175 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 155 Td (SEO-044 | Primary topic relevance | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 140 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 125 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 105 Td (SEO-045 | Readability | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 90 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 75 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 6 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 170 Td (SEO-029 | HTTPS redirection | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 155 Td (The HTTP address redirects to https://example.com/.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 135 Td (SEO-030 | WWW consistency | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 120 Td (The www and non-www addresses lead to one version \(example.com\).) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 100 Td (SEO-031 | Redirect chains | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 85 Td (0 observed redirects.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 6 of 16) Tj ET
 endstream
 endobj
 17 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
 endobj
 18 0 obj
-<< /Length 4393 >>
+<< /Length 4240 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-046 | Long paragraphs | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 700 Td (SEO-047 | Content organization | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 650 Td (SEO-048 | Publication and modification dates | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-049 | Unsupported claims and missing references | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 570 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 550 Td (SEO-050 | Search intent alignment | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 535 Td (Requires editorial evaluation or richer analysis; not inferred from word counts.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.95 0.92 0.98 rg 38 482 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 491 Td (Links & navigation) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 465 Td (SEO-051 | Internal link availability | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 450 Td (1 internal link occurrences.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 430 Td (SEO-052 | Broken internal links | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 415 Td (0 broken sampled linked targets out of 1 retrieved links.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 395 Td (SEO-053 | Broken external links | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 380 Td (Off-site links are not fetched by this permission-limited audit.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 365 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 345 Td (SEO-054 | Internal links to redirects | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 330 Td (0 sampled linked targets redirected.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 310 Td (SEO-055 | Links to blocked or noindex pages | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 295 Td (0 sampled targets have exclusion signals.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 280 Td (Recommended action: Review whether the links are intentional.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 260 Td (SEO-056 | Invalid link destinations | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 245 Td (0 empty or JavaScript-scheme hrefs.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 225 Td (SEO-057 | Descriptive anchor text | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 210 Td (0 generic anchor strings.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 190 Td (SEO-058 | JavaScript-only navigation | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 175 Td (0 onclick-only anchors.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 155 Td (SEO-059 | Sponsored and UGC attributes | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 140 Td (Sponsored or user-generated context cannot be reliably inferred.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 125 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 105 Td (SEO-060 | Breadcrumb navigation | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 90 Td (No common breadcrumb markup found.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 75 Td (Recommended action: Consider breadcrumbs on hierarchical pages.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 7 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-032 | Redirect loops | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (No loop in the observed redirect chain.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 715 Td (SEO-033 | URL readability | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Recommended action: Prefer understandable, stable URL structures where possible.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 665 Td (SEO-034 | Document type and character encoding | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (Doctype found; charset declaration found) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 630 Td (SEO-035 | HTML and HTTP canonical conflicts | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 615 Td (No competing header and HTML canonical declarations.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 600 Td (Recommended action: No action required for this page type.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 580 Td (SEO-036 | Important content missing from initial HTML | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 565 Td (The main text is in the page HTML \(685 characters\).) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 545 Td (SEO-037 | JavaScript rendering errors | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 530 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 515 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 500 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 480 Td (SEO-038 | Hreflang validity | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 465 Td (No hreflang annotations found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 450 Td (Recommended action: No action required for this page type.) Tj ET
+0.95 0.92 0.98 rg 38 412 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 421 Td (Content optimization) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 395 Td (SEO-039 | Main content availability | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 380 Td (127 static main-text words.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 360 Td (SEO-040 | Insufficient main content | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 345 Td (127 static words; no universal minimum.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 330 Td (Recommended action: Review the page purpose and rendered content.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 310 Td (SEO-041 | Placeholder content | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 295 Td (Common placeholder search in visible HTML.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 275 Td (SEO-042 | Repeated content blocks | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 260 Td (0 repeated substantial paragraph strings in main/article content.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 240 Td (SEO-043 | Excessive keyword repetition | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 225 Td (The text is too short for a fair repetition check \(59 main words\).) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 210 Td (Recommended action: No action required for this page type.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 190 Td (SEO-044 | Primary topic relevance | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 175 Td (The text is mostly about "plan", "small", "first". The top word does not appear in the) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 160 Td (title, H1 or description.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 145 Td (Recommended action: Check that the title, H1 and text cover the same main topic.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 125 Td (SEO-045 | Readability | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 110 Td (Reading score 0 \(Professional level, extremely difficult\). Average sentence: 13 words.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 95 Td (Recommended action: Long words are the main cause. Replace them with everyday words) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 80 Td (where the meaning stays the same.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 7 of 16) Tj ET
 endstream
 endobj
 19 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
 endobj
 20 0 obj
-<< /Length 4247 >>
+<< /Length 4000 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.95 0.92 0.98 rg 38 732 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (Image optimization) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 715 Td (SEO-061 | Missing alt attributes | Failed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (1 images missing alt attributes.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Recommended action: Use descriptive alt for informative images, empty alt for) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (decorative ones.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 650 Td (SEO-062 | Alt text suitability | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (Requires visual and content context.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-063 | Broken image URLs | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (Image URLs not requested.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 570 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 550 Td (SEO-064 | Oversized image files | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 535 Td (Image file sizes not retrieved.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 500 Td (SEO-065 | Compression opportunities | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 485 Td (No image compression measurement.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 470 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 450 Td (SEO-066 | Modern image format opportunities | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 435 Td (Image encodings not retrieved.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 420 Td (Recommended action: Review efficient formats after measuring actual assets.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 400 Td (SEO-067 | Missing dimensions | Warning) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 385 Td (1 images lack explicit width or height attributes; CSS may provide sizing.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 370 Td (Recommended action: Reserve layout space for images.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 350 Td (SEO-068 | Responsive image sizing | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 335 Td (Responsive rendered image selection not measured.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 320 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 300 Td (SEO-069 | Below-fold lazy loading opportunities | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 285 Td (Below-fold position requires rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 270 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 250 Td (SEO-070 | Primary image lazy loading | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 235 Td (Primary visible image identification requires rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 220 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.95 0.92 0.98 rg 38 182 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 191 Td (Performance & Core Web Vitals) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 165 Td (SEO-071 | Largest Contentful Paint | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 150 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 135 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 115 Td (SEO-072 | Interaction to Next Paint | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 100 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 85 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 8 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-046 | Long paragraphs | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (0 of 3 paragraphs are over 150 words.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 715 Td (SEO-047 | Content organization | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (4 of 4 structure signals found.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 680 Td (SEO-048 | Publication and modification dates | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 665 Td (No published or updated date was found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (Recommended action: Show a date on articles and news. Service and product pages) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (usually do not need one.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 615 Td (SEO-049 | Unsupported claims and missing references | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 600 Td (0 paragraphs with figures or research claims, and 0 well-known sources linked.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (Recommended action: Link each figure or research claim to its source.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 565 Td (SEO-050 | Search intent alignment | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 550 Td (The title suits people who are choosing a service. The page has 127 words and no clear) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 535 Td (next step such as a form or contact link.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (Recommended action: Search your main keyword and check that the top results are the) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 505 Td (same kind of page.) Tj ET
+0.95 0.92 0.98 rg 38 467 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 476 Td (Links & navigation) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 450 Td (SEO-051 | Internal link availability | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 435 Td (1 internal link occurrences.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 415 Td (SEO-052 | Broken internal links | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 400 Td (0 broken of 1 internal links checked.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 380 Td (SEO-053 | Broken external links | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 365 Td (1 broken of 1 external links checked.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 350 Td (Recommended action: Update or remove links that no longer work.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 330 Td (SEO-054 | Internal links to redirects | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 315 Td (0 of 1 internal links go through a redirect.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 295 Td (SEO-055 | Links to blocked or noindex pages | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 280 Td (0 of 1 linked pages are blocked or set to noindex.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 265 Td (Recommended action: Review whether the links are intentional.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 245 Td (SEO-056 | Invalid link destinations | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 230 Td (0 empty or JavaScript-scheme hrefs.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 210 Td (SEO-057 | Descriptive anchor text | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 195 Td (0 generic anchor strings.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 175 Td (SEO-058 | JavaScript-only navigation | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 160 Td (0 onclick-only anchors.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 140 Td (SEO-059 | Sponsored and UGC attributes | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 125 Td (No links that look like paid or affiliate links were found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 110 Td (Recommended action: Add rel="sponsored" to paid links and rel="ugc" to links added by) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 95 Td (users.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 8 of 16) Tj ET
 endstream
 endobj
 21 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >>
 endobj
 22 0 obj
-<< /Length 4663 >>
+<< /Length 4127 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-073 | Cumulative Layout Shift | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 700 Td (SEO-074 | First Contentful Paint | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 650 Td (SEO-075 | Time to First Byte | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-076 | Total Blocking Time | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 570 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 550 Td (SEO-077 | Speed Index | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 535 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 500 Td (SEO-078 | Render-blocking resources | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 485 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 470 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 450 Td (SEO-079 | Unused JavaScript | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 435 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 420 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 400 Td (SEO-080 | Unused CSS | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 385 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 370 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 350 Td (SEO-081 | Text compression | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 335 Td (Fetch requested identity encoding; compression negotiation was not measured.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 320 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 300 Td (SEO-082 | Static resource caching | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 285 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 270 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 250 Td (SEO-083 | Excessive DOM size | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 235 Td (24 elements in parsed static HTML; rendered DOM may differ.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 215 Td (SEO-084 | Third-party script impact | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 200 Td (Requires browser performance measurement, asset requests or field data.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 185 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.95 0.92 0.98 rg 38 147 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 156 Td (Mobile optimization) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 130 Td (SEO-085 | Viewport configuration | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 115 Td (width=device-width, initial-scale=1) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 95 Td (SEO-086 | Responsive layout | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 80 Td (Requires desktop/mobile browser rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 65 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 9 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-060 | Breadcrumb navigation | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (No common breadcrumb markup found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Consider breadcrumbs on hierarchical pages.) Tj ET
+0.95 0.92 0.98 rg 38 682 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 691 Td (Image optimization) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 665 Td (SEO-061 | Missing alt attributes | Failed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (1 images missing alt attributes.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (Recommended action: Use descriptive alt for informative images, empty alt for) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (decorative ones.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-062 | Alt text suitability | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (0 of 1 alt texts are too long, too general or a file name.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 565 Td (SEO-063 | Broken image URLs | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 550 Td (0 broken of 1 images checked.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 530 Td (SEO-064 | Oversized image files | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 515 Td (1 of 1 images are over 100 KB.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 500 Td (Recommended action: Resize and compress these images, and use WebP.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 480 Td (SEO-065 | Compression opportunities | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 465 Td (1 of 1 photos could be compressed more.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 450 Td (Recommended action: Save these images again at about 80% quality.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 430 Td (SEO-066 | Modern image format opportunities | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 415 Td (1 of 1 images use an older format.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 400 Td (Recommended action: Convert these images to WebP or AVIF.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 380 Td (SEO-067 | Missing dimensions | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 365 Td (1 images lack explicit width or height attributes; CSS may provide sizing.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 350 Td (Recommended action: Reserve layout space for images.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 330 Td (SEO-068 | Responsive image sizing | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 315 Td (1 wide images come in one size only.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 300 Td (Recommended action: Add srcset with smaller versions, so phones do not download the) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 285 Td (full-size image.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 265 Td (SEO-069 | Below-fold lazy loading opportunities | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 250 Td (0 later images: the page has 5 images or fewer.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 230 Td (SEO-070 | Primary image lazy loading | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 215 Td (The first large image is not delayed near the top of the page.) Tj ET
+0.95 0.92 0.98 rg 38 177 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 186 Td (Performance & Core Web Vitals) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 160 Td (SEO-071 | Largest Contentful Paint | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 145 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 130 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 115 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 95 Td (SEO-072 | Interaction to Next Paint | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 80 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 65 Td (Lighthouse.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 9 of 16) Tj ET
 endstream
 endobj
 23 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >>
 endobj
 24 0 obj
-<< /Length 4209 >>
+<< /Length 4256 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-087 | Horizontal overflow | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (Requires desktop/mobile browser rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 700 Td (SEO-088 | Mobile readability | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Requires desktop/mobile browser rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 650 Td (SEO-089 | Touch target sizing | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (Requires desktop/mobile browser rendering.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 750 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 730 Td (SEO-073 | Cumulative Layout Shift | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 715 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 665 Td (SEO-074 | First Contentful Paint | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (Lighthouse.) Tj ET
 0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-090 | Intrusive mobile overlays | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (Requires desktop/mobile browser rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 570 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 550 Td (SEO-091 | Mobile content parity | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 535 Td (Requires desktop/mobile browser rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 500 Td (SEO-092 | Mobile metadata parity | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 485 Td (Requires desktop/mobile browser rendering.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 470 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.95 0.92 0.98 rg 38 432 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 441 Td (Schema & structured data) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 415 Td (SEO-093 | Structured data availability | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 400 Td (0 JSON-LD scripts; microdata and RDFa not counted.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 385 Td (Recommended action: Add applicable structured data reflecting visible content.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 365 Td (SEO-094 | JSON-LD syntax | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 350 Td (No JSON-LD script to evaluate.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 335 Td (Recommended action: No action required for this page type.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 315 Td (SEO-095 | Schema type validity | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 300 Td (No JSON-LD script to evaluate.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 285 Td (Recommended action: No action required for this page type.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 265 Td (SEO-096 | Required properties | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 250 Td (No JSON-LD script to evaluate.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 235 Td (Recommended action: No action required for this page type.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 215 Td (SEO-097 | Markup and visible content consistency | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 200 Td (No JSON-LD script to evaluate.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 185 Td (Recommended action: No action required for this page type.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 165 Td (SEO-098 | Organization or LocalBusiness schema suitability | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 150 Td (No JSON-LD detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 135 Td (Recommended action: Review applicable schema types only.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 115 Td (SEO-099 | Article schema suitability | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 100 Td (No JSON-LD detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 85 Td (Recommended action: Review applicable schema types only.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 10 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-075 | Time to First Byte | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 570 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 555 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 535 Td (SEO-076 | Total Blocking Time | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 505 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 490 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 470 Td (SEO-077 | Speed Index | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 455 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 440 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 425 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 405 Td (SEO-078 | Render-blocking resources | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 390 Td (0 scripts and 1 style file load before the page can show.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 370 Td (SEO-079 | Unused JavaScript | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 355 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 340 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 325 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 305 Td (SEO-080 | Unused CSS | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 290 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 275 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 260 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 240 Td (SEO-081 | Text compression | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 225 Td (The page is sent compressed \(br\).) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 205 Td (SEO-082 | Static resource caching | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 190 Td (1 of 2 files are not kept in the browser for at least 1 hour.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 175 Td (Recommended action: Set Cache-Control with a long max-age for images, CSS and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 160 Td (JavaScript files.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 140 Td (SEO-083 | Excessive DOM size | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 125 Td (27 elements in parsed static HTML; rendered DOM may differ.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 105 Td (SEO-084 | Third-party script impact | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 90 Td (0 scripts from other companies.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 10 of 16) Tj ET
 endstream
 endobj
 25 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >>
 endobj
 26 0 obj
-<< /Length 3835 >>
+<< /Length 3832 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-100 | Product and Offer schema suitability | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (No JSON-LD detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Review applicable schema types only.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 700 Td (SEO-101 | BreadcrumbList suitability | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (No JSON-LD detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Recommended action: Review applicable schema types only.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 650 Td (SEO-102 | VideoObject suitability | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (No JSON-LD detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (Recommended action: Review applicable schema types only.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-103 | Conflicting entity properties | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (No JSON-LD script to evaluate.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 570 Td (Recommended action: No action required for this page type.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 550 Td (SEO-104 | Rich result eligibility | Not applicable) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 535 Td (No JSON-LD script to evaluate.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (Recommended action: No action required for this page type.) Tj ET
-0.95 0.92 0.98 rg 38 482 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 491 Td (Website security) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 465 Td (SEO-105 | HTTPS availability | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 450 Td (https:) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 430 Td (SEO-106 | TLS certificate validity | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 415 Td (Certificate details not captured.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 400 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 380 Td (SEO-107 | Certificate expiry | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 365 Td (Certificate expiry details unavailable.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 350 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 330 Td (SEO-108 | Mixed content | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 315 Td (0 HTTP resource references on HTTPS page.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 295 Td (SEO-109 | HSTS header | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 280 Td (strict-transport-security header not found.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 265 Td (Recommended action: Review the appropriate security header configuration.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 245 Td (SEO-110 | Content Security Policy | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 230 Td (content-security-policy header not found.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 215 Td (Recommended action: Review the appropriate security header configuration.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 195 Td (SEO-111 | X-Content-Type-Options | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 180 Td (x-content-type-options header not found.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 165 Td (Recommended action: Review the appropriate security header configuration.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 145 Td (SEO-112 | Frame protection | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 130 Td (No common frame-control signal detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 115 Td (Recommended action: Review embedding requirements.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 11 of 15) Tj ET
+0.95 0.92 0.98 rg 38 732 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (Mobile optimization) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 715 Td (SEO-085 | Viewport configuration | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (width=device-width, initial-scale=1) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 680 Td (SEO-086 | Responsive layout | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 665 Td (The page follows the screen width and has layout rules for smaller screens.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 645 Td (SEO-087 | Horizontal overflow | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 630 Td (0 elements have a fixed width over 400 px in the page code.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 610 Td (SEO-088 | Mobile readability | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 595 Td (0 text styles are smaller than 12 px.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 575 Td (SEO-089 | Touch target sizing | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 560 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 545 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 530 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 510 Td (SEO-090 | Intrusive mobile overlays | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 495 Td (No full-screen pop-up was found in the page code.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 480 Td (Recommended action: Open the page on a phone and check that no pop-up covers the) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 465 Td (content.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 445 Td (SEO-091 | Mobile content parity | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 430 Td (Phones get 127 words and desktops get 127 words.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 410 Td (SEO-092 | Mobile metadata parity | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 395 Td (The title and description are the same on phones.) Tj ET
+0.95 0.92 0.98 rg 38 357 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 366 Td (Schema & structured data) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 340 Td (SEO-093 | Structured data availability | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 325 Td (0 JSON-LD scripts; microdata and RDFa not counted.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 310 Td (Recommended action: Add applicable structured data reflecting visible content.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 290 Td (SEO-094 | JSON-LD syntax | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 275 Td (No JSON-LD script to evaluate.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 260 Td (Recommended action: No action required for this page type.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 240 Td (SEO-095 | Schema type validity | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 225 Td (No JSON-LD script to evaluate.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 210 Td (Recommended action: No action required for this page type.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 190 Td (SEO-096 | Required properties | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 175 Td (No JSON-LD script to evaluate.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 160 Td (Recommended action: No action required for this page type.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 140 Td (SEO-097 | Markup and visible content consistency | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 125 Td (No JSON-LD script to evaluate.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 110 Td (Recommended action: No action required for this page type.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 11 of 16) Tj ET
 endstream
 endobj
 27 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >>
 endobj
 28 0 obj
-<< /Length 4040 >>
+<< /Length 3889 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.95 0.92 0.98 rg 38 732 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (Accessibility) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 715 Td (SEO-113 | HTML language | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (HTML language: en) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 680 Td (SEO-114 | Text contrast | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 665 Td (Colour contrast requires rendered styles.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 630 Td (SEO-115 | Form labels | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 615 Td (0 controls with no common static label association.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 595 Td (SEO-116 | Unnamed buttons | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 580 Td (0 buttons with no common accessible name signal.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 560 Td (SEO-117 | Unnamed links | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 545 Td (0 anchors with no static text or basic label.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 525 Td (SEO-118 | ARIA validity | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 510 Td (Comprehensive ARIA validation requires an accessibility engine.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 495 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 475 Td (SEO-119 | Keyboard navigation and focus | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 460 Td (Keyboard interaction and focus need browser testing.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 445 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 425 Td (SEO-120 | Main content landmark | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 410 Td (1 main landmarks.) Tj ET
-0.95 0.92 0.98 rg 38 372 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 381 Td (E-E-A-T & local SEO) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 355 Td (SEO-121 | Author attribution | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 340 Td (No common author markup detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 325 Td (Recommended action: Review authorship where relevant.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 305 Td (SEO-122 | Author profile and credentials | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 290 Td (No common author markup detected.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 275 Td (Recommended action: Review authorship where relevant.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 255 Td (SEO-123 | About page | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 240 Td (About link not detected in this page's anchors.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 225 Td (Recommended action: Review applicable business information and legal requirements.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 205 Td (SEO-124 | Contact information | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 190 Td (Contact link not detected in this page's anchors.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 175 Td (Recommended action: Review applicable business information and legal requirements.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 155 Td (SEO-125 | Privacy policy | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 140 Td (Privacy link not detected in this page's anchors.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 125 Td (Recommended action: Review applicable business information and legal requirements.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 105 Td (SEO-126 | Business name address and phone | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 90 Td (Requires verified business and location context.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 75 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 12 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-098 | Organization or LocalBusiness schema suitability | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (No JSON-LD detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Review applicable schema types only.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 700 Td (SEO-099 | Article schema suitability | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (No JSON-LD detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Recommended action: Review applicable schema types only.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 650 Td (SEO-100 | Product and Offer schema suitability | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 635 Td (No JSON-LD detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (Recommended action: Review applicable schema types only.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 600 Td (SEO-101 | BreadcrumbList suitability | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (No JSON-LD detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 570 Td (Recommended action: Review applicable schema types only.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 550 Td (SEO-102 | VideoObject suitability | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 535 Td (No JSON-LD detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (Recommended action: Review applicable schema types only.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 500 Td (SEO-103 | Conflicting entity properties | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 485 Td (No JSON-LD script to evaluate.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 470 Td (Recommended action: No action required for this page type.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 450 Td (SEO-104 | Rich result eligibility | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 435 Td (No JSON-LD script to evaluate.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 420 Td (Recommended action: No action required for this page type.) Tj ET
+0.95 0.92 0.98 rg 38 382 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 391 Td (Website security) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 365 Td (SEO-105 | HTTPS availability | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 350 Td (https:) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 330 Td (SEO-106 | TLS certificate validity | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 315 Td (HTTPS connection validated by Node TLS.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 295 Td (SEO-107 | Certificate expiry | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 280 Td (Certificate expiry in approximately 181 days.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 260 Td (SEO-108 | Mixed content | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 245 Td (0 HTTP resource references on HTTPS page.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 225 Td (SEO-109 | HSTS header | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 210 Td (strict-transport-security header not found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 195 Td (Recommended action: Review the appropriate security header configuration.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 175 Td (SEO-110 | Content Security Policy | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 160 Td (content-security-policy header not found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 145 Td (Recommended action: Review the appropriate security header configuration.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 125 Td (SEO-111 | X-Content-Type-Options | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 110 Td (x-content-type-options header not found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 95 Td (Recommended action: Review the appropriate security header configuration.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 12 of 16) Tj ET
 endstream
 endobj
 29 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 30 0 R >>
 endobj
 30 0 obj
-<< /Length 4058 >>
+<< /Length 3825 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-127 | Business details and schema consistency | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (Requires verified business and location context.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 700 Td (SEO-128 | Service area information | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Requires verified business and location context.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.95 0.92 0.98 rg 38 632 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 641 Td (AI search & GEO) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 615 Td (SEO-129 | ChatGPT search crawler permission | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 600 Td (OAI-SearchBot policy from robots.txt.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 580 Td (SEO-130 | Perplexity search crawler permission | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 565 Td (PerplexityBot policy from robots.txt.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 545 Td (SEO-131 | AI training crawler policies | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 530 Td (GPTBot: not explicitly disallowed; Google-Extended: not explicitly disallowed;) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 515 Td (ClaudeBot: not explicitly disallowed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 500 Td (Recommended action: Set training permissions according to your content policy.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 480 Td (SEO-132 | Search snippet restrictions | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 465 Td (No nosnippet or zero snippet limit detected.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 445 Td (SEO-133 | Semantic content structure | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 430 Td (1 semantic landmarks/elements in static markup.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 415 Td (Recommended action: Organize content for people; semantic tags alone do not determine) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 400 Td (visibility.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 380 Td (SEO-134 | Direct answers and definitions | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 365 Td (Answer quality requires semantic review.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 350 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 330 Td (SEO-135 | Entity consistency | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 315 Td (Entity consistency needs contextual verification.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 300 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 280 Td (SEO-136 | llms.txt availability and validity | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 265 Td (llms.txt returned HTTP 404.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 250 Td (Recommended action: Optional, not required for Google Search.) Tj ET
-0.95 0.92 0.98 rg 38 212 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 221 Td (Social media metadata) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 195 Td (SEO-137 | Open Graph title | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 180 Td (Example services) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 160 Td (SEO-138 | Open Graph description | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 145 Td (A controlled example of a website with structured headings and metadata.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 125 Td (SEO-139 | Open Graph image validity | Warning) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 110 Td (Missing og:image; asset response not tested.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 95 Td (Recommended action: Provide a valid public social preview image.) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 13 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-112 | Frame protection | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (No common frame-control signal detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Review embedding requirements.) Tj ET
+0.95 0.92 0.98 rg 38 682 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 691 Td (Accessibility) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 665 Td (SEO-113 | HTML language | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (HTML language: en) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 630 Td (SEO-114 | Text contrast | Not measured) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 615 Td (The Google speed test did not finish in time. Run it again in Page speed and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 600 Td (Lighthouse.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 585 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 565 Td (SEO-115 | Form labels | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 550 Td (0 controls with no common static label association.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 530 Td (SEO-116 | Unnamed buttons | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 515 Td (0 buttons with no common accessible name signal.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 495 Td (SEO-117 | Unnamed links | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 480 Td (0 anchors with no static text or basic label.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 460 Td (SEO-118 | ARIA validity | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 445 Td (0 ARIA attributes or roles are not valid.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 425 Td (SEO-119 | Keyboard navigation and focus | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 410 Td (No hidden focus outline or changed Tab order was found.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 390 Td (SEO-120 | Main content landmark | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 375 Td (1 main landmarks.) Tj ET
+0.95 0.92 0.98 rg 38 337 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 346 Td (E-E-A-T & local SEO) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 320 Td (SEO-121 | Author attribution | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 305 Td (No common author markup detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 290 Td (Recommended action: Review authorship where relevant.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 270 Td (SEO-122 | Author profile and credentials | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 255 Td (No common author markup detected.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 240 Td (Recommended action: Review authorship where relevant.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 220 Td (SEO-123 | About page | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 205 Td (About link not detected in this page's anchors.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 190 Td (Recommended action: Review applicable business information and legal requirements.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 170 Td (SEO-124 | Contact information | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 155 Td (Contact link not detected in this page's anchors.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 140 Td (Recommended action: Review applicable business information and legal requirements.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 120 Td (SEO-125 | Privacy policy | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 105 Td (Privacy link not detected in this page's anchors.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 90 Td (Recommended action: Review applicable business information and legal requirements.) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 13 of 16) Tj ET
 endstream
 endobj
 31 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 32 0 R >>
 endobj
 32 0 obj
-<< /Length 3863 >>
+<< /Length 4011 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-140 | X card configuration | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (summary) Tj ET
-0.95 0.92 0.98 rg 38 697 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 706 Td (Site-wide SEO) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 680 Td (SEO-141 | Duplicate titles | Warning) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 665 Td (1 duplicate title values in sampled URLs.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (Recommended action: Make relevant page metadata unique.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 630 Td (SEO-142 | Duplicate descriptions | Warning) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 615 Td (1 duplicate description values in sampled URLs.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 600 Td (Recommended action: Make relevant page metadata unique.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 580 Td (SEO-143 | Duplicate primary headings | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 565 Td (1 repeated primary heading values in sampled URLs.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 550 Td (Recommended action: Review repeated heading use.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 530 Td (SEO-144 | Near-duplicate content | Warning) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 515 Td (1 exact repeated substantial text bodies in sample.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 500 Td (Recommended action: Review canonicalization or content differentiation.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 480 Td (SEO-145 | Orphan page candidates | Not measured) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 465 Td (A complete URL universe and link graph are needed to evaluate orphan candidates.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 450 Td (Recommended action: Use a suitable data source or manual inspection.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 430 Td (SEO-146 | Internal click depth | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 415 Td (Maximum observed crawl depth 1. Sampling does not establish site-wide click depth.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 395 Td (SEO-147 | Broken sitemap URLs | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 380 Td (0 sampled sitemap errors out of 2 inspected sitemap targets.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 360 Td (SEO-148 | Non-indexable sitemap URLs | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 345 Td (0 sampled sitemap URLs with exclusion or unavailable HTML signals.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 325 Td (SEO-149 | Canonical chains and conflicts | Passed) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 310 Td (0 observed canonical chains in the sample.) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 290 Td (SEO-150 | Insufficient inbound internal links | Advisory) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 275 Td (0 sampled pages without an observed incoming link; not proof of orphan status.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 260 Td (Recommended action: Review full internal link architecture.) Tj ET
-0.95 0.92 0.98 rg 38 222 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 231 Td (PAGE INVENTORY) Tj ET
-0.13 0.10 0.18 rg BT /F2 10 Tf 40 205 Td (https://example.com/) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 190 Td (Status: 200 | No exclusion detected) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 175 Td (Title: Example services) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 160 Td (H1: Example services) Tj ET
-0.13 0.10 0.18 rg BT /F2 10 Tf 40 145 Td (https://example.com/service) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 130 Td (Status: 200 | No exclusion detected) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 115 Td (Title: Example services) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 100 Td (H1: Example services) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 14 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-126 | Business name address and phone | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (Name: not found. Phone: not found. Address: not found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Recommended action: Show the business name, address and phone on your contact page and) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 705 Td (in the footer, if you serve local customers.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 685 Td (SEO-127 | Business details and schema consistency | Not applicable) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (No business phone number in the schema to compare.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 655 Td (Recommended action: No action required for this page type.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 635 Td (SEO-128 | Service area information | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 620 Td (No service area was found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 605 Td (Recommended action: If you serve certain cities, name them on the page and add) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 590 Td (areaServed to the schema.) Tj ET
+0.95 0.92 0.98 rg 38 552 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 561 Td (AI search & GEO) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 535 Td (SEO-129 | ChatGPT search crawler permission | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 520 Td (OAI-SearchBot policy from robots.txt.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 500 Td (SEO-130 | Perplexity search crawler permission | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 485 Td (PerplexityBot policy from robots.txt.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 465 Td (SEO-131 | AI training crawler policies | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 450 Td (GPTBot: not explicitly disallowed; Google-Extended: not explicitly disallowed;) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 435 Td (ClaudeBot: not explicitly disallowed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 420 Td (Recommended action: Set training permissions according to your content policy.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 400 Td (SEO-132 | Search snippet restrictions | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 385 Td (No nosnippet or zero snippet limit detected.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 365 Td (SEO-133 | Semantic content structure | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 350 Td (1 semantic landmarks/elements in static markup.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 335 Td (Recommended action: Organize content for people; semantic tags alone do not determine) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 320 Td (visibility.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 300 Td (SEO-134 | Direct answers and definitions | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 285 Td (No question headings were found.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 270 Td (Recommended action: Put a direct answer of 40 to 60 words right after each question) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 255 Td (heading.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 235 Td (SEO-135 | Entity consistency | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 220 Td (No brand name was found in the schema or og:site_name.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 205 Td (Recommended action: Use one exact brand name in the schema, og:site_name and page) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 190 Td (text.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 170 Td (SEO-136 | llms.txt availability and validity | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 155 Td (llms.txt returned HTTP 404.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 140 Td (Recommended action: Optional, not required for Google Search.) Tj ET
+0.95 0.92 0.98 rg 38 102 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 111 Td (Social media metadata) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 14 of 16) Tj ET
 endstream
 endobj
 33 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 34 0 R >>
 endobj
 34 0 obj
-<< /Length 831 >>
+<< /Length 3948 >>
 stream
 0.33 0.20 0.52 rg 0 773 595 69 re f
 1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
 1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
-0.95 0.92 0.98 rg 38 732 519 27 re f
-0.33 0.20 0.52 rg BT /F2 13 Tf 47 741 Td (REPORT SCOPE) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 715 Td (Limited static HTML crawl; browser rendering, field Core Web Vitals and external) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (resource measurements not performed.) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 685 Td (Stopped: Controlled two-page fixture; no public website request | Remaining discovered) Tj ET
-0.13 0.10 0.18 rg BT /F1 10 Tf 40 670 Td (URLs: 0) Tj ET
-0.33 0.20 0.52 rg BT /F2 10 Tf 40 655 Td (Contact: seobysaran.in/#contact | seobysaran@gmail.com) Tj ET
-0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 15 of 15) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 750 Td (SEO-137 | Open Graph title | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (Example services) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 715 Td (SEO-138 | Open Graph description | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 700 Td (A controlled example of a website with structured headings and metadata.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 680 Td (SEO-139 | Open Graph image validity | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 665 Td (Missing og:image; asset response not tested.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 650 Td (Recommended action: Provide a valid public social preview image.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 630 Td (SEO-140 | X card configuration | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 615 Td (summary) Tj ET
+0.95 0.92 0.98 rg 38 577 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 586 Td (Site-wide SEO) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 560 Td (SEO-141 | Duplicate titles | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 545 Td (1 duplicate title values in sampled URLs.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 530 Td (Recommended action: Make relevant page metadata unique.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 510 Td (SEO-142 | Duplicate descriptions | Warning) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 495 Td (1 duplicate description values in sampled URLs.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 480 Td (Recommended action: Make relevant page metadata unique.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 460 Td (SEO-143 | Duplicate primary headings | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 445 Td (1 repeated primary heading values in sampled URLs.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 430 Td (Recommended action: Review repeated heading use.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 410 Td (SEO-144 | Near-duplicate content | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 395 Td (2 pages compared. None are nearly the same.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 375 Td (SEO-145 | Orphan page candidates | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 360 Td (0 of 2 sitemap pages have no link from the 2 pages checked.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 340 Td (SEO-146 | Internal click depth | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 325 Td (Maximum observed crawl depth 1. Sampling does not establish site-wide click depth.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 305 Td (SEO-147 | Broken sitemap URLs | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 290 Td (0 sampled sitemap errors out of 2 inspected sitemap targets.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 270 Td (SEO-148 | Non-indexable sitemap URLs | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 255 Td (0 sampled sitemap URLs with exclusion or unavailable HTML signals.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 235 Td (SEO-149 | Canonical chains and conflicts | Passed) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 220 Td (0 observed canonical chains in the sample.) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 200 Td (SEO-150 | Insufficient inbound internal links | Advisory) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 185 Td (0 sampled pages without an observed incoming link; not proof of orphan status.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 170 Td (Recommended action: Review full internal link architecture.) Tj ET
+0.95 0.92 0.98 rg 38 132 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 141 Td (PAGE INVENTORY) Tj ET
+0.13 0.10 0.18 rg BT /F2 10 Tf 40 115 Td (https://example.com/) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 100 Td (Status: 200 | No exclusion detected) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 85 Td (Title: Example services) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 70 Td (H1: Example services) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 15 of 16) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 36 0 R >>
+endobj
+36 0 obj
+<< /Length 1047 >>
+stream
+0.33 0.20 0.52 rg 0 773 595 69 re f
+1 1 1 rg BT /F2 22 Tf 38 808 Td (SEObySaran.) Tj ET
+1 1 1 rg BT /F1 11 Tf 38 789 Td (Website SEO Audit) Tj ET
+0.13 0.10 0.18 rg BT /F2 10 Tf 40 750 Td (https://example.com/service) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 735 Td (Status: 200 | No exclusion detected) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 720 Td (Title: Example services) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 705 Td (H1: Example services) Tj ET
+0.95 0.92 0.98 rg 38 672 519 27 re f
+0.33 0.20 0.52 rg BT /F2 13 Tf 47 681 Td (REPORT SCOPE) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 655 Td (Controlled two-page fixture. The Google speed test is not run for the sample.) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 640 Td (Stopped: Controlled two-page fixture; no public website request | Remaining discovered) Tj ET
+0.13 0.10 0.18 rg BT /F1 10 Tf 40 625 Td (URLs: 0) Tj ET
+0.33 0.20 0.52 rg BT /F2 10 Tf 40 610 Td (Contact: seobysaran.in/#contact | seobysaran@gmail.com) Tj ET
+0.38 0.34 0.44 rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page 16 of 16) Tj ET
 endstream
 endobj
 xref
-0 35
+0 37
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000212 00000 n 
-0000000282 00000 n 
-0000000357 00000 n 
-0000000493 00000 n 
-0000005780 00000 n 
-0000005916 00000 n 
-0000009281 00000 n 
-0000009418 00000 n 
-0000013272 00000 n 
-0000013410 00000 n 
-0000017173 00000 n 
-0000017311 00000 n 
-0000021057 00000 n 
-0000021195 00000 n 
-0000025481 00000 n 
-0000025619 00000 n 
-0000030065 00000 n 
-0000030203 00000 n 
-0000034503 00000 n 
-0000034641 00000 n 
-0000039357 00000 n 
-0000039495 00000 n 
-0000043757 00000 n 
-0000043895 00000 n 
-0000047783 00000 n 
-0000047921 00000 n 
-0000052014 00000 n 
-0000052152 00000 n 
-0000056263 00000 n 
-0000056401 00000 n 
-0000060317 00000 n 
-0000060455 00000 n 
+0000000219 00000 n 
+0000000289 00000 n 
+0000000364 00000 n 
+0000000500 00000 n 
+0000005750 00000 n 
+0000005886 00000 n 
+0000009095 00000 n 
+0000009232 00000 n 
+0000012894 00000 n 
+0000013032 00000 n 
+0000016988 00000 n 
+0000017126 00000 n 
+0000020890 00000 n 
+0000021028 00000 n 
+0000024744 00000 n 
+0000024882 00000 n 
+0000029175 00000 n 
+0000029313 00000 n 
+0000033366 00000 n 
+0000033504 00000 n 
+0000037684 00000 n 
+0000037822 00000 n 
+0000042131 00000 n 
+0000042269 00000 n 
+0000046154 00000 n 
+0000046292 00000 n 
+0000050234 00000 n 
+0000050372 00000 n 
+0000054250 00000 n 
+0000054388 00000 n 
+0000058452 00000 n 
+0000058590 00000 n 
+0000062591 00000 n 
+0000062729 00000 n 
 trailer
-<< /Size 35 /Root 1 0 R >>
+<< /Size 37 /Root 1 0 R >>
 startxref
-61338
+63829
 %%EOF
