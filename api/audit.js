@@ -1,6 +1,6 @@
 import {runAudit} from '../lib/engine.js';
 import {parsePublicUrl} from '../lib/public-fetch.js';
-import {validEmail,saveAudit} from '../lib/audit-store.js';
+import {validEmail,validName,saveAudit} from '../lib/audit-store.js';
 // Local per-instance guard. Configure distributed rate limiting at the deployment edge too.
 let active=0;
 const quota=new Map(),WINDOW=60000;
@@ -12,15 +12,15 @@ export default async function handler(req,res){
  if(req.headers['content-type']&&!String(req.headers['content-type']).includes('application/json'))return res.status(415).json({error:'JSON required'});
  let body=req.body;
  try{if(typeof body==='string'){if(body.length>4000)return res.status(413).json({error:'Request too large'});body=JSON.parse(body)}}catch{return res.status(400).json({error:'Invalid JSON'})}
- if(!body||typeof body!=='object'||body.permission!==true||body.noticeVersion!=='audit-v2'||!validEmail(body.email))return res.status(400).json({error:'Valid email, website permission and current privacy notice agreement are required.'});
+ if(!body||typeof body!=='object'||body.permission!==true||body.noticeVersion!=='audit-v5'||!validName(body.name)||!validEmail(body.email))return res.status(400).json({error:'Valid name, email, website permission and current privacy notice agreement are required.'});
  let url;try{url=parsePublicUrl(body.url)}catch(e){return res.status(400).json({error:e.message})}
- if(![1,5,10,15].includes(Number(body.limit)))return res.status(400).json({error:'Choose a supported limit (1, 5, 10 or 15).'});
+ if(Number(body.limit)!==15)return res.status(400).json({error:'The audit uses a fixed maximum of 15 pages.'});
  const ip=(Array.isArray(req.headers['x-vercel-forwarded-for'])?req.headers['x-vercel-forwarded-for'][0]:req.headers['x-vercel-forwarded-for'])?.split(',')[0]?.trim()||req.socket?.remoteAddress;
  if(active>=2||!allow(ip)){res.setHeader('Retry-After','60');return res.status(429).json({error:'Audit capacity reached. Try again shortly.'})}
  active++;
  try{
   const report=await runAudit(url.href,{limit:Number(body.limit)});
-  let saved={saved:false,leadSaved:false};try{saved=await saveAudit(report,{email:body.email,contactConsent:body.contactConsent===true})}catch{ /* audit is still available even if storage is unavailable */ }
+  let saved={saved:false,leadSaved:false};try{saved=await saveAudit(report,{name:body.name,email:body.email,newsletterOptIn:body.newsletterOptIn===true})}catch{ /* audit is still available even if storage is unavailable */ }
   return res.status(200).json({...report,...saved});
- }catch(e){return res.status(500).json({error:'Audit could not finish. Try a smaller crawl or contact Saran.'})}finally{active--}
+ }catch(e){return res.status(500).json({error:'Audit could not finish. Try again later or contact Saran.'})}finally{active--}
 }
