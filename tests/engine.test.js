@@ -54,3 +54,31 @@ test('page metrics are actual HTML observations, not fabricated browser measurem
  assert.equal(signals.social['og:title'],'');assert.ok(signals.htmlBytes>signals.textBytes);
  assert.equal(r.ruleResults.find(x=>x.id==='SEO-072').status,'not_measured');
 });
+
+test('readability follows the Flesch formula, bands and English-only limits',async()=>{
+ const {analyseReadability,countSyllables,readingLevel}=await import('../lib/readability.js');
+ for(const [w,n] of [['are',1],['use',1],['website',2],['readability',5],['created',3],['table',2],['PDF',3]])assert.equal(countSyllables(w),n,w);
+ assert.equal(readingLevel(60).grade,'8th–9th grade');assert.equal(readingLevel(70).grade,'8th–9th grade');assert.equal(readingLevel(71).grade,'7th grade');assert.equal(readingLevel(59).grade,'10th–12th grade');
+ const easy=analyseReadability(['The dog ran to the park and sat in the sun. '.repeat(12)]);
+ // 11 words and 11 syllables per sentence: 206.835 - 11.165 - 84.6 = 111, capped at 100.
+ assert.equal(easy.score,100);assert.equal(easy.wordsPerSentence,11);
+ const {load}=await import('cheerio'),{readableBlocks}=await import('../lib/readability.js');const $=load('<main><h2>Title</h2><p>First <a href="/a">linked</a> text.</p><p><a href="/a">Home</a><a href="/b">Blog</a></p><nav>Menu</nav><button>Go</button><ul><li>List item</li></ul></main>');
+ assert.deepEqual(readableBlocks($,$('main')),['First linked text.','List item']);
+ assert.equal(analyseReadability(['We sell shoes. They are good.']).score,null);
+ assert.match(analyseReadability(['यह एक परीक्षण वाक्य है और इसमें कई शब्द हैं। '.repeat(20)]).reason,/English/);
+});
+
+test('speed tests need a matching audit, stay within the limit and never expose the key',async()=>{
+ const {createHash}=await import('node:crypto');const {validSpeedRequest,claimSpeedTest,pageSpeedKey,runPageSpeed,parsePageSpeed,MAX_TESTS}=await import('../lib/pagespeed.js');
+ const token='a'.repeat(64),body={auditId:'12345678-1234-4123-8123-123456789012',shareToken:token,device:'mobile',url:'https://example.com/'};
+ assert.equal(validSpeedRequest(body),true);assert.equal(validSpeedRequest({...body,device:'tv'}),false);assert.equal(validSpeedRequest({...body,shareToken:'x'}),false);
+ const run={domain:'example.com',shareTokenHash:createHash('sha256').update(token).digest('hex'),expiresAt:{toMillis:()=>Date.now()+1000},speedTests:MAX_TESTS-1};
+ const db={collection:()=>({doc:()=>({})}),runTransaction:f=>f({get:async()=>({data:()=>run}),update:(_,v)=>Object.assign(run,v)}),doc:p=>({get:async()=>({data:()=>p==='config/ai'?{psi:'SECRET-KEY'}:null})})};
+ await assert.rejects(claimSpeedTest(db,body,'other.com'),{status:403});await assert.rejects(claimSpeedTest(db,{...body,shareToken:'b'.repeat(64)},'example.com'),{status:403});
+ await claimSpeedTest(db,body,'www.example.com');assert.equal(run.speedTests,MAX_TESTS);await assert.rejects(claimSpeedTest(db,body,'example.com'),{status:429});
+ assert.equal(await pageSpeedKey(db),'SECRET-KEY');
+ for(const [status,message,expected] of [[429,'Quota',429],[403,'Requests from referer SECRET-KEY are blocked',503],[400,'Lighthouse returned error: NO_FCP',502]])await assert.rejects(runPageSpeed(body.url,'mobile','SECRET-KEY',{fetcher:async()=>({ok:false,status,json:async()=>({error:{message}})})}),e=>e.status===expected&&!e.message.includes('SECRET'));
+ assert.throws(()=>parsePageSpeed({}),{status:502});
+ const ok=parsePageSpeed({lighthouseResult:{categories:{performance:{title:'Performance',score:.42,auditRefs:[{id:'x',group:'diagnostics'}]}},audits:{x:{title:'Slow `thing`',description:'Fix it. [Learn more](https://a.b).',score:.2,scoreDisplayMode:'metricSavings'}}}});
+ assert.equal(ok.categories[0].score,42);assert.deepEqual([ok.categories[0].issues[0].title,ok.categories[0].issues[0].detail],['Slow thing','Fix it.']);
+});
