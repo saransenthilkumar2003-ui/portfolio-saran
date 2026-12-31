@@ -272,36 +272,40 @@
       .cta-actions { flex-direction: column; align-items: stretch; }
     }
   </style>
+<link rel="stylesheet" href="/assets/site-nav.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="wrap nav">
-    <a class="brand" href="/"><img alt="" src="/assets/favicon.png" />SEOBySaran.</a>
-    <nav aria-label="Primary" class="links">
-      <a href="/">Home</a>
-      <a href="/about/">About</a>
-      <a href="/projects/">Projects</a>
-      <a href="/case-studies/">Case Studies</a>
-      <a href="/#Capabilities">Capabilities</a>
-      <a aria-current="page" href="/blog/">Blogs</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="button" href="/audit/">Audit your site</a>
-    <details class="mobile">
-      <summary>Menu ☰</summary>
-      <nav aria-label="Mobile">
-        <a href="/">Home</a>
-        <a href="/about/">About</a>
-        <a href="/projects/">Projects</a>
-        <a href="/case-studies/">Case Studies</a>
-        <a href="/#Capabilities">Capabilities</a>
-        <a aria-current="page" href="/blog/">Blogs</a>
-        <a href="/#contact">Contact</a>
-        <a href="/audit/">Audit your site</a>
-      </nav>
-    </details>
-  </header>
+  <header class="sn-header">
+<div class="sn-shell">
+<a class="sn-brand" href="/" aria-label="SEO by Saran home"><img src="/assets/favicon.png" alt="" width="25" height="25"><span>SEOBySaran.</span></a>
+<nav class="sn-links" aria-label="Primary">
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/" aria-current="page">Blogs</a>
+<a href="/#contact">Contact</a>
+</nav>
+<div class="sn-actions"><a class="sn-cta" href="/audit/">Audit your site</a>
+<button class="sn-toggle" type="button" aria-controls="snMenu" aria-expanded="false" aria-label="Open menu"><span class="sn-stack"><span></span><span></span><span></span></span></button>
+</div>
+</div>
+<div class="sn-panel" id="snMenu">
+<nav aria-label="Mobile">
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/" aria-current="page">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Audit your site</a>
+</nav>
+</div>
+</header>
 
   <main id="main" class="blog-main">
     <div class="wrap">
@@ -511,28 +515,22 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <div class="foot">
-        <div>
-          <a class="brand" href="/">SEOBySaran.</a>
-          <p>SEO · AEO · GEO · Bengaluru, India</p>
-        </div>
-        <nav aria-label="Footer">
-          <a href="/">Home</a>
-          <a href="/about/">About</a>
-          <a href="/case-studies/">Case Studies</a>
-          <a aria-current="page" href="/blog/">Blogs</a>
-          <a href="https://www.linkedin.com/in/saran-senthilkumar1302">LinkedIn</a>
-          <a href="mailto:seobysaran@gmail.com">Email</a>
-          <a href="/projects/">Projects</a>
-          <a href="/audit/">Free SEO audit</a>
-          <a href="/ai-visibility-checker/">AI SEO tools</a>
-        </nav>
-      </div>
-      <p class="copyright">© 2026 SEO by Saran. Inspired by Chiku. Built with consistency.</p>
-    </div>
-  </footer>
+  <footer class="sn-footer">
+<div class="sn-footer-in">
+<div>© 2026 SEOBySaran (seobysaran.in) · SEO by Saran, Bengaluru</div>
+<div class="sn-footer-links">
+<a href="/about/">About</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/blog/" aria-current="page">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Free SEO audit</a>
+<a href="/ai-visibility-checker/">AI SEO tools</a>
+<a href="/projects/">Projects</a>
+</div>
+</div>
+</footer>
+<script src="/assets/site-nav.js" defer></script>
 
   <script>
     const search = document.getElementById('search');

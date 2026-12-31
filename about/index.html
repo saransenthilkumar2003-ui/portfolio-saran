@@ -252,40 +252,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .footer-inner{flex-direction:column;align-items:flex-start}
 }
 </style>
+<link rel="stylesheet" href="/assets/site-nav.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="nav-inner">
-    <a aria-label="SEO by Saran home" class="brand" href="/">
-      <img alt="SEObySaran logo" src="/assets/favicon.png"/>
-      <span>SEOBySaran.</span>
-    </a>
-    <nav aria-label="Primary" class="nav-links">
-      <a href="/">Home</a>
-      <a aria-current="page" href="/about/">About</a>
-      <a href="/projects/">Projects</a>
-      <a href="/case-studies/">Case Studies</a>
-      <a href="/#capabilities">Capabilities</a>
-      <a href="/blog/">Blogs</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-    <a class="nav-cta" href="/audit/">Audit your site</a>
-    <details class="mobile-nav">
-      <summary>Menu</summary>
-      <nav aria-label="Mobile" class="mobile-drawer">
-        <a href="/">Home</a>
-        <a aria-current="page" href="/about/">About</a>
-        <a href="/projects/">Projects</a>
-        <a href="/case-studies/">Case Studies</a>
-        <a href="/#capabilities">Capabilities</a>
-        <a href="/blog/">Blogs</a>
-        <a href="/#contact">Contact</a>
-        <a href="/audit/">Audit your site</a>
-      </nav>
-    </details>
-  </div>
+<header class="sn-header">
+<div class="sn-shell">
+<a class="sn-brand" href="/" aria-label="SEO by Saran home"><img src="/assets/favicon.png" alt="" width="25" height="25"><span>SEOBySaran.</span></a>
+<nav class="sn-links" aria-label="Primary">
+<a href="/">Home</a>
+<a href="/about/" aria-current="page">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/">Blogs</a>
+<a href="/#contact">Contact</a>
+</nav>
+<div class="sn-actions"><a class="sn-cta" href="/audit/">Audit your site</a>
+<button class="sn-toggle" type="button" aria-controls="snMenu" aria-expanded="false" aria-label="Open menu"><span class="sn-stack"><span></span><span></span><span></span></span></button>
+</div>
+</div>
+<div class="sn-panel" id="snMenu">
+<nav aria-label="Mobile">
+<a href="/">Home</a>
+<a href="/about/" aria-current="page">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Audit your site</a>
+</nav>
+</div>
 </header>
 
 <main id="main">
@@ -516,33 +515,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   </section>
 </main>
 
-<footer class="footer">
-  <div class="footer-inner">
-    <div>© 2026 SEO by Saran. Built for search visibility and AI discovery.</div>
-    <nav aria-label="Footer" class="footer-links">
-      <a href="/about/" aria-current="page">About</a>
-      <a href="/#capabilities">Capabilities</a>
-      <a href="/case-studies/">Case Studies</a>
-      <a href="/blog/">Blogs</a>
-      <a href="/#contact">Contact</a>
-      <a href="/projects/">Projects</a>
-      <a href="/audit/">Free SEO audit</a>
-      <a href="/ai-visibility-checker/">AI SEO tools</a>
-    </nav>
-  </div>
+<footer class="sn-footer">
+<div class="sn-footer-in">
+<div>© 2026 SEOBySaran (seobysaran.in) · SEO by Saran, Bengaluru</div>
+<div class="sn-footer-links">
+<a href="/about/" aria-current="page">About</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/blog/">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Free SEO audit</a>
+<a href="/ai-visibility-checker/">AI SEO tools</a>
+<a href="/projects/">Projects</a>
+</div>
+</div>
 </footer>
+<script src="/assets/site-nav.js" defer></script>
 
-<script>
-(()=>{
-  const nav = document.querySelector('.mobile-nav');
-  if (!nav) return;
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.open) { nav.open = false; nav.querySelector('summary')?.focus(); }
-  });
-  document.addEventListener('click', e => {
-    if (nav.open && !nav.contains(e.target)) nav.open = false;
-  });
-})();
-</script>
 </body>
 </html>

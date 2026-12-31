@@ -617,47 +617,41 @@
       .brand { font-size: 18px; }
     }
   </style>
+<link rel="stylesheet" href="/assets/site-nav.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Navbar (SEOBySaran Homepage Style) -->
-  <header class="site-header">
-    <div class="nav-shell">
-      <a aria-label="SEO by Saran home" class="brand" href="https://seobysaran.in/">
-        <img alt="" src="https://seobysaran.in/assets/favicon.png" />
-        <span>SEOBySaran<i>.</i></span>
-      </a>
-      <nav aria-label="Primary" class="nav-links">
-        <a href="https://seobysaran.in/">Home</a>
-        <a href="https://seobysaran.in/about/">About</a>
-        <a href="https://seobysaran.in/projects/">Projects</a>
-        <a href="https://seobysaran.in/case-studies/">Case Studies</a>
-        <a href="https://seobysaran.in/#Capabilities">Capabilities</a>
-        <a aria-current="true" href="https://seobysaran.in/blog/">Blogs</a>
-        <a href="https://seobysaran.in/#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn small primary" href="https://seobysaran.in/audit/">Audit your site</a>
-        <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button">
-          <span class="stack"><span></span><span></span><span></span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-panel" id="mobileMenu">
-      <nav aria-label="Mobile">
-        <a href="https://seobysaran.in/">Home</a>
-        <a href="https://seobysaran.in/about/">About</a>
-        <a href="https://seobysaran.in/projects/">Projects</a>
-        <a href="https://seobysaran.in/case-studies/">Case Studies</a>
-        <a href="https://seobysaran.in/#Capabilities">Capabilities</a>
-        <a href="https://seobysaran.in/blog/">Blogs</a>
-        <a href="https://seobysaran.in/#contact">Contact</a>
-        <a href="https://seobysaran.in/audit/">Audit your site</a>
-      </nav>
-    </div>
-  </header>
+  <header class="sn-header">
+<div class="sn-shell">
+<a class="sn-brand" href="/" aria-label="SEO by Saran home"><img src="/assets/favicon.png" alt="" width="25" height="25"><span>SEOBySaran.</span></a>
+<nav class="sn-links" aria-label="Primary">
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/" aria-current="true">Blogs</a>
+<a href="/#contact">Contact</a>
+</nav>
+<div class="sn-actions"><a class="sn-cta" href="/audit/">Audit your site</a>
+<button class="sn-toggle" type="button" aria-controls="snMenu" aria-expanded="false" aria-label="Open menu"><span class="sn-stack"><span></span><span></span><span></span></span></button>
+</div>
+</div>
+<div class="sn-panel" id="snMenu">
+<nav aria-label="Mobile">
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/" aria-current="true">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Audit your site</a>
+</nav>
+</div>
+</header>
 
   <!-- Main Blog Content -->
   <main class="wrap" id="main">
@@ -1277,47 +1271,26 @@
   </main>
 
   <!-- Footer (SEOBySaran Homepage Style) -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>© 2026 SEOBySaran (seobysaran.in) · SEO by Saran, Bengaluru</div>
-      <div class="footer-links">
-        <a href="https://seobysaran.in/about/">About</a>
-        <a href="https://seobysaran.in/#Capabilities">Capabilities</a>
-        <a href="https://seobysaran.in/case-studies/">Case Studies</a>
-        <a href="https://seobysaran.in/blog/">Blogs</a>
-        <a href="https://seobysaran.in/#contact">Contact</a>
-        <a href="https://seobysaran.in/audit/">Free SEO audit</a>
-        <a href="https://seobysaran.in/ai-visibility-checker/">AI SEO tools</a>
-        <a href="https://seobysaran.in/projects/">Projects</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="sn-footer">
+<div class="sn-footer-in">
+<div>© 2026 SEOBySaran (seobysaran.in) · SEO by Saran, Bengaluru</div>
+<div class="sn-footer-links">
+<a href="/about/">About</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/case-studies/">Case Studies</a>
+<a href="/blog/" aria-current="true">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Free SEO audit</a>
+<a href="/ai-visibility-checker/">AI SEO tools</a>
+<a href="/projects/">Projects</a>
+</div>
+</div>
+</footer>
+<script src="/assets/site-nav.js" defer></script>
 
   <script>
     (() => {
       const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-
-      // Mobile menu toggle
-      const toggle = $('.menu-toggle');
-      const panel = $('#mobileMenu');
-      function setMenu(open) {
-        panel.classList.toggle('show', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      }
-      if (toggle && panel) {
-        toggle.addEventListener('click', () => setMenu(!panel.classList.contains('show')));
-        panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape' && panel.classList.contains('show')) {
-            setMenu(false);
-            toggle.focus();
-          }
-        });
-        document.addEventListener('click', e => {
-          if (!panel.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
-        });
-      }
 
       // Circular Share Bar
       $$('.share-bar').forEach(bar => {

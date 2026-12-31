@@ -1,0 +1,48 @@
+/* Shared navbar and footer for every page except the homepage, which carries the
+   same design inline. The doubled .sn-* classes keep page styles from overriding it. */
+.sn-header.sn-header,.sn-footer.sn-footer{display:block;box-sizing:border-box;width:100%;max-width:none;margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.5;letter-spacing:normal;text-align:left}
+.sn-header.sn-header *,.sn-footer.sn-footer *{box-sizing:border-box;font-family:inherit;line-height:inherit}
+.sn-header.sn-header{position:relative;z-index:50;min-height:0;padding:0;background:#fff;color:#141318;font-size:16px;border:0;border-bottom:1px solid #f4f4f4;box-shadow:none}
+.sn-header.sn-sticky{position:sticky;top:0}
+.sn-header.sn-header .sn-shell{display:flex;align-items:center;justify-content:space-between;gap:22px;width:min(1440px,calc(100% - 64px));height:76px;margin:auto;padding:0}
+.sn-header.sn-header a,.sn-footer.sn-footer a{text-decoration:none}
+.sn-header.sn-header .sn-brand{display:flex;align-items:center;gap:7px;margin:0;color:#141318;font-weight:800;font-size:22px;letter-spacing:-.055em;white-space:nowrap}
+.sn-header.sn-header .sn-brand img{display:block;width:25px;height:25px;max-width:100%;margin:0}
+.sn-header.sn-header .sn-links{display:flex;align-items:center;gap:25px;margin:0;padding:0;font-size:13px;font-weight:500}
+.sn-header.sn-header .sn-links a{padding:0;color:#171717;font-size:13px;font-weight:500}
+.sn-header.sn-header .sn-actions{display:flex;align-items:center;gap:10px;margin:0}
+.sn-header.sn-header .sn-cta{display:inline-flex;align-items:center;justify-content:center;min-height:36px;margin:0;padding:0 16px;border:1px solid #141318;border-radius:999px;background:#141318;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.sn-header.sn-header .sn-toggle{display:none;flex:0 1 auto;align-items:center;justify-content:center;width:46px;height:46px;min-height:0;margin:0;padding:0;border:1px solid #e9e9e9;border-radius:50%;background:#fff;box-shadow:none;cursor:pointer}
+.sn-header.sn-header .sn-stack{display:grid;gap:4px}
+.sn-header.sn-header .sn-stack span{display:block;width:18px;height:2px;border-radius:999px;background:#141318}
+.sn-header.sn-header .sn-panel{display:none;position:absolute;top:76px;left:16px;right:16px;max-height:calc(100dvh - 90px);padding:18px;overflow:auto;border:1px solid #e9e9e9;border-radius:8px;background:#fff}
+.sn-header.sn-header .sn-panel nav{display:grid;gap:10px;margin:0;padding:0}
+.sn-header.sn-header .sn-panel a{display:block;padding:12px 8px;border-bottom:1px solid #f0edf4;color:#141318;font-size:16px;font-weight:600}
+.sn-header.sn-header .sn-panel a:last-child{border-bottom:0}
+.sn-header.sn-header a:focus-visible,.sn-header.sn-header button:focus-visible,.sn-footer.sn-footer a:focus-visible{outline:2px solid #171717;outline-offset:4px}
+.sn-footer.sn-footer{padding:26px 0 46px;border:0;background:#fff;color:#6f6979;font-size:14px}
+.sn-footer.sn-footer .sn-footer-in{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1200px,calc(100% - 32px));margin:0 auto;padding:0}
+.sn-footer.sn-footer .sn-footer-links{display:flex;flex-wrap:wrap;gap:16px;margin:0}
+.sn-footer.sn-footer a{padding:0;color:#6f6979;font-size:14px;font-weight:400}
+@media(max-width:1100px){
+.sn-header.sn-header .sn-links{display:none}
+.sn-header.sn-header .sn-toggle{display:flex}
+.sn-header.sn-header .sn-panel.show{display:block}
+.sn-header.sn-header .sn-shell{width:calc(100% - 40px)}
+}
+@media(max-width:720px){
+.sn-header.sn-header .sn-shell{gap:10px;width:calc(100% - 32px);height:64px}
+.sn-header.sn-header .sn-brand{font-size:20px}
+.sn-header.sn-header .sn-brand img{width:22px;height:22px}
+.sn-header.sn-header .sn-actions{gap:8px}
+.sn-header.sn-header .sn-cta{min-height:34px;padding:0 12px}
+.sn-header.sn-header .sn-toggle{width:40px;height:40px}
+.sn-header.sn-header .sn-panel{top:64px}
+.sn-footer.sn-footer .sn-footer-in{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:420px){
+.sn-header.sn-header .sn-shell{gap:6px}
+.sn-header.sn-header .sn-brand{font-size:18px}
+.sn-header.sn-header .sn-cta{padding:0 10px;font-size:11px}
+}
+@media print{.sn-header.sn-header,.sn-footer.sn-footer{display:none}}
