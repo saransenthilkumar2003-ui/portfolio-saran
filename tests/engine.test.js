@@ -46,6 +46,14 @@ test('preview endpoint refuses private addresses without fetching',async()=>{
  }
 });
 
+test('website picture comes from a desktop speed test and must be a real image',async()=>{
+ const {pageScreenshot}=await import('../lib/pagespeed.js');let asked;
+ const reply=data=>({fetcher:async u=>{asked=new URL(u);return {ok:true,json:async()=>({lighthouseResult:{audits:{'final-screenshot':{details:{data}}}}})}}});
+ assert.equal(await pageScreenshot('https://example.com/','KEY',reply('data:image/jpeg;base64,AAAA')),'data:image/jpeg;base64,AAAA');
+ assert.equal(asked.searchParams.get('strategy'),'desktop');assert.deepEqual(asked.searchParams.getAll('category'),['performance']);
+ for(const bad of [undefined,'https://example.com/a.jpg','data:image/svg+xml;base64,AAAA'])await assert.rejects(pageScreenshot('https://example.com/','KEY',reply(bad)),{status:502});
+});
+
 test('page metrics are actual HTML observations, not fabricated browser measurements',async()=>{
  const r=await runAudit(origin,{limit:5,fetcher:fixture});
  const signals=r.pages[0].pageSignals;
