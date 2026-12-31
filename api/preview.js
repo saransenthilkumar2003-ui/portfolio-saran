@@ -1,7 +1,11 @@
-// Verify public DNS before allowing a browser-only preview. Never proxy page content.
+// Picture of the audited website for the scanning screen, taken by Google PageSpeed.
+// Works for websites that block embedding. Public DNS is verified before Google is asked.
+import {database} from '../lib/audit-store.js';
+import {pageSpeedKey,pageScreenshot} from '../lib/pagespeed.js';
 import {parsePublicUrl,resolvePublic} from '../lib/public-fetch.js';
+export const config={maxDuration:60};
 let active=0;
-const quotas=new Map();
+const quotas=new Map(),pictures=new Map(),KEEP=600000;
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='POST')return res.status(405).json({error:'POST required'});
@@ -15,7 +19,17 @@ export default async function handler(req,res){
  const q=quotas.get(ip)||{n:0,until:now+60000};
  if(active>=4||q.n>=4||quotas.size>=1000&&!quotas.has(ip))return res.status(429).json({error:'Preview capacity reached'});
  q.n++;quotas.set(ip,q);active++;
- try{await resolvePublic(url.hostname);return res.status(200).json({url:url.href})}
- catch{return res.status(400).json({error:'Website preview unavailable'})}
+ try{
+  for(const [key,value] of pictures)if(value.until<=now)pictures.delete(key);
+  let image=pictures.get(url.href)?.image;
+  if(!image){
+   await resolvePublic(url.hostname);
+   image=await pageScreenshot(url.href,await pageSpeedKey(database()));
+   if(pictures.size>=30)pictures.delete(pictures.keys().next().value);
+   pictures.set(url.href,{image,until:Date.now()+KEEP});
+  }
+  return res.status(200).json({url:url.href,image});
+ }
+ catch(e){return res.status(e.status||400).json({error:'Website preview unavailable'})}
  finally{active--}
 }
