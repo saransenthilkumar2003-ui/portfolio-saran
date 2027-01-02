@@ -377,6 +377,7 @@ a.primary,a.secondary{text-decoration:none}
 }</script>
 <link rel="stylesheet" href="/assets/site-nav.css">
 <script src="/assets/analytics.js" defer></script>
+<script src="/audit/report-pdf.js" defer></script>
 </head>
 <body>
 <header class="sn-header">
@@ -454,7 +455,7 @@ a.primary,a.secondary{text-decoration:none}
 <button type="button" role="tab" id="tour-tab-issues" aria-controls="tourPanel" data-view="issues"><strong>Issues and fixes</strong><span>What is wrong, where it is and how to fix it</span></button>
 <button type="button" role="tab" id="tour-tab-reading" aria-controls="tourPanel" data-view="reading"><strong>Readability</strong><span>How easy each page is to read</span></button>
 <button type="button" role="tab" id="tour-tab-checks" aria-controls="tourPanel" data-view="checks"><strong>All 150 checks</strong><span>What passed, and what still needs you</span></button></div>
-<div class="actions"><button class="primary sample-open" type="button">Open sample report</button><a class="secondary" href="media/sample-audit.pdf" download>Download sample PDF</a></div></div>
+<div class="actions"><button class="primary sample-open" type="button">Open sample report</button><a class="secondary" href="media/sample-audit.pdf" download>Download sample PDF</a></div><p class="small">See the <a href="/seo-audit-report-sample/">SEO audit report sample explained</a>, with a free Excel template.</p></div>
 <div class="tour-panel" id="tourPanel" role="tabpanel" tabindex="0" aria-live="polite"></div></div></section>
 <section class="content" id="why"><div class="wrap"><h2 class="heading">Why use SEObySaran's free SEO audit tool?</h2><p class="lead">A straightforward checker for people who want evidence and next steps rather than an unexplained score.</p><div class="value-grid"><article><h3>Audit up to 15 pages</h3><p>Review a focused sample of up to 15 public internal URLs.</p></article><article><h3>Technical and on-page checks</h3><p>Identify common issues in HTML, link structure, metadata and search-access signals.</p></article><article><h3>Page-level findings</h3><p>See the affected URL alongside evidence and a recommendation.</p></article><article><h3>Downloadable reports</h3><p>Save findings, page inventory and rule outcomes to share with your team.</p></article><article><h3>No installation required</h3><p>Run the tool in your browser. You only need permission to audit the site.</p></article><article><h3>Transparent coverage</h3><p>Separate what was measured from advisory, unmeasured and non-applicable checks.</p></article></div></div></section>
 <section class="content product-section" id="guide"><div class="wrap product-duo"><div class="product-copy"><h2 class="heading">How to fix the issues found in your audit</h2><p class="lead">Turn findings into a manageable improvement plan.</p><ol class="walk-steps"><li><strong>Start with accessibility and indexing.</strong> Review unsuccessful responses, unexpected robots restrictions and canonical conflicts.</li><li><strong>Improve shared templates and key pages.</strong> Fix missing or duplicate titles, unclear headings and broken internal links where you can verify them.</li><li><strong>Share and assign the work.</strong> Download the PDF and give each task to the right developer or content owner.</li><li><strong>Re-audit after changes.</strong> Use the same URL scope, compare evidence and confirm critical indexation changes in Search Console.</li></ol><p class="small">Not every warning means something is wrong. Review intentional indexing restrictions, page purpose and crawl coverage before editing.</p></div>
@@ -868,47 +869,10 @@ function renderFindings(){
 $("categoryFilter").onchange=()=>renderFindings();
 function fname(){return (current.demo?"SAMPLE-":"")+"SEObySaran-"+new URL(current.start).hostname.replace(/[^a-z0-9.-]/gi,"_")+"-"+current.date.slice(0,10)}
 function download(name,blob){const a=create("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+// The layout lives in report-pdf.js. This collects what the report needs.
 function pdfReport(r){
- const clean=v=>String(v??"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7E]/g,"?");
- const esc=v=>clean(v).replace(/([\\()])/g,"\\$1");
- const purple="0.33 0.20 0.52",dark="0.13 0.10 0.18",muted="0.38 0.34 0.44",light="0.95 0.92 0.98";
- let sheets=[],lines=[],y=750;
- function box(x,y,w,h,color){lines.push(`${color} rg ${x} ${y} ${w} ${h} re f`)}
- function text(t,x,yy,size=10,bold=false,color=dark){lines.push(`${color} rg BT /${bold?"F2":"F1"} ${size} Tf ${x} ${yy} Td (${esc(t)}) Tj ET`)}
- function page(){if(lines.length)sheets.push(lines.join("\n"));lines=[];box(0,773,595,69,purple);text("SEObySaran.",38,808,22,true,"1 1 1");text("Website SEO Audit",38,789,11,false,"1 1 1");y=750}
- function wrap(t,size=10,width=510){let s=clean(t),max=Math.max(8,Math.floor(width/(size*.59))),parts=[];while(s.length>max){let i=s.lastIndexOf(" ",max);if(i<max/2)i=max;parts.push(s.slice(0,i));s=s.slice(i).trimStart()}parts.push(s);return parts}
- function ensure(h){if(y-h<45)page()}
- function line(t,size=10,bold=false,color=dark){for(const part of wrap(t,size)){ensure(size+5);text(part,40,y,size,bold,color);y-=size+5}}
- function section(t){ensure(55);y-=12;box(38,y-6,519,27,light);text(t,47,y+3,13,true,purple);y-=23}
- page();
- line(r.demo?"Sample audit - controlled fixture":"Website audit",12,true,purple);line(r.start,18,true);line("Generated: "+r.date.slice(0,10),10,false,muted);
- ensure(113);box(38,y-100,519,104,light);text("SEO HEALTH SCORE",50,y-19,10,true,purple);text(r.score===null?"Not measured":r.score+" / 100",50,y-54,28,true,purple);
- box(50,y-67,210,5,"0.86 0.81 0.92");if(Number.isFinite(r.score))box(50,y-67,210*r.score/100,5,purple);
- text("HTML pages analysed: "+r.checked,300,y-25,11,true);text("URLs attempted: "+r.pages.length,300,y-43,10);text("Issue occurrences: "+r.findings.length,300,y-59,10);text("Measured scoring rules: "+(r.coverage?.measured??"N/A"),300,y-76,10);
- y-=113;line("Custom checklist score based on applicable measured rules, not a Google ranking score. The mobile speed test of the first page is included when it finished in time.",10,false,muted);
- section("AUDIT CATEGORY SCORES");
- const scores=Array.isArray(r.categoryScores)?r.categoryScores:[];
- for(let i=0;i<scores.length;i+=2){ensure(46);for(let j=0;j<2;j++){const c=scores[i+j];if(!c)continue;const x=38+j*263,yy=y;box(x,yy-34,255,39,light);text(clean(c.name).slice(0,39),x+8,yy-8,10,true,purple);text((c.score==null?"Not measured":c.score+"/100")+" | "+c.measured+"/"+c.total+" measured"+(c.score!=null&&c.measured<c.total/2?" - limited data":""),x+8,yy-22,9,false,muted);box(x+8,yy-29,237,3,"0.86 0.81 0.92");if(Number.isFinite(c.score))box(x+8,yy-29,237*c.score/100,3,purple)}y-=44}
- line("Coverage: "+(r.coverage?.advisory??"N/A")+" advisory | "+(r.coverage?.notMeasured??"N/A")+" not measured | "+(r.coverage?.notApplicable??"N/A")+" not applicable",10,false,muted);
- page();section("PRIMARY PAGE METRICS");const p=r.pages.find(p=>p.pageSignals),signals=p?.pageSignals;
- if(p&&signals){line(p.url,10,true);line("Internal links: "+signals.internalLinks+" | External links: "+signals.externalLinks+" | Images: "+signals.images+" | Script elements: "+signals.scripts);line("Static words: "+signals.words+" | HTML size: "+formatBytes(signals.htmlBytes)+" | Main text: "+formatBytes(signals.textBytes));const rd=p.readability;if(rd)line(Number.isFinite(rd.score)?"Reading score: "+rd.score+"/100 | "+rd.grade+" level | "+rd.wordsPerSentence+" words per sentence | Target: 60-70 (8th-9th grade)":"Readability: "+rd.reason);line("Counts are static HTML occurrences; asset/link response status is not measured.",10,false,muted);
- section("HEADING STRUCTURE");
- for(let n=1;n<=6;n++){const group=signals.headingGroups?.["h"+n];line("H"+n+" - "+(group?.count??0)+" headings",11,true,purple);for(const t of group?.text||[])line(t||"(empty heading)");if(group?.count>group.text.length)line("Showing "+group.text.length+" of "+group.count+" headings.",9,false,muted)}
- section("SOCIAL METADATA");for(const [k,v] of Object.entries(signals.social||{})){line(k,10,true,purple);line(v||"Not declared")}
- }else line("Page-level metrics and metadata are not available.");
- section("PAGE SPEED AND LIGHTHOUSE");const tests=[...speedResults].filter(([,v])=>v.state==="done").map(([k,v])=>({device:k.split("|")[1],url:k.split("|").slice(2).join("|"),...v.data}));
- if(!tests.length)line("No speed test was finished when this report was downloaded.");
- for(const t of tests){ensure(70);line(t.url+" | "+t.device,10,true,purple);line(t.categories.map(c=>c.title+": "+(c.score??"-")+"/100").join(" | "));line("Lab test: "+t.lab.map(m=>m.name+" "+m.value).join(" | "));const vitals=(t.page||t.origin||[]).filter(m=>["lcp","inp","cls"].includes(m.id));line(vitals.length?"Real visitors"+(t.page?"":" (whole website)")+": "+vitals.map(m=>m.id.toUpperCase()+" "+({good:"good",fair:"needs work",poor:"poor"}[m.rating]||"no rating")).join(" | "):"Real visitors: not enough data.");const fixes=(t.categories.find(c=>c.id==="performance")?.issues||[]).filter(x=>x.rating!=="none").slice(0,5);if(fixes.length)line("Top speed fixes: "+fixes.map(x=>x.title+(x.value?" ("+x.value+")":"")).join("; "));y-=6}
- section("PRIORITISED AUDIT FINDINGS");for(const f of [...r.findings].sort((a,b)=>priorities.indexOf(a.priority)-priorities.indexOf(b.priority))){ensure(65);line(f.priority+" | "+f.issue,11,true,purple);line(f.url,9,false,muted);line("Evidence: "+f.evidence);line("Recommended action: "+f.fix);y-=7}
- if(!r.findings.length)line("No findings returned. Review measurement coverage.");
- section("ALL 150 RULE OUTCOMES");line("Measured: "+(r.coverage?.measured??"N/A")+" | Advisory: "+(r.coverage?.advisory??"N/A")+" | Not measured: "+(r.coverage?.notMeasured??"N/A")+" | Not applicable: "+(r.coverage?.notApplicable??"N/A"),10,false,muted);
- for(const category of GROUPS){section(category.name);for(const rule of (r.ruleResults||[]).filter(rule=>rule.category===category.name)){ensure(49);line(rule.id+" | "+rule.name+" | "+(ruleStates[rule.status]||rule.status),10,true,purple);line(rule.evidence||"No evidence available.");if(rule.status!=="passed")line("Recommended action: "+rule.fix);y-=5}}
- section("PAGE INVENTORY");for(const p of r.pages){ensure(45);line(p.url,10,true);line("Status: "+(p.status??p.state)+" | "+(p.html?(p.indexable?"No exclusion detected":"Review indexing directives"):"Not assessed"));if(p.title)line("Title: "+p.title);if(p.h1)line("H1: "+p.h1)}
- section("REPORT SCOPE");line(r.method||"Limited static HTML crawl.");line("Stopped: "+r.stopped+" | Remaining discovered URLs: "+r.remaining);line("Contact: seobysaran.in/#contact | seobysaran@gmail.com",10,true,purple);
- sheets.push(lines.join("\n"));
- const objs=["<< /Type /Catalog /Pages 2 0 R >>","","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"],kids=[];
- sheets.forEach((stream,i)=>{const n=objs.length+1;kids.push(n+" 0 R");stream+="\n"+muted+" rg BT /F1 9 Tf 40 24 Td (SEObySaran | Page "+(i+1)+" of "+sheets.length+") Tj ET";objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${n+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`)});
- objs[1]="<< /Type /Pages /Count "+kids.length+" /Kids ["+kids.join(" ")+"] >>";let out="%PDF-1.4\n",offs=[0];objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});const x=out.length;out+="xref\n0 "+offs.length+"\n0000000000 65535 f \n"+offs.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size "+offs.length+" /Root 1 0 R >>\nstartxref\n"+x+"\n%%EOF\n";return new Blob([out],{type:"application/pdf"});
+ const site={page:null,findings:r.findings,rules:r.ruleResults||[],scores:r.categoryScores||[],score:r.score},tests=[...speedResults].filter(([,v])=>v.state==="done").map(([k,v])=>({device:k.split("|")[1],url:k.split("|").slice(2).join("|"),...v.data}));
+ return auditPdf({report:r,groups:GROUPS,issues:issuesIn(site),tests});
 }
 // The PDF needs an email once per visit. Sample reports, and audits that could not be stored, download directly.
 let emailGiven=false;

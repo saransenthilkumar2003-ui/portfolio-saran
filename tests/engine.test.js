@@ -150,3 +150,14 @@ test('a lead is saved only with the report token, and newsletter consent only wh
  assert.deepEqual(await saveLead(body,db({...run,expiresAt:{toMillis:()=>Date.now()-1}},writes)),{authorized:false});
  assert.deepEqual(await saveLead(body,db(undefined,writes)),{authorized:false});assert.equal(writes.length,0);
 });
+
+test('the PDF report is a valid file with its charts, action plan and every check',async()=>{
+ const {readFileSync}=await import('node:fs'),vm=await import('node:vm');const box={window:{},URL,Blob,Uint8Array};vm.runInNewContext(readFileSync(new URL('../audit/report-pdf.js',import.meta.url),'utf8'),box);
+ const report=await runAudit(origin,{limit:2,fetcher:fixture}),groups=[...new Set(report.ruleResults.map(r=>r.category))].map(name=>({name,checks:report.ruleResults.filter(r=>r.category===name)}));
+ const issues=report.findings.map(f=>({name:f.issue,category:f.category,priority:f.priority,found:f.evidence,fix:f.fix,gain:1,pages:[f.url],list:[f]}));
+ const make=async(r,i)=>Buffer.from(await box.window.auditPdf({report:r,groups,issues:i}).arrayBuffer()).toString('latin1');
+ const pdf=await make(report,issues),at=Number(/startxref\n(\d+)/.exec(pdf)[1]);
+ assert.ok(pdf.startsWith('%PDF-1.4'));assert.equal(pdf.slice(at,at+4),'xref');for(const m of pdf.matchAll(/<< \/Length (\d+) >>\nstream\n/g))assert.equal(pdf.slice(m.index+m[0].length+Number(m[1]),m.index+m[0].length+Number(m[1])+10),'\nendstream');
+ for(const text of ['(Scores by area)','(Action plan)','(All 150 checks)','(Page 1 of '])assert.ok(pdf.includes(text),text);
+ const empty=await make({...report,score:null,checked:0,findings:[],categoryScores:report.categoryScores.map(c=>({...c,score:null,measured:0})),pages:[{url:origin+'/',status:0,html:false}]},[]);assert.ok(empty.includes('Not measured'));assert.ok(!/NaN|undefined/.test(empty+pdf));
+});
