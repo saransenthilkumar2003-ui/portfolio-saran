@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 <script>/* SEO Studio web version (GitHub Pages): Gemini with the team key, downloads in the browser, data saved in this browser. */
 (function(){
  const KEY='seobysaran_gemini_key';
@@ -81,7 +81,7 @@
  window.EFL_WEB={serp:grounded,getKey,setKey:k=>{try{localStorage.setItem(KEY,k.trim())}catch(e){}good=null},test:async()=>{const r=await gemini('Reply with the single word: ready');return r.text}};
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <style>
 :root{--p:#5E42C0;--pd:#4E2FBB;--pdd:#33208A;--pl:#F2EEFB;--pll:#F8F6FD;--ink:#1F1D26;--g:#363636;--mut:#6B6880;--line:#E6E2F0;--bg:#F7F6FB;--ok:#16A34A;--okl:#E8F7EE;--warn:#D97706;--warnl:#FEF3E2;--bad:#DC2626;--badl:#FDECEC;--blue:#2563EB;--bluel:#EAF1FE}
 *{box-sizing:border-box}
@@ -2887,6 +2887,8 @@ function fbSignInScreen(msg){
  });
 }
 async function fbBoot(){
+ // The Firebase files load without blocking the page, so wait for them first.
+ if(document.readyState==="loading")await new Promise(r=>document.addEventListener("DOMContentLoaded",r,{once:true}));
  if(typeof firebase==='undefined'){gateBlocked('Could not load sign-in','The Firebase scripts from gstatic.com did not load. Open this page from your hosted link (GitHub Pages) or a normal browser tab, not from a preview window, and check that an ad blocker is not stopping it.');throw{code:'nofb'}}
  if(/PASTE|YOUR_PROJECT/.test(JSON.stringify(FB_CONFIG))){gateBlocked('Firebase is not set up yet','Open the file, search for FB_CONFIG, and paste your own Firebase web config there.');throw{code:'nocfg'}}
  const app=firebase.initializeApp(FB_CONFIG);
