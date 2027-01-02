@@ -104,6 +104,16 @@
     mark();
   }
 
+  // Filter on the case studies list.
+  const filters = $$('.filters button');
+  if (filters.length) {
+    filters[0].parentElement.hidden = false;
+    filters.forEach(b => b.addEventListener('click', () => {
+      filters.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      $$('#studies > [data-group]').forEach(c => { c.hidden = b.dataset.filter !== 'all' && c.dataset.group !== b.dataset.filter; });
+    }));
+  }
+
   document.getElementById('copy')?.addEventListener('click', async () => {
     const status = document.getElementById('status');
     try {

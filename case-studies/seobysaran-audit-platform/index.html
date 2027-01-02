@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html class="study-page" lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building a Free SEO Audit Tool: Case Study | SEObySaran</title>
+<meta name="description" content="How I built the free SEObySaran SEO audit tool: a live crawl of up to 15 pages, a 150-rule framework and a PDF report.">
+<meta name="robots" content="index, follow"><meta name="author" content="Saran Senthilkumar">
+<link rel="canonical" href="https://seobysaran.in/case-studies/seobysaran-audit-platform/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="SEO by Saran"><meta property="og:title" content="Building SEObySaran: Turning SEO Audit Processes Into an Automated Platform"><meta property="og:description" content="How I built the free SEObySaran SEO audit tool: a live crawl of up to 15 pages, a 150-rule framework and a PDF report."><meta property="og:url" content="https://seobysaran.in/case-studies/seobysaran-audit-platform/"><meta property="og:image" content="https://seobysaran.in/case-studies/seobysaran-audit-platform/images/audit-tool.webp"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Building SEObySaran: Turning SEO Audit Processes Into an Automated Platform"><meta name="twitter:description" content="How I built the free SEObySaran SEO audit tool: a live crawl of up to 15 pages, a 150-rule framework and a PDF report."><meta name="twitter:image" content="https://seobysaran.in/case-studies/seobysaran-audit-platform/images/audit-tool.webp">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://seobysaran.in/#person",
+   "name": "Saran Senthilkumar",
+   "url": "https://seobysaran.in/",
+   "mainEntityOfPage": "https://seobysaran.in/about/"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://seobysaran.in/#website",
+   "url": "https://seobysaran.in/",
+   "name": "SEO by Saran",
+   "publisher": {
+    "@id": "https://seobysaran.in/#person"
+   },
+   "inLanguage": "en-IN"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://seobysaran.in/case-studies/seobysaran-audit-platform/#webpage",
+   "url": "https://seobysaran.in/case-studies/seobysaran-audit-platform/",
+   "name": "Building SEObySaran: Turning SEO Audit Processes Into an Automated Platform",
+   "description": "How I built the free SEObySaran SEO audit tool: a live crawl of up to 15 pages, a 150-rule framework and a PDF report.",
+   "isPartOf": {
+    "@id": "https://seobysaran.in/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://seobysaran.in/case-studies/seobysaran-audit-platform/#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://seobysaran.in/case-studies/seobysaran-audit-platform/#article"
+   },
+   "inLanguage": "en-IN"
+  },
+  {
+   "@type": "Article",
+   "@id": "https://seobysaran.in/case-studies/seobysaran-audit-platform/#article",
+   "headline": "Building SEObySaran: Turning SEO Audit Processes Into an Automated Platform",
+   "description": "How I built the free SEObySaran SEO audit tool: a live crawl of up to 15 pages, a 150-rule framework and a PDF report.",
+   "url": "https://seobysaran.in/case-studies/seobysaran-audit-platform/",
+   "mainEntityOfPage": {
+    "@id": "https://seobysaran.in/case-studies/seobysaran-audit-platform/#webpage"
+   },
+   "datePublished": "2027-01-02",
+   "author": {
+    "@id": "https://seobysaran.in/#person"
+   },
+   "publisher": {
+    "@id": "https://seobysaran.in/#person"
+   },
+   "image": [
+    "https://seobysaran.in/case-studies/seobysaran-audit-platform/images/audit-tool.webp"
+   ],
+   "inLanguage": "en-IN",
+   "isPartOf": {
+    "@id": "https://seobysaran.in/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://seobysaran.in/case-studies/seobysaran-audit-platform/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://seobysaran.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Case Studies",
+     "item": "https://seobysaran.in/case-studies/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SEObySaran audit platform",
+     "item": "https://seobysaran.in/case-studies/seobysaran-audit-platform/"
+    }
+   ]
+  }
+ ]
+}</script>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-nav.css">
+<link rel="stylesheet" href="/assets/case-study.css">
+<script src="/assets/analytics.js" defer></script>
+</head><body><a class="skip" href="#main">Skip to content</a><header class="sn-header">
+<div class="sn-shell">
+<a class="sn-brand" href="/" aria-label="SEO by Saran home"><img src="/assets/favicon.png" alt="" width="25" height="25"><span>SEOBySaran.</span></a>
+<nav class="sn-links" aria-label="Primary">
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/" aria-current="true">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/">Blogs</a>
+<a href="/#contact">Contact</a>
+</nav>
+<div class="sn-actions"><a class="sn-cta" href="/audit/">Audit your site</a>
+<button class="sn-toggle" type="button" aria-controls="snMenu" aria-expanded="false" aria-label="Open menu"><span class="sn-stack"><span></span><span></span><span></span></span></button>
+</div>
+</div>
+<div class="sn-panel" id="snMenu">
+<nav aria-label="Mobile">
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/projects/">Projects</a>
+<a href="/case-studies/" aria-current="true">Case Studies</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/blog/">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Audit your site</a>
+</nav>
+</div>
+</header><main class="wrap" id="main">
+<nav aria-label="Breadcrumb" class="crumb"><a href="/">Home</a> / <a href="/case-studies/">Case Studies</a> / <span aria-current="page">SEObySaran audit platform</span></nav>
+<article>
+<header class="hero study duo">
+<div>
+<p class="kicker">SEObySaran, SEO tool case study</p>
+<h1>Building SEObySaran: Turning SEO Audit Processes Into an Automated Platform</h1>
+<p class="lead">A personal project that turns a manual SEO audit into one tool: enter a URL, get prioritised findings and download the report.</p>
+<div class="meta"><span>By <a href="/about/">Saran Senthilkumar</a></span><span>Published <time datetime="2027-01-02">2 Jan 2027</time></span><span>December 2026 – ongoing, personal project</span></div>
+<div class="actions"><a class="btn light" href="#s5">See the current status</a><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fseobysaran.in%2Fcase-studies%2Fseobysaran-audit-platform%2F" rel="noopener" target="_blank">Share on LinkedIn</a><button class="btn" id="copy" type="button">Copy link</button><span id="status" role="status"></span></div>
+</div>
+<dl class="results">
+<div><dt>Rules in the audit framework</dt><dd>150</dd></div>
+<div><dt>Public pages per live audit</dt><dd>15</dd></div>
+<div><dt>Weighted audit categories</dt><dd>15</dd></div>
+</dl>
+</header>
+
+<div class="layout">
+<aside class="side">
+<nav aria-label="On this page"><h2>On this page</h2><ol>
+<li><a href="#s1">Why I built it</a></li>
+<li><a href="#s2">Research</a></li>
+<li><a href="#s3">How it works</a></li>
+<li><a href="#s4">What it checks</a></li>
+<li><a href="#s5">Current status</a></li>
+<li><a href="#s6">What I learned</a></li>
+</ol></nav>
+<div class="side-cta"><h2>Audit your own website</h2><p>Check technical and on-page SEO issues for free.</p><a class="btn" href="/audit/">Audit your site</a></div>
+</aside>
+
+<div class="prose">
+<section id="s1"><h2>Why I built it</h2>
+<p>A normal SEO audit means moving between several tools to crawl URLs, check titles and headings, find broken links, review indexing signals, test speed and then export everything.</p>
+<p>I wanted to bring the important checks into one place, and make the results easier to understand.</p></section>
+
+<section id="s2"><h2>Research</h2>
+<p>I studied SEOmator, Semrush and SEO audit skill repositories on GitHub. They helped me understand audit categories, report structures and which features are useful.</p></section>
+
+<section id="s3"><h2>How it works</h2>
+<ol class="flow n5"><li>Enter a website URL</li><li>Crawl up to 15 public pages</li><li>Run the SEO checks</li><li>Review prioritised findings</li><li>Download the PDF report</li></ol><div class="tour wide" data-tabs="Audit tool screens">
+<figure class="shot" data-caption="The audit tool start screen. Live page, captured January 2027." data-tab="Start an audit"><a href="/case-studies/seobysaran-audit-platform/images/audit-tool.webp" aria-label="Enlarge screenshot: Start an audit"><img src="/case-studies/seobysaran-audit-platform/images/audit-tool.webp" alt="SEObySaran free SEO audit tool with a website URL field" width="1280" height="800" loading="lazy" decoding="async"></a><figcaption>The audit tool start screen. Live page, captured January 2027.</figcaption></figure>
+<figure class="shot" data-caption="Sample report made from a controlled two-page example, not a real customer website." data-tab="Report"><a href="/audit/media/sample-report.webp" aria-label="Enlarge screenshot: Report"><img src="/audit/media/sample-report.webp" alt="Sample SEO audit report with a health score of 95 and page metrics" width="1440" height="1000" loading="lazy" decoding="async"></a><figcaption>Sample report made from a controlled two-page example, not a real customer website.</figcaption></figure>
+</div><div class="actions after"><a class="btn primary" href="/audit/">Try the audit tool</a><a class="btn" href="/seo-audit-report-sample/">See a sample report</a></div></section>
+
+<section id="s4"><h2>What it checks</h2>
+<p>The framework has 150 rules in 15 weighted categories. These are the main areas.</p><div class="explorer" data-tabs="Audit categories">
+<div class="area" data-tab="Technical"><h3>Technical</h3><ul><li>Crawlability and indexability</li><li>Robots.txt</li><li>Canonicals</li><li>Status codes and redirects</li><li>HTTPS and security</li></ul></div>
+<div class="area" data-tab="On-page"><h3>On-page</h3><ul><li>Page titles</li><li>Meta descriptions</li><li>Heading structure</li><li>Content and readability</li></ul></div>
+<div class="area" data-tab="Links and images"><h3>Links and images</h3><ul><li>Broken links</li><li>Internal linking</li><li>Alt text</li><li>Image size and format</li></ul></div>
+<div class="area" data-tab="Performance"><h3>Performance</h3><ul><li>Google PageSpeed Insights tests</li><li>Core Web Vitals</li></ul></div>
+<div class="area" data-tab="Structured data"><h3>Structured data</h3><ul><li>Schema markup</li><li>Social media metadata</li></ul></div>
+<div class="area" data-tab="AI search"><h3>AI search</h3><ul><li>AI search and GEO signals</li><li>E-E-A-T and local SEO signals</li></ul></div>
+</div><p class="note">Not every rule can be measured automatically on every website. The report marks each one as passed, failed, warning, advisory, not measured or not applicable.</p></section>
+
+<section id="s5"><h2>Current status</h2>
+<ol class="timeline"><li><time datetime="2026-12-18">18 Dec</time><span>Google Tag Manager and GA4 connection work</span></li><li><time datetime="2026-12-29">29–30 Dec</time><span>Audit tool development and improvements</span></li></ol><p>This is what works today.</p><dl class="stack"><div><dt>Audit interface</dt><dd>Live</dd></div><div><dt>Website crawl and checks</dt><dd>Live, for up to 15 public pages</dd></div><div><dt>Page speed test</dt><dd>Live, through Google PageSpeed Insights</dd></div><div><dt>PDF report</dt><dd>Live</dd></div><div><dt>Usage tracking</dt><dd>Google Tag Manager and GA4 connected</dd></div><div><dt>CSV export</dt><dd>Planned for live audits</dd></div></dl><p>The health score is my own scoring system. It is not a Google ranking score, and the tool does not measure rankings or backlinks.</p></section>
+
+<section id="s6"><h2>What I learned</h2>
+<div class="lesson"><p>An audit tool is only useful when people can trust it. Showing what was not measured matters as much as showing what failed.</p></div><p>This project combines my SEO knowledge with building software: researching existing platforms, designing the audit flow and turning repeat checks into automation.</p></section>
+
+<div class="author"><img src="/assets/portrait.webp" alt="Saran Senthilkumar" loading="lazy"><div><h2>About the author</h2><p>Saran Senthilkumar, SEO Executive at Eflot, focused on SEO, AI search and automation.</p><a href="/about/">View profile</a></div></div>
+</div>
+</div>
+</article>
+
+<section class="block more" aria-labelledby="more-title">
+<div class="head"><h2 id="more-title">More case studies</h2></div>
+<div class="next">
+<a class="item" href="/case-studies/seo-studio-automation/"><span class="logo">Eflot, SEO tool</span><h3>How I built Eflot SEO Studio</h3><p>A central workspace for technical SEO, AI visibility, content and reporting.</p><span class="go">Read the case study</span></a>
+<a class="item" href="/case-studies/eflot-location-page-seo/"><span class="logo">Eflot, Local SEO</span><h3>Improving location landing pages</h3><p>How I optimised city landing pages for Eflot and tracked what changed in GA4.</p><span class="go">Read the case study</span></a>
+<a class="item" href="/case-studies/eflot-blog-content-audit/"><span class="logo">Eflot, Content audit</span><h3>Auditing 697 blog URLs</h3><p>A large content audit that turned hundreds of URLs into a clear keep, redirect or hold plan.</p><span class="go">Read the case study</span></a>
+</div>
+</section>
+
+<section class="closing">
+<div><h2>Want to know what is holding your website back?</h2><p>Start with a free website SEO audit, or tell me about your project.</p></div>
+<div class="actions"><a class="btn primary" href="/audit/">Audit your site for free</a><a class="btn" href="/#contact">Get in touch</a></div>
+</section>
+</main><footer class="sn-footer">
+<div class="sn-footer-in">
+<div>© 2026 SEOBySaran (seobysaran.in) · SEO by Saran, Bengaluru</div>
+<div class="sn-footer-links">
+<a href="/about/">About</a>
+<a href="/#capabilities">Capabilities</a>
+<a href="/case-studies/" aria-current="true">Case Studies</a>
+<a href="/blog/">Blogs</a>
+<a href="/#contact">Contact</a>
+<a href="/audit/">Free SEO audit</a>
+<a href="/seo-audit-report-sample/">SEO report sample</a>
+<a href="/ai-visibility-checker/">AI SEO tools</a>
+<a href="/projects/">Projects</a>
+</div>
+</div>
+</footer>
+<script src="/assets/site-nav.js" defer></script>
+<script src="/assets/case-study.js" defer></script>
+<script src="/assets/blog-side.js" defer></script>
+</body></html>
