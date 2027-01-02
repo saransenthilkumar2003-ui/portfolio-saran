@@ -1,0 +1,19 @@
+/* Blog post sidebar on desktop: starts beside the title, stays on screen while the
+   article scrolls, and always fits the window. The contents list scrolls inside its
+   card when space is short, so the CTA below it is never cut off.
+   --side-top is the sidebar's current distance from the top, set by blog-side.js. */
+@media (min-width:961px){
+article:has(>.layout>.side){display:grid;grid-template-columns:minmax(0,1fr) 310px;column-gap:48px;align-items:start;padding-bottom:64px}
+article:has(>.layout>.side)>.hero{grid-column:1;grid-row:1;min-width:0}
+article>.layout:has(>.side){display:contents}
+article>.layout>.prose{grid-column:1;grid-row:2;min-width:0}
+article>.layout>.side{grid-column:2;grid-row:1/span 2;top:24px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - var(--side-top,128px) - 24px)}
+.side>nav.panel{display:flex;flex-direction:column;flex:0 1 auto;min-height:110px;padding-right:10px}
+.side>nav.panel h2{flex:none}
+.side>nav.panel ol{min-height:0;padding:0 10px 2px 24px;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#d5cfe3 transparent}
+.side>.side-cta{flex:none}
+}
+@media (min-width:961px) and (max-height:640px){
+.side>.side-cta{padding:18px 20px}
+.side>.side-cta p{display:none}
+}
