@@ -98,8 +98,9 @@ section.content{padding:76px 0}.product-section{background:#fafafa}
 .recent-header h2{font-size:24px;letter-spacing:-.04em;line-height:1.2;margin:0}
 .recent-header button{font-size:12px;color:#666}
 .recent-description,.recent-note{color:#666;font-size:12px;margin:7px 0 12px}.recent-note{margin:14px 0 0}
-.recent-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #ededed}
-.recent-row:last-child{border-bottom:0}.recent-domain{font-size:15px;font-weight:600;color:#171717;overflow-wrap:anywhere}
+.recent-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.recent-state{grid-column:1/-1}
+.recent-row{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;padding:14px 16px;border:1px solid #e8e8e8;border-radius:10px;background:#fff}
+.recent-result{display:flex;align-items:center;justify-content:space-between;gap:8px}.recent-domain{font-size:15px;font-weight:600;color:#171717;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .recent-meta{font-size:12px;color:#777;margin-top:3px}.recent-score{font-size:24px;font-weight:650;min-width:31px;text-align:right;font-variant-numeric:tabular-nums}
 .recent-rating{font-size:11px;font-weight:650;border:1px solid #e3e3e3;border-radius:5px;padding:4px 7px;white-space:nowrap;color:#555;display:inline-flex;align-items:center;gap:5px}
 .recent-rating::before{content:"";width:7px;height:7px;border-radius:2px;background:#b33439}
@@ -107,7 +108,8 @@ section.content{padding:76px 0}.product-section{background:#fafafa}
 .recent-state{padding:20px 0;color:#666;font-size:14px;margin:0}
 .share-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid #e6e2eb;background:#faf9fc;border-radius:10px;margin:0 0 18px}
 .share-panel>div{flex:1;min-width:240px}.share-panel strong{font-size:14px}.share-panel p{font-size:12px;margin:4px 0;color:#555}.share-panel button{flex:none}.share-panel #shareStatus{flex-basis:100%}
-@media(max-width:520px){.recent-card{padding:18px}.recent-row{gap:8px}.recent-domain{font-size:13px}.recent-rating{font-size:10px;padding:3px 5px}.recent-score{font-size:21px}.recent-meta{font-size:11px}}
+@media(max-width:700px){.recent-rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:520px){.recent-card{padding:18px}.recent-row{gap:10px;padding:12px}.recent-domain{font-size:13px}.recent-rating{font-size:10px;padding:3px 5px}.recent-score{font-size:21px}.recent-meta{font-size:11px}}
 .pdf-form{margin:18px 0;padding:16px;border:1px solid #e6e2eb;background:#faf9fc;border-radius:10px}.pdf-form[hidden]{display:none}.pdf-form strong{font-size:15px}
  .pdf-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin:12px 0}.pdf-fields label{font-size:13px;font-weight:600;min-width:0}
  .pdf-fields input{display:block;width:100%;height:46px;margin:6px 0 0;border:1px solid #d5d5d5;border-radius:6px;background:#fff;padding:0 12px;font-size:14px;color:#141318}.pdf-fields button{height:46px;margin:0}
@@ -653,13 +655,13 @@ async function loadRecentAudits(){
   const result=await fetch("/api/recent-audits",{cache:"no-store",credentials:"same-origin",signal:AbortSignal.timeout(10000)});
   if(!result.ok)throw Error("Recent audits unavailable");
   const data=await result.json();if(!Array.isArray(data.sites))throw Error("Unexpected response");if(request!==recentRequest)return;
-  rows.replaceChildren();const sites=data.sites.filter(x=>x&&typeof x.domain==="string"&&Number.isFinite(x.score)&&x.score>=0&&x.score<=100&&Number.isFinite(Date.parse(x.date))).slice(0,10);
+  rows.replaceChildren();const sites=data.sites.filter(x=>x&&typeof x.domain==="string"&&Number.isFinite(x.score)&&x.score>=0&&x.score<=100&&Number.isFinite(Date.parse(x.date))).filter((x,i,all)=>all.findIndex(y=>y.domain===x.domain)===i).slice(0,6); // newest first, one card per website
   if(!sites.length){rows.append(create("p","No recent audits yet.","recent-state"));return;}
   for(const site of sites){
-   const row=create("div",undefined,"recent-row"),info=create("div"),rating=site.score>=85?"Excellent":site.score>=70?"Good":site.score>=50?"Fair":"Poor";
+   const row=create("div",undefined,"recent-row"),info=create("div"),result=create("div",undefined,"recent-result"),name=create("div",site.domain,"recent-domain"),rating=site.score>=85?"Excellent":site.score>=70?"Good":site.score>=50?"Fair":"Poor";
    const date=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date(site.date));
-   info.append(create("div",site.domain,"recent-domain"),create("div",(site.checked>0?site.checked+" page"+(site.checked===1?"":"s")+" checked · ":"")+date,"recent-meta"));
-   row.append(info,create("span",rating,"recent-rating "+rating.toLowerCase()),create("span",String(Math.round(site.score)),"recent-score"));rows.append(row);
+   name.title=site.domain;info.append(name,create("div",(site.checked>0?site.checked+" page"+(site.checked===1?"":"s")+" · ":"")+date,"recent-meta"));
+   result.append(create("span",rating,"recent-rating "+rating.toLowerCase()),create("span",String(Math.round(site.score)),"recent-score"));row.append(info,result);rows.append(row);
   }
  }catch{if(request===recentRequest)rows.replaceChildren(create("p","Recent audits are temporarily unavailable. Please refresh.","recent-state"))}
  finally{if(request===recentRequest)$("refreshRecent").disabled=false}
