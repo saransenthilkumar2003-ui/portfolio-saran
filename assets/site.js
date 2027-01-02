@@ -83,7 +83,7 @@ track.innerHTML = WORK.map((p, i) => `<article class="card" style="z-index:${100
   <div class="cover" style="background:${p.cover.bg};color:${p.cover.ink}">${DECO[p.cover.deco]}<span class="k">${p.cover.k}</span><span class="m">${p.cover.m}</span></div>
   <div class="meta"><h3>${p.title}</h3><p class="client">${p.client}</p><p class="desc">${p.desc}</p>
   <p class="tags">${p.tags.join(' · ').toUpperCase()}</p>
-  <div class="foot"><span>${p.type}</span>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.url.replace(/^https?:\/\/|\/$/g, '')} ↗</a>` : '<span>' + pad(i + 1) + '</span>'}</div></div>
+  <div class="foot"><span>${p.type}</span>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener nofollow">${p.url.replace(/^https?:\/\/|\/$/g, '')} ↗</a>` : '<span>' + pad(i + 1) + '</span>'}</div></div>
 </div></article>`).join('');
 $('#wTot').textContent = pad(WORK.length);
 $('#dots').innerHTML = WORK.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
