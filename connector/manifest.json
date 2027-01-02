@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SEOBySaran AI Visibility Connector",
+  "short_name": "AI Visibility Connector",
+  "version": "0.3.0",
+  "description": "Asks Google AI Mode and AI Overview your buyer questions in your own browser and sends the answers to the AI visibility checker on seobysaran.in.",
+  "homepage_url": "https://seobysaran.in/ai-visibility-checker/connector/",
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "minimum_chrome_version": "111",
+  "permissions": ["scripting", "webRequest"],
+  "host_permissions": [
+    "https://seobysaran.in/ai-visibility-checker/*",
+    "https://www.google.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://seobysaran.in/ai-visibility-checker/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
