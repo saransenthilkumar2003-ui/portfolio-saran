@@ -1,0 +1,38 @@
+rules_version = '2';
+// Rules for the seobysaran-tool Firebase project.
+// Anyone signed in can save their own work. Shared keys stay with the admin and the Team keys list.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMe(id) { return signedIn() && request.auth.uid == id; }
+    function verified() { return signedIn() && request.auth.token.get('email_verified', false) == true; }
+    function isAdmin() { return verified() && request.auth.token.email.lower() == 'saransenthilkumar2003@gmail.com'; }
+    function emailKey() { return 'em_' + request.auth.token.email.lower().replace('[^a-z0-9]', '_'); }
+    function onList(id) {
+      return exists(/databases/$(database)/documents/approvals/$(id))
+        && get(/databases/$(database)/documents/approvals/$(id)).data.status == 'approved';
+    }
+    function isTeam() { return isAdmin() || (signedIn() && onList(request.auth.uid)) || (verified() && onList(emailKey())); }
+
+    match /config/{doc} {
+      allow read: if isTeam();
+      allow write: if isAdmin();
+    }
+    match /approvals/{id} {
+      allow get: if isAdmin() || isMe(id) || (verified() && id == emailKey());
+      allow list, write: if isAdmin();
+    }
+    match /requests/{uid} {
+      allow get: if isAdmin() || isMe(uid);
+      allow create, update: if isAdmin() || (isMe(uid) && request.resource.data.uid == uid);
+      allow list, delete: if isAdmin();
+    }
+    match /activity/{uid} {
+      allow get, create, update: if isAdmin() || isMe(uid);
+      allow list, delete: if isAdmin();
+    }
+    match /data/users/{uid}/{doc} {
+      allow read, write: if isMe(uid);
+    }
+  }
+}
