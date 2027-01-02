@@ -127,3 +127,26 @@ test('SVG titles, image preview rules and pages hidden from Google are read corr
  for(const v of ['noindex','none','nofollow, none']){const r=await at(h=>h.replace('<title>','<meta name="robots" content="'+v+'"><title>'));assert.equal(r.findings.find(f=>f.id==='SEO-006').priority,'High',v);assert.ok(r.score<=49)}
  const blocked=await at(h=>h,'User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nAllow: /');assert.equal(blocked.findings.find(f=>f.id==='SEO-004').priority,'High');assert.ok(blocked.score<=49);
 });
+
+test('audit-v7 needs no email, while older notices still do',async()=>{
+ const {default:handler}=await import('../api/audit.js');
+ const send=async body=>{const r={setHeader(){},status(n){this.statusCode=n;return this},json(x){this.body=x;return this}};await handler({method:'POST',headers:{'content-type':'application/json'},body},r);return r};
+ const base={url:'http://127.0.0.1',limit:15,permission:true};
+ // A private address is refused after the details check, so its message shows that the details were accepted.
+ const accepted=await send({...base,noticeVersion:'audit-v7'}),old=await send({...base,noticeVersion:'audit-v6'});
+ assert.equal(accepted.statusCode,400);assert.doesNotMatch(accepted.body.error,/email/i);
+ assert.equal(old.statusCode,400);assert.match(old.body.error,/email/i);
+});
+
+test('a lead is saved only with the report token, and newsletter consent only when ticked',async()=>{
+ const {validLeadRequest,saveLead}=await import('../lib/audit-store.js'),{createHash}=await import('node:crypto');
+ const token='a'.repeat(64),body={auditId:'12345678-1234-4123-8123-123456789012',shareToken:token,email:' Visitor@Example.com ',name:'',noticeVersion:'audit-v7'};
+ assert.equal(validLeadRequest(body),true);assert.equal(validLeadRequest({...body,email:'nope'}),false);assert.equal(validLeadRequest({...body,name:'a\nb'}),false);
+ const run={domain:'example.com',shareNoticeVersion:'share-v1',shareTokenHash:createHash('sha256').update(token).digest('hex'),expiresAt:{toMillis:()=>Date.now()+1000}};
+ const db=(data,writes)=>({collection:name=>({doc:id=>({name,id})}),runTransaction:fn=>fn({get:async()=>({data:()=>data}),set:(ref,value)=>writes.push([ref.name,value])})});
+ let writes=[];assert.deepEqual(await saveLead(body,db(run,writes)),{authorized:true});
+ assert.equal(writes[0][0],'publicAuditLeads');assert.equal(writes[0][1].email,'visitor@example.com');assert.equal(writes[0][1].newsletterOptIn,false);assert.equal(writes[0][1].newsletterConsentAt,null);assert.equal(writes[0][1].expiresAt,run.expiresAt);
+ writes=[];assert.deepEqual(await saveLead({...body,shareToken:'b'.repeat(64)},db(run,writes)),{authorized:false});
+ assert.deepEqual(await saveLead(body,db({...run,expiresAt:{toMillis:()=>Date.now()-1}},writes)),{authorized:false});
+ assert.deepEqual(await saveLead(body,db(undefined,writes)),{authorized:false});assert.equal(writes.length,0);
+});

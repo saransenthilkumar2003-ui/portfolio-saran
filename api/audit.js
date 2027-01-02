@@ -13,7 +13,9 @@ export default async function handler(req,res){
  if(req.headers['content-type']&&!String(req.headers['content-type']).includes('application/json'))return res.status(415).json({error:'JSON required'});
  let body=req.body;
  try{if(typeof body==='string'){if(body.length>4000)return res.status(413).json({error:'Request too large'});body=JSON.parse(body)}}catch{return res.status(400).json({error:'Invalid JSON'})}
- if(!body||typeof body!=='object'||body.permission!==true||!['audit-v5','audit-v6'].includes(body.noticeVersion)||!validName(body.name)||!validEmail(body.email))return res.status(400).json({error:'Valid name, email, website permission and current privacy notice agreement are required.'});
+ if(!body||typeof body!=='object'||body.permission!==true||!['audit-v5','audit-v6','audit-v7'].includes(body.noticeVersion))return res.status(400).json({error:'Website permission and current privacy notice agreement are required.'});
+ // audit-v7 asks for the email later, at the PDF download. Pages opened before that change still send both details here.
+ if(body.noticeVersion!=='audit-v7'&&(!validName(body.name)||!validEmail(body.email)))return res.status(400).json({error:'Valid name and email are required.'});
  let url;try{url=parsePublicUrl(body.url)}catch(e){return res.status(400).json({error:e.message})}
  if(Number(body.limit)!==15)return res.status(400).json({error:'The audit uses a fixed maximum of 15 pages.'});
  const ip=(Array.isArray(req.headers['x-vercel-forwarded-for'])?req.headers['x-vercel-forwarded-for'][0]:req.headers['x-vercel-forwarded-for'])?.split(',')[0]?.trim()||req.socket?.remoteAddress;

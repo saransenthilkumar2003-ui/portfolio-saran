@@ -22,11 +22,15 @@ Merge the supplied `package.json` into the existing root package JSON if it has 
 
 Retain the existing Vercel environment variable `FIREBASE_SERVICE_ACCOUNT_JSON` **only in server-side environment configuration**. Never put it in HTML, source code, Git or the browser. Keep existing Firebase security rules, retention/TTL settings and privacy policies configured. Private logs use aggregate summaries, names and email addresses; raw page content and individual findings are not sent to storage. Audit results remain private by default. Only newly and explicitly shared results appear in the new public collection. Legacy gallery documents and previously private audit records are neither republished nor deleted. Deploy the frontend and API together because the privacy notice version is now audit-v5.
 
-## Single form and email collection
+## URL-first form and email collection
 
-The form now contains name, email, website URL and one optional unchecked SEO/blog updates checkbox. Submitting the audit is an explicit confirmation of website permission and the privacy notice. The API fixes the limit at 15, validates the name, email and public URL, and rejects older notice versions. The audit engine can still accept different limits internally for tests.
+The audit form asks only for the website URL. Submitting it is an explicit confirmation of website permission and the privacy notice (`audit-v7`). Results appear without an email. The first live PDF download asks for an email, an optional name and one optional unchecked SEO/blog updates checkbox, then posts them to `/api/audit-lead` with the audit ID and private report token. If storage is unavailable, the PDF still downloads. The audit API fixes the limit at 15 and still accepts `audit-v5` and `audit-v6` requests, which must include a name and email, from pages opened before this change.
 
-Every completed audit with working Firebase storage creates a private `publicAuditLeads` record with name, email, domain, audit ID and expiry; only a checked box sets `newsletterOptIn: true` and a consent timestamp. Legacy contact consent is not treated as newsletter consent. Unchecked visitors are not opted in. This stores opt-ins, not a working mailing service. For future email delivery, connect an email marketing provider, sync only affirmative records, deduplicate email addresses, honor unsubscribes and suppression lists, and configure retention and deletion. Do not use the audit lead collection as an unrestricted mailing list.
+A `publicAuditLeads` record holds name, email, domain, audit ID and expiry (the same 90 days as the audit). Only a checked box sets `newsletterOptIn: true` and a consent timestamp. This stores opt-ins, not a working mailing service. For future email delivery, connect an email marketing provider, sync only affirmative records, deduplicate email addresses, honor unsubscribes and suppression lists, and configure retention and deletion. Do not use the audit lead collection as an unrestricted mailing list.
+
+## Analytics
+
+`assets/analytics.js` loads Google Tag Manager on the live domain only. Audit events: `audit_started`, `audit_completed`, `audit_failed`, `sample_report_opened`, `pdf_downloaded`, `generate_lead`, `contact_email_click`. Never pass names, emails or audited domains to `track()`.
 
 ## Recent Audits and live scanning preview
 
