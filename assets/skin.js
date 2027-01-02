@@ -1,15 +1,7 @@
-/* Decoration for skin.css: rings, floating cards, scroll line and gentle fade-in. All of it is hidden from screen readers. */
+/* Decoration for skin.css: rings, floating cards and gentle fade-in. All of it is hidden from screen readers. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const add = (host, html) => { const t = document.createElement('template'); t.innerHTML = html; host.append(...t.content.children); };
-
-  const bar = $('.sn-shell') || $('.nav-shell');
-  if (bar) {
-    add(bar, '<span class="sk-line" aria-hidden="true"></span>');
-    const line = bar.lastElementChild; let due = 0;
-    const draw = () => { due = 0; const d = document.documentElement, h = d.scrollHeight - innerHeight; line.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; };
-    addEventListener('scroll', () => { if (!due) due = requestAnimationFrame(draw); }, { passive: true }); draw();
-  }
 
   const rings = (el, x, y, sizes) => {
     if (!el) return; el.classList.add('sk-host');
