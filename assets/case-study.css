@@ -163,7 +163,7 @@ cite b{display:block;color:var(--ink)}
 .lesson{margin:26px 0;padding:28px;border-radius:14px;background:var(--tint)}
 .lesson p{font-size:19px;line-height:1.55;letter-spacing:-.01em}
 .author{display:flex;align-items:center;gap:18px;margin-top:60px;padding-top:28px;border-top:1px solid var(--line)}
-.author img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:top}
+.author img{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:top}
 .author h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
 .author p{font-size:15px;color:var(--muted)}
 .author a{font-size:14px;font-weight:600;color:var(--accent)}
